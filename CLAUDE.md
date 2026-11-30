@@ -23,6 +23,12 @@ Türkçe ve kısa yaz.
 - Buffer (yedek paylaşım aracı, ücretsiz plan): organizasyon `6ae08d03b299ca87c96e5bfe` ("My organization"), saat dilimi Europe/Istanbul.
   Kanallar: Facebook sayfası `6ae090e92f1f5ed648e948b5`, TikTok `6ae091132f1f5ed648e949b7` (yuksel.tarim.denizli), YouTube `6ae0913a2f1f5ed648e94aae`.
   Ücretsiz sınır: kanal başına AYNI ANDA en fazla 10 bekleyen paylaşım (yayınlanınca yer açılır); aylık sınır yok.
+  **Kanal değişikliği (kullanıcı, 30.11.2026):** Buffer'dan YouTube kanalı ÇIKARILDI (ücretsiz plan 3 kanal), yerine **Instagram** `6b0d30ab8541f09ecbf2f6b4` (yukseltarim.denizli, işletme hesabı) bağlandı. Buffer kanalları artık: Facebook, TikTok, Instagram.
+  YouTube (yalnız Dayı Soruyor) artık **Metricool**'dan gider (aylık 20 hakkından). Instagram Metricool markasına da bağlı (analiz + yedek).
+- **Instagram (30.11.2026'da açıldı):** Buffer'da `metadata.instagram` {"type": "reel", "shouldShareToFeed": true, "isAiGenerated": false}; açıklama Facebook metniyle aynı, yalnız `👤` satırı YOK.
+  Şimdilik yalnız **Dayı Soruyor** Instagram'a gider (kullanıcı: "ilk önce dayı serilerini tek tek baştan atmak istiyorum, seri yarıda başlamasın"); ürün/diğer paylaşımlar için kullanıcıya sorulacak.
+  **Yetişme planı** (plan sayfası `meta/instagram` → `yetisme`): #1-#7 Buffer'da planlı (1.12 12:30 #1, 19:00 #2; 2.12 #3/#4; 3.12 #5/#6; 4.12 12:30 #7). Sonra 4.12 19:00 #8, 5.12 12:30 #9 ve 19:00 #10, 6.12 19:00 #11;
+  7.12'den itibaren yeni Dayı bölümü Instagram'a da aynı saatte (19:00) gider. Yeni bölüm onaylanıp planlanırken Instagram gönderisini de bu sıraya göre (yetişme bitene kadar `meta/instagram`'daki zamanda) ekle ve `bufferId`'yi yaz.
 - Medya deposu: `yukseltarimdenizli/yuksel-tarim-medya` (herkese açık). Metricool medyayı buradaki
   `https://raw.githubusercontent.com/yukseltarimdenizli/yuksel-tarim-medya/main/...` linklerinden çeker.
 
