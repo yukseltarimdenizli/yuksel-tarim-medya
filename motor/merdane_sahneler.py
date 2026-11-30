@@ -118,8 +118,8 @@ def s_mkapanis(p):
     A = p.get("_a", {})
     g = '<rect width="1080" height="1920" fill="#2F5737"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#36633f"/>' for x, y, r in [(100, 700, 120), (1000, 1500, 200), (960, 300, 70)])
     g += '<rect x="0" y="1300" width="1080" height="620" fill="#264a2e"/>'
-    g += ('<text x="540" y="420" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">Siz merdaneyi</text>'
-          '<text x="540" y="500" text-anchor="middle" font-size="58" font-weight="900" fill="#FFD54F">ne zaman çekiyorsunuz?</text>'
+    g += (f'<text x="540" y="420" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">{p.get("soru1", "Siz merdaneyi")}</text>'
+          f'<text x="540" y="500" text-anchor="middle" font-size="58" font-weight="900" fill="#FFD54F">{p.get("soru2", "ne zaman çekiyorsunuz?")}</text>'
           '<text x="540" y="590" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">Yorumlara yazın 💬</text>')
     g += dv.kisi(300, 1770, .95, "kasketli", "salla", "mutlu", "kisi-dayi")
     g += ('<g class="takip" transform="translate(600 860)"><rect class="btn" width="400" height="110" rx="55" fill="#FE2C55" filter="url(#golge)"/>'

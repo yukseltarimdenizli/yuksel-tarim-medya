@@ -170,17 +170,19 @@ def s_molcu(p):
         kz = karma_kazan(0, 0, 1.0).replace("YEM KARMA", "").replace('<g class="yemler"></g>', dolu).replace('<g class="helezon"></g>', hel)
         g += pop(f'<g transform="translate({x} {1060 - 560*sc}) scale({sc})">{kz}</g>', A.get("k0", 20) + i * 6, x, 1000)
     g += '<path d="M90 1085 H990" stroke="#E2B654" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>'
-    g += f'<text x="170" y="1140" text-anchor="middle" font-size="40" font-weight="900" fill="#FFD54F">{p.get("kucuk","2,5 m³")}</text>'
-    g += f'<text x="890" y="1140" text-anchor="middle" font-size="40" font-weight="900" fill="#FFD54F">{p.get("buyuk","20 m³")}</text>'
+    g += f'<text x="170" y="1132" text-anchor="middle" font-size="40" font-weight="900" fill="#FFD54F">{p.get("kucuk","2,5 m³")}</text>'
+    g += f'<text x="890" y="1132" text-anchor="middle" font-size="40" font-weight="900" fill="#FFD54F">{p.get("buyuk","20 m³")}</text>'
+    if p.get("tel"):
+        g += pop(f'<text x="540" y="1258" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">📞 {TELEFON}</text>', A.get("not", 60) + 6, 540, 1250)
     if p.get("alt"):
         g += pop(f'<text x="540" y="700" text-anchor="middle" font-size="46" font-weight="900" fill="#E2B654">{p["alt"]}</text>', A.get("alt", 30), 540, 690)
     if p.get("not_"):
-        g += pop(hap(540, 1222, p["not_"], "#14281A", "#FFD54F", 34), A.get("not", 60), 540, 1222)
+        g += pop(hap(540, 1192, p["not_"], "#14281A", "#FFD54F", 34), A.get("not", 60), 540, 1192)
     return g, (540, 900, 1.0, 1.03)
 
 
 dv.SAHNELER["molcu"] = s_molcu
-dv.ANIM_EK["molcu"] = lambda p, kt, n: {"ust": 4, "aralik": 10, "k0": 18, "alt": _kt(kt, "her", 40) - 3, "not": _kt(kt, "sitede", 80) - 3}
+dv.ANIM_EK["molcu"] = lambda p, kt, n: {"ust": 4, "aralik": 10, "k0": 18, "alt": _kt(kt, "her", 40) - 3, "not": _kt(kt, "sürünüze", 80) - 3}
 dv.JS_EK += r"""
 Object.assign(SAHNE,{ molcu(el,t){ poplar(el,t); } });
 """
