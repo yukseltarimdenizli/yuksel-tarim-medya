@@ -186,6 +186,7 @@ window.renderFrame=function(f){ _rf(f); let acc=0; const P=window.PARCALAR, K=wi
 """
 
 CSS_EK = """.konusan{position:absolute;left:50%;top:1290px;transform:translateX(-50%);font-size:34px;font-weight:900;padding:8px 26px;border-radius:30px;color:#fff;letter-spacing:1px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.konusan small{font-size:28px;color:#E2B654;font-weight:900;letter-spacing:1px}
 .konusan.dayi{background:#83303f;border:3px solid #E2B654}.konusan.usta{background:#2F5737;border:3px solid #E2B654}"""
 
 
@@ -234,7 +235,8 @@ def html(sen):
         icerik, kam = SAHNELER[p["sahne"]](p)
         icerik = rotor_sinifi(icerik).replace('href="LOGO"', f'href="{logo}"')
         kon = p.get("konusan")
-        etk = f'<div class="konusan {kon}">{DAYI_AD if kon=="dayi" else USTA_AD}</div>' if kon else ""
+        usta_et = USTA_AD + (' <small>· YÜKSEL TARIM</small>' if sen.get("marka") else "")
+        etk = f'<div class="konusan {kon}">{DAYI_AD if kon=="dayi" else usta_et}</div>' if kon else ""
         parts.append(f'<div class="p" id="p{i}"><svg data-a=\'{json.dumps(p["_a"])}\' viewBox="0 0 1080 1920" width="1080" height="1920" font-family="Poppins">'
                      f'<g class="kam" data-k="{",".join(map(str, kam))}">{icerik.split("<!--UST-->")[0]}</g>{arka.isik()}<rect width="1080" height="1920" fill="url(#vinyet)"/>'
                      f'{"".join(icerik.split("<!--UST-->")[1:])}</svg>'
