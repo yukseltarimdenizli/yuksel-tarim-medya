@@ -107,8 +107,7 @@ def s_mimza(p):
     g += pop(f'<rect x="90" y="975" width="900" height="96" rx="48" fill="#14281A" stroke="#E2B654" stroke-width="5"/>'
              f'<text x="540" y="1038" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">📞 {TELEFON}</text>', A.get("tel", 50), 540, 1023)
     g += f'<text x="540" y="1122" text-anchor="middle" font-size="38" font-weight="800" fill="#E2B654">🌐 {SITE}</text>'
-    g += ('<g class="takip" transform="translate(340 1150)"><rect class="btn" width="400" height="104" rx="52" fill="#FE2C55" filter="url(#golge)"/>'
-          '<text class="btnyazi" x="200" y="70" text-anchor="middle" font-size="48" font-weight="900" fill="#fff">+ Takip et</text><text class="el" x="230" y="190" font-size="100">👆</text></g>')
+    g += pop('<text x="540" y="1215" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">Traktör Galericiler Sitesi · Denizli 📍</text>', A.get("tel", 50) + 8, 540, 1200)
     return g, (540, 900, 1.0, 1.02)
 
 
@@ -122,8 +121,6 @@ dv.JS_EK += r"""
 Object.assign(SAHNE,{
  mbayi(el,t){ clouds(el,t); sallan(el,t); poplar(el,t); },
  mkopru(el,t){ pipf(el,t); bslk(el,t); poplar(el,t); },
- mimza(el,t){ poplar(el,t); const A=JSON.parse(el.dataset.a||'{}'), TP=A.tap??60, tap=t-TP, bas=tap>0&&tap<8, ya=tap>=4; const elx=$('.el',el);
-   elx.setAttribute('transform',`translate(${(1-ease((t-TP+30)/22))*-160} ${(1-ease((t-TP+30)/22))*220 + (bas?-12:0)})`); elx.setAttribute('opacity', ease((t-TP+32)/6));
-   $('.btn',el).setAttribute('fill', ya?'#43a047':'#FE2C55'); $('.btnyazi',el).textContent = ya?'✓ Takip edildi':'+ Takip et'; },
+ mimza(el,t){ poplar(el,t); },
 });
 """
