@@ -209,6 +209,12 @@ const R={
    const pr=$('.price',el); if(pr){ const s=spring(t-30,{damping:10,stiffness:120}); S(pr,{transform:`scale(${s})`,opacity:Math.min(1,s*2)});
      const v=+$('b',pr).dataset.v, kk=lerp(t,[32,60],[0,1],eo); $('b',pr).textContent=(kk>=1?v:Math.round(v*kk/1000)*1000).toLocaleString('tr-TR'); }
    pops(el,'.perk',t-48,7); pops(el,'.chip',t-40,6); S($('.foot',el),{transform:`translateY(${(1-spring(t-12,{damping:16}))*160}px)`}); },
+ kredi(el,t0,d){ const t=t0+80, kb=lerp(t0,[0,d],[0,1]);
+   S($('.tfbg',el),{transform:`scale(${1.15-0.1*kb})`}); S($('.hdr',el),{opacity:1});
+   const p=1+0.035*Math.sin(t0*0.22); S($('.kr-bant',el),{transform:`rotate(-3deg) scale(${p})`});
+   S($('.kr-dev',el),{transform:`scale(${1+0.02*Math.sin(t0*0.22+1.2)})`});
+   $$('.kk',el).forEach((c,i)=>{ const s=spring(t0-4-i*7,{damping:12,stiffness:110}); S(c,{transform:`translateY(${(1-s)*500+Math.sin(t0*0.08+i)*6}px) rotate(${(i-1)*5}deg)`,opacity:Math.min(1,s*2)}); });
+   pops(el,'.perk',t-48,7); S($('.foot',el),{transform:'translateY(0px)'}); },
  tamfoto(el,t,d){ const cfg=SCENES[el.dataset.i], kb=lerp(t,[0,d],[0,1]); const [x0,y0,s0,x1,y1,s1]=cfg.kb||[0,0,1.14,0,-40,1.02];
    S($('.tfbg',el),{transform:`translate(${x0+(x1-x0)*kb}px,${y0+(y1-y0)*kb}px) scale(${s0+(s1-s0)*kb})`});
    S($('.hdr',el),{opacity:lerp(t,[2,14],[0,1])});
@@ -407,6 +413,31 @@ def build(cfg):
                          f'<div class="abs" style="left:64px;right:110px;top:{alt_y}px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">'
                          + price + (f'<div class="chips" style="position:static">{chips}</div>' if chips else "")
                          + (f'<div class="perks" style="position:static">{perks}</div>' if perks else "") + f'</div>{FOOT}</div>')
+        elif t == "kredi":
+            # Kredi/kampanya açılışı (kullanıcı isteği 30.11.2026: "250 bin TL göze çarpsın"): dev rakam + PEŞİNATSIZ bandı ilk karede hazır.
+            s.setdefault("dur", 190)
+            im = uri(s["bg"])
+            kartlar = "".join(f'<div class="kk abs" style="left:{90 + j*310}px;top:{s.get("kart_y",1010)}px;width:290px;height:220px;border-radius:18px;overflow:hidden;'
+                              f'border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.55);background:url({uri(k)}) center/cover"></div>'
+                              for j, k in enumerate(s.get("kartlar", [])[:3]))
+            perks = "".join(f'<div class="perk"><i>✓</i>{esc(c)}</div>' for c in s.get("perks", []))
+            parts.append(f'<div class="sc" data-i="{i}" style="background:#0f2014;overflow:hidden">'
+                         f'<div class="tfbg abs" style="inset:0;background-image:url({im});background-size:cover;background-position:center;filter:brightness(.55) saturate(1.1)"></div>'
+                         f'<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 32%,rgba(10,22,14,.35),rgba(10,22,14,.85) 75%)"></div>'
+                         f'{hdr(logo)}'
+                         f'<div class="abs" style="left:40px;right:40px;top:{s.get("ust_y",215)}px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">'
+                         f'<div class="kick kr-k" style="font-size:34px">{esc(s.get("kicker",""))}</div>'
+                         f'<div class="kr-dev" style="font-size:{s.get("dev_fs",206)}px;font-weight:800;line-height:1.02;color:var(--au);letter-spacing:-4px;'
+                         f'text-shadow:0 10px 0 #7a5a12,0 22px 50px rgba(0,0,0,.75)">{esc(s["dev"])}</div>'
+                         f'<div class="kr-alt" style="font-size:78px;font-weight:800;color:#fff;line-height:1;margin-top:-6px;text-shadow:0 6px 24px rgba(0,0,0,.8)">{esc(s.get("dev_alt",""))}</div>'
+                         f'<div class="kr-bant" style="margin-top:34px;padding:10px 54px 18px;background:#C62828;border-radius:22px;transform:rotate(-3deg);'
+                         f'box-shadow:0 16px 40px rgba(0,0,0,.6);border:6px solid #fff"><span style="font-size:{s.get("bant_fs",128)}px;font-weight:900;color:#fff;letter-spacing:2px">{esc(s.get("bant",""))}</span></div>'
+                         f'<div class="kr-sub" style="margin-top:30px;font-size:46px;font-weight:700;color:#fff;line-height:1.3;text-shadow:0 4px 20px rgba(0,0,0,.85)">{esc(s.get("sub",""))}</div>'
+                         f'</div>{kartlar}'
+                         + (f'<div class="perks abs" style="left:64px;right:64px;top:{s.get("perk_y",1290)}px;justify-content:center">{perks}</div>' if perks else "")
+                         + "".join(f'<div class="abs kr-not" style="left:64px;right:64px;top:{s.get("not_y",1400)+j*74}px;text-align:center;font-size:44px;font-weight:{800 if j==0 else 600};'
+                                   f'color:{"var(--au)" if j==0 else "#fff"};text-shadow:0 4px 18px rgba(0,0,0,.85)">{esc(x)}</div>' for j, x in enumerate(s.get("notlar", [])))
+                         + f'{FOOT}</div>')
         elif t == "tamfoto":
             # Dikey TAM EKRAN fotoğraf arka plan (kırpmadan, kullanıcı isteği 30.10.2026) + güvenli alanda yazı (y 285-1480).
             s.setdefault("dur", 120)
