@@ -40,8 +40,8 @@ def bayi_arka():
     # tabela
     g += ('<rect x="60" y="560" width="960" height="210" rx="22" fill="#2F5737" stroke="#E2B654" stroke-width="10" filter="url(#golge)"/>'
           '<circle cx="190" cy="665" r="78" fill="#F7F1E3" stroke="#E2B654" stroke-width="6"/><image href="LOGO" x="122" y="597" width="136" height="136"/>'
-          '<text x="610" y="660" text-anchor="middle" font-size="92" font-weight="900" fill="#fff" letter-spacing="3">YÜKSEL TARIM</text>'
-          '<text x="610" y="728" text-anchor="middle" font-size="40" font-weight="800" fill="#E2B654" letter-spacing="4">TARIM MAKİNELERİ · DENİZLİ</text>')
+          '<text x="640" y="652" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs" font-size="66" font-weight="900" fill="#fff" letter-spacing="2">YÜKSEL TARIM DENİZLİ</text>'
+          '<text x="640" y="724" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs" font-size="35" font-weight="800" fill="#E2B654" letter-spacing="2">TARIM MAKİNELERİ · LS TRACTOR YETKİLİ BAYİİ</text>')
     # bayraklar
     for x in (30, 1050):
         g += f'<rect x="{x-5}" y="470" width="10" height="560" fill="#9e9e9e"/><path d="M{x+5} 480 q60 -20 90 20 q-40 30 -90 120 Z" fill="#E2B654"/>' if x < 500 else \
