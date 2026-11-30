@@ -124,3 +124,63 @@ Object.assign(SAHNE,{
  mimza(el,t){ poplar(el,t); },
 });
 """
+
+def s_mvitrin(p):
+    """Ürün çeşitliliği vitrini: sol sütun SIFIR, sağ sütun 2. EL; gerçek site fotoğrafları + kısa etiket.
+    p: baslik, alt (üst küçük satır), sifir [[foto, etiket]x3], ikinci [[foto, etiket]x3], perk (alt satır)."""
+    A = p.get("_a", {})
+    g = '<rect width="1080" height="1920" fill="#F7F1E3"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#efe5cc"/>' for x, y, r in [(120, 1320, 90), (980, 1300, 140)])
+    if p.get("alt"):
+        g += f'<text x="540" y="368" text-anchor="middle" font-size="34" font-weight="800" fill="#6d5c3c">{p["alt"]}</text>'
+    for k, (cx, ad, renk, liste) in enumerate([(275, "SIFIR", "#2F5737", p.get("sifir", [])), (805, "2. EL", "#c26a1b", p.get("ikinci", []))]):
+        g += pop(hap(cx, 408, ad, renk, "#fff", 36, 240), A.get("bas", 4) + k * 6, cx, 408)
+        for i, (foto, et) in enumerate(liste[:3]):
+            y = 462 + i * 238
+            cid = f"vt{k}{i}"
+            kartg = (f'<defs><clipPath id="{cid}"><rect x="{cx-235}" y="{y}" width="470" height="168" rx="18"/></clipPath></defs>'
+                     + kart(cx - 245, y - 10, 490, 228, "#fff", 26)
+                     + f'<g clip-path="url(#{cid})"><image href="{_uri(foto)}" x="{cx-235}" y="{y}" width="470" height="168" preserveAspectRatio="xMidYMid slice"/></g>'
+                     + f'<text x="{cx}" y="{y+205}" text-anchor="middle" font-size="{30 if len(et) > 22 else 34}" font-weight="900" fill="{renk}">{et}</text>')
+            g += pop(kartg, A.get("k0", 10) + (k * 3 + i) * 5, cx, y + 110)
+    if p.get("perk"):
+        g += pop(hap(540, 1222, p["perk"], "#14281A", "#FFD54F", 32), A.get("perk", 40), 540, 1222)
+    g += U + dv.baslik(p.get("baslik", "YEM KARMA ÇEŞİTLERİ"), "#2F5737")
+    return g, (540, 900, 1.0, 1.03)
+
+
+dv.SAHNELER["mvitrin"] = s_mvitrin
+dv.ANIM_EK["mvitrin"] = lambda p, kt, n: {"bas": 4, "k0": 10, "perk": _kt(kt, "kredi", 60) - 3}
+dv.JS_EK += r"""
+Object.assign(SAHNE,{ mvitrin(el,t){ bslk(el,t); poplar(el,t); } });
+"""
+
+def s_molcu(p):
+    """Ölçü yelpazesi: büyüyen yem karma çizimleri + en küçük/en büyük ölçü (yalnız kullanıcının verdiği uçlar yazılır).
+    p: ust, kucuk, buyuk, alt, not_"""
+    A = p.get("_a", {})
+    g = '<rect width="1080" height="1920" fill="#2F5737"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#36633f"/>' for x, y, r in [(100, 760, 120), (1000, 1500, 200), (960, 300, 70)])
+    g += '<rect x="0" y="1300" width="1080" height="620" fill="#264a2e"/>'
+    g += pop(hap(540, 400, p.get("ust", "SIFIR İZELMAK"), "#E2B654", "#14281A", 46), A.get("ust", 4), 540, 400)
+    g += pop(f'<text x="540" y="585" text-anchor="middle" font-size="120" font-weight="900" fill="#fff">{p.get("kucuk","2,5 m³")} <tspan fill="#FFD54F">➜</tspan> {p.get("buyuk","20 m³")}</text>', A.get("aralik", 12), 540, 545)
+    # büyüyen kazanlar (taban çizgisi y=1060)
+    for i, sc in enumerate([.16, .22, .29, .37]):
+        x = 170 + i * 245 - (i * 10)
+        dolu = "".join(f'<circle cx="{-210+(k*53)%420}" cy="{70+(k*41)%330}" r="{14+k%3*4}" fill="{["#e8c547","#7cb342","#8d5a2b"][k%3]}"/>' for k in range(70))
+        hel = "".join(f'<path d="M0 {60+j*52} Q{90 if j%2 else -90} {86+j*52} 0 {112+j*52}" stroke="#455a64" stroke-width="16" fill="none" stroke-linecap="round"/>' for j in range(7))
+        kz = karma_kazan(0, 0, 1.0).replace("YEM KARMA", "").replace('<g class="yemler"></g>', dolu).replace('<g class="helezon"></g>', hel)
+        g += pop(f'<g transform="translate({x} {1060 - 560*sc}) scale({sc})">{kz}</g>', A.get("k0", 20) + i * 6, x, 1000)
+    g += '<path d="M90 1085 H990" stroke="#E2B654" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>'
+    g += f'<text x="170" y="1140" text-anchor="middle" font-size="40" font-weight="900" fill="#FFD54F">{p.get("kucuk","2,5 m³")}</text>'
+    g += f'<text x="890" y="1140" text-anchor="middle" font-size="40" font-weight="900" fill="#FFD54F">{p.get("buyuk","20 m³")}</text>'
+    if p.get("alt"):
+        g += pop(f'<text x="540" y="700" text-anchor="middle" font-size="46" font-weight="900" fill="#E2B654">{p["alt"]}</text>', A.get("alt", 30), 540, 690)
+    if p.get("not_"):
+        g += pop(hap(540, 1222, p["not_"], "#14281A", "#FFD54F", 34), A.get("not", 60), 540, 1222)
+    return g, (540, 900, 1.0, 1.03)
+
+
+dv.SAHNELER["molcu"] = s_molcu
+dv.ANIM_EK["molcu"] = lambda p, kt, n: {"ust": 4, "aralik": 10, "k0": 18, "alt": _kt(kt, "her", 40) - 3, "not": _kt(kt, "sitede", 80) - 3}
+dv.JS_EK += r"""
+Object.assign(SAHNE,{ molcu(el,t){ poplar(el,t); } });
+"""
