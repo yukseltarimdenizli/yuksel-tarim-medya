@@ -186,3 +186,41 @@ dv.ANIM_EK["molcu"] = lambda p, kt, n: {"ust": 4, "aralik": 10, "k0": 18, "alt":
 dv.JS_EK += r"""
 Object.assign(SAHNE,{ molcu(el,t){ poplar(el,t); } });
 """
+
+def s_mmarka(p):
+    """Marka vitrini: üstte büyük kahraman kart (ör. dönerli), altta iki küçük kart (ör. standart modeller).
+    p: baslik, alt, buyuk [foto, etiket, rozet], kucuk [[foto, etiket, rozet] x2], perk, fiyat_not (ops.)"""
+    A = p.get("_a", {})
+    g = '<rect width="1080" height="1920" fill="#F7F1E3"/>' + "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#efe5cc"/>' for x, y, r in [(120, 1320, 90), (980, 1300, 140)])
+    if p.get("alt"):
+        g += f'<text x="540" y="368" text-anchor="middle" font-size="34" font-weight="800" fill="#6d5c3c">{p["alt"]}</text>'
+    b = p.get("buyuk")
+    if b:
+        foto, et, roz = (b + ["", ""])[:3]
+        kg = ('<defs><clipPath id="mmb"><rect x="90" y="410" width="900" height="420" rx="24"/></clipPath></defs>' + kart(80, 395, 920, 495, "#fff", 32)
+              + f'<g clip-path="url(#mmb)"><image href="{_uri(foto)}" x="90" y="410" width="900" height="420" preserveAspectRatio="xMidYMid slice"/></g>'
+              + f'<text x="540" y="872" text-anchor="middle" font-size="46" font-weight="900" fill="#c62828">{et}</text>')
+        if roz:
+            kg += hap(860, 448, roz, "#c62828", "#fff", 30)
+        g += pop(kg, A.get("b", 8), 540, 650)
+    for i, k in enumerate(p.get("kucuk", [])[:2]):
+        foto, et, roz = (k + ["", ""])[:3]
+        cx = 300 + i * 480
+        cid = f"mmk{i}"
+        kg = (f'<defs><clipPath id="{cid}"><rect x="{cx-215}" y="930" width="430" height="190" rx="18"/></clipPath></defs>' + kart(cx - 225, 920, 450, 255, "#fff", 26)
+              + f'<g clip-path="url(#{cid})"><image href="{_uri(foto)}" x="{cx-215}" y="930" width="430" height="190" preserveAspectRatio="xMidYMid slice"/></g>'
+              + f'<text x="{cx}" y="1158" text-anchor="middle" font-size="32" font-weight="900" fill="#1565c0">{et}</text>')
+        if roz:
+            kg += hap(cx + 120, 962, roz, "#1565c0", "#fff", 26)
+        g += pop(kg, A.get("k", 30) + i * 6, cx, 1060)
+    if p.get("perk"):
+        g += pop(hap(540, 1238, p["perk"], "#14281A", "#FFD54F", 32), A.get("perk", 50), 540, 1238)
+    g += U + dv.baslik(p.get("baslik", "VİTRİN"), "#2F5737")
+    return g, (540, 900, 1.0, 1.03)
+
+
+dv.SAHNELER["mmarka"] = s_mmarka
+dv.ANIM_EK["mmarka"] = lambda p, kt, n: {"b": 8, "k": _kt(kt, p.get("k_kelime", "standart"), 40) - 3, "perk": _kt(kt, "kredi", 70) - 3}
+dv.JS_EK += r"""
+Object.assign(SAHNE,{ mmarka(el,t){ bslk(el,t); poplar(el,t); } });
+"""
