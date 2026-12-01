@@ -189,6 +189,16 @@ Kayıt türü "Teslimat / müşteri" ve ürün seçilmemişse video sitedeki **R
 - **Onay kuralı (kullanıcı kararı 23.11.2026):** Dayı Soruyor videoları kullanıcı videoyu izleyip sohbette onay vermeden Buffer/Metricool'a PLANLANMAZ. Video bitince kullanıcıya gönderilir; onay gelince yüklenip planlanır.
 - Kalite kuralı (kullanıcı isteği): her sahne önce ayrıntılı planlanır; render öncesi tüm video saniye saniye, kritik sahneler yarım saniyede bir karelenip incelenir; sorunlar düzeltilmeden gönderilmez.
 
+### Dayı Soruyor performans raporu (kullanıcı kararı 01.12.2026: "rapor istediğim zaman aynen böyle çıkaralım")
+Kullanıcı "rapor çıkar" deyince bu düzende **tek sayfa A4 PDF** hazırlanır (ilk örnek: 1 Aralık raporu; şablon `rapor/dayi_rapor.py`, örnek veri `rapor/ornek_veri/`).
+1. **Veri (kullanıcının Chrome'u, Claude in Chrome):**
+   - TikTok Studio → Gönderiler (`tiktok.com/tiktokstudio/content`), arama kutusuna "dayı" yaz → her bölümün video id'si. Her biri için `tiktokstudio/analytics/<id>` → paylaşım tarihi, izlenme, beğeni, yorum, paylaşım, kaydetme, toplam oynatma süresi, ort. izlenme süresi, tamamı izlendi %, yeni takipçi, trafik kaynağı (Sizin İçin %). Takipçi kitlesi: `tiktokstudio/analytics/followers`.
+   - Facebook: kullanıcının açtığı **Profesyonel Pano İçerik Kütüphanesi** (`facebook.com/professional_dashboard/content/content_library/?date_range=LAST_28D&...&keyword=dayı`) → bölüm başına görüntüleme, görüntüleyen, etkileşim, **takip**, ort. izleme, 3 sn ve 1 dk izlenme. Meta Business Suite İçerik tablosunda (`business.facebook.com/latest/insights/content`; arama kutusu çalışmıyor, tarih/saatle eşleştir) bölüm başına beğeni, paylaşım, kaydetme ve Dayı dışı gönderilerin görüntüleme/ort. izleme süresi; Sonuçlar sayfasında sayfanın günlük görüntüleme/ziyaret/takip serisi.
+2. **JSON'lar** (`rapor/ornek_veri/` biçiminde): `tiktok_bolumler.json`, `facebook_bolumler.json` (aynı `etiket`: "Özel", "#1"…), `facebook_diger.json`, `facebook_gunluk.json`, `ayar.json` (dönem, veri zamanı, kısa adlar, vurgu başlangıcı, "Ne öğrendik?" maddeleri, ek not). Bulgular YALNIZ okunan verilerden yazılır.
+3. `python3 rapor/dayi_rapor.py <veri_klasoru> <cikti.pdf>` → tek sayfa olduğunu (`pdfinfo`) ve görünümü (`pdftoppm` ile resme çevirip bak) kontrol et; taşarsa bulgu metinlerini kısalt. Dosyayı kullanıcıya gönder.
+4. İsteğe bağlı: aynı veriyle etkileşimli rapor sayfası (Data artifact türü; ilk örnek "Dayı Soruyor Serisi Raporu (17 Kasım – 1 Aralık)"), içinde bölüm başına TikTok + Facebook + toplam tablosu.
+- Rakamlar okunduğu anın değeridir; TikTok 10 binin üstünü yuvarlar (97K). Instagram/YouTube kullanıcı isterse eklenir (YouTube Metricool analizinden).
+
 ### Usta ipucu = rehber videosu (sitedeki "Yararlı Bilgiler" yazıları; kullanıcı onayı 30.10.2026)
 Kayıt türü "Usta ipucu", ürün seçilmemiş ve `rehber` "Yok" değilse video sitedeki bir blog yazısından yapılır:
 1. `python3 uret.py blog_listesi /tmp/is/rehberler.json` çalıştır; plan sayfasında `meta/rehber` belgesinin `items`'ını (slug, baslik, tarih) güncelle,
