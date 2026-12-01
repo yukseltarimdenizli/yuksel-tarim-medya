@@ -100,7 +100,7 @@ ul{{margin:0;padding-left:4mm}} li{{margin-bottom:1mm}}
 </div>
 <div class='ozet'><b>Özet:</b> Dayı Soruyor {A['sure_metni']} iki platformda <b>{f0(S('ti')+S('fi'))}</b> izlenmeye ve <b>{f0(S('tk')+S('fk'))}</b> yeni takipçiye ulaştı. Sesli bir bölüm Facebook'ta diğer paylaşımlarımızın ortalama <b>{kat} katı</b> izleniyor; Facebook sayfasına gelen günlük takip <b>{f1(t_once)}</b>'ten <b>{t_sonra}</b>'a çıktı.</div>
 <h2>Her bölüm: TikTok + Facebook</h2>
-<table><tr><th class='l'>Bölüm</th><th class='l'>Konu</th><th>TikTok izlenme</th><th>Facebook görüntüleme</th><th>Toplam izlenme</th><th>TikTok takipçi</th><th>Facebook takip</th><th>Toplam takipçi</th><th>Paylaşım</th><th>Kaydetme</th><th>İzleme sn TT/FB</th></tr>{tr}</table>
+<table><tr><th class='l'>Bölüm</th><th class='l'>Konu</th><th>TikTok izlenme</th><th>Facebook görüntüleme</th><th>Toplam izlenme</th><th>TikTok takipçi</th><th>Facebook takip</th><th>Toplam takipçi</th><th>Paylaşım</th><th>Kaydetme</th><th>Ort. izleme süresi<br>TikTok / FB (sn)</th></tr>{tr}</table>
 <div class='iki'>
 <div class='panel'><h2>Bölüm bölüm izlenme</h2>{''.join(c1)}</div>
 <div class='panel'><h2>Facebook sayfası: günlük yeni takip ({A['gunluk_aralik']})</h2>{''.join(c2)}<div class='not'>Gri: önceki dönem · Turuncu: {A['vurgu_metni']}</div></div>
