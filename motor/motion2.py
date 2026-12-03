@@ -189,7 +189,7 @@ const R={
  galeri(el,t0,d){ const cfg=SCENES[el.dataset.i], kb=lerp(t0,[0,d],[0,1]), st=cfg.stil||'deste', P=cfg.periyot||42;
    // anlik: videonun İLK sahnesi (kanca) — yazı, fiyat ve rozetler ilk karede hazır; kartlar hemen gelir (kullanıcı kararı 06.11.2026)
    // hizli: sonraki ürün sahneleri — tüm gecikmeler kısalır
-   const t = cfg.anlik ? t0+80 : (cfg.hizli ? t0*1.8 : t0), tk = cfg.anlik ? t0+6 : (cfg.hizli ? t0*1.6 : t0);
+   const t = cfg.anlik ? t0+80 : (cfg.hizli ? t0*1.8 : t0), tk = cfg.anlik ? t0+40 : (cfg.hizli ? t0*1.6 : t0);  // 03.12.2026: anlik'ta büyük kart da ilk karede hazır
    S($('.tfbg',el),{transform:`scale(${1.12-0.1*kb}) translateY(${-30*kb}px)`}); if(cfg.anlik) S($('.tfbg',el),{transform:`scale(${1.18-0.16*kb}) translateY(${-30*kb}px)`});
    S($('.hdr',el),{opacity:lerp(t,[2,14],[0,1])});
    const k=spring(t-6,{damping:14,stiffness:120}); S($('.kick',el),{transform:`scale(${k})`,opacity:Math.min(1,k*2)});
@@ -199,7 +199,7 @@ const R={
    cards.forEach((c,i)=>{ let tr='',op=1,z=0;
      if(st==='deste'){ const tt=Math.max(0,tk-30); let dd=((i*P-tt)%(n*P)+n*P)%(n*P)/P;  // 0 = öndeki
        if(dd>n-0.35){ const f=(dd-(n-0.35))/0.35; tr=`translateX(${-1300*(1-f)}px) rotate(${-22*(1-f)}deg)`; z=200; op=1; }
-       else { const fl=Math.floor(dd), fr=dd-fl, e=fl+eio(fr); tr=`translateY(${-46*e}px) scale(${1-0.08*e}) rotate(${(i%2?3:-3)*Math.min(e,1)}deg)`; z=100-e*10; op=e>2.6?0:1; }
+       else { const fl=Math.floor(dd), fr=dd-fl, e=fl+eio(fr); tr=`translateY(${-24*e}px) scale(${1-0.06*e}) rotate(${(i%2?3:-3)*Math.min(e,1)}deg)`; z=100-e*10; op=e>2.6?0:1; }
        tr=`translateY(${(1-ent)*700}px) `+tr; op*=Math.min(1,ent*3); }
      else if(st==='karusel'){ const tt=Math.max(0,tk-24)/P, fl=Math.floor(tt), stp=fl+eio(tt-fl); const a=(i-stp)*2*Math.PI/n, R=cfg.yaricap||430;
        const x=Math.sin(a)*R, zz=Math.cos(a); tr=`translateX(${x}px) translateZ(${(zz-1)*R}px) rotateY(${a*180/Math.PI}deg) scale(${0.7+0.3*ent})`; z=Math.round(zz*100); op=(0.35+0.65*(zz+1)/2)*Math.min(1,ent*1.5); }
@@ -391,7 +391,7 @@ def build(cfg):
         elif t == "galeri":
             # Tam ekran ürün fotoğrafı arka plan + önde diğer fotoğraflar döner (stil: deste | karusel | polaroid). Kullanıcı isteği 01.11.2026.
             s.setdefault("dur", 210)
-            im = uri(s["bg"]); cw, ch = s.get("kart_w", 760), s.get("kart_h", 540); cy = s.get("kart_y", 1010)
+            im = uri(s["bg"]); cw, ch = s.get("kart_w", 920), s.get("kart_h", 690); cy = s.get("kart_y", 935)
             kartlar = "".join(f'<div class="gk abs" style="left:50%;top:50%;width:{cw}px;height:{ch}px;margin:-{ch//2}px 0 0 -{cw//2}px;border-radius:26px;'
                               f'border:10px solid #fff;background:#fff url({uri(x if isinstance(x,str) else x[0])}) {("center" if isinstance(x,str) else x[1])}/cover;'
                               f'box-shadow:0 30px 70px rgba(0,0,0,.55)"></div>' for x in s["kartlar"])
@@ -399,7 +399,7 @@ def build(cfg):
                      f'<b data-v="{int(s["price"])}">0</b><span>TL</span></div>') if s.get("price") else ""
             perks = "".join(f'<div class="perk"><i>✓</i>{esc(c)}</div>' for c in s.get("perks", []))
             chips = "".join(f'<div class="chip">{esc(c)}</div>' for c in s.get("chips", []))
-            alt_y = s.get("alt_y", cy + ch // 2 + 90)
+            alt_y = s.get("alt_y", cy + ch // 2 + 70)
             parts.append(f'<div class="sc" data-i="{i}" style="background:#0f2014;overflow:hidden">'
                          f'<div class="tfbg abs" style="inset:0;background:url({im}) {s.get("pos","center")}/cover;filter:brightness({s.get("parlak",.8)}) saturate(1.1) blur({s.get("bulanik",0)}px)"></div>'
                          f'<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(10,22,14,.85) 0%,rgba(10,22,14,.5) 20%,rgba(10,22,14,.15) 40%,rgba(10,22,14,.15) 62%,rgba(10,22,14,.7) 80%,rgba(10,22,14,.92) 100%)"></div>'

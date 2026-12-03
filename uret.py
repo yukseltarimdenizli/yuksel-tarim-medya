@@ -149,9 +149,9 @@ def galeri_sahnesi(b, n, klasor, kayit):
           "kicker": etiket_ust(b["plan_adi"]), "title": ad, "fs": 110 if len(ad) <= 12 else max(64, int(110 * 12 / len(ad))),
           "perks": odeme_secenekleri(b.get("ikinci_el")), "dur": 215}
     if stil == "karusel":
-        sc.update(kart_w=640, kart_h=470)
+        sc.update(kart_w=860, kart_h=645, kart_y=935, yaricap=380)  # 03.12.2026: kartlar büyütüldü (kullanıcı: "küçük kalıyor")
     if stil == "polaroid":
-        sc.update(kart_w=660, kart_h=470, kart_y=950, alt_y=1330, aralik=28)
+        sc.update(kart_w=860, kart_h=620, kart_y=960, alt_y=1330, aralik=28)
     if b.get("fiyat"):
         sc["price"] = b["fiyat"]
         sc["price_label"] = "KAMPANYA FİYATI" if kayit.get("type") == "Kampanya" else "FİYAT"
