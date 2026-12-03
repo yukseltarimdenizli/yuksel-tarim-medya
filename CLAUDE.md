@@ -282,6 +282,8 @@ NOT (06.11.2026): Ürünlü ve firma tanıtımı videolarında ayrı kapak YOK (
   - **Cami fotoğrafı:** `camiler.json` (Wikimedia Commons, CC BY) dönüşümlü; `kayit.json`'a `"_cami_son"` (meta/cami `son`) ver, taslak son kullanılmayanı seçer.
     Planlandıktan sonra `meta/cami` belgesinin `son` listesine seçilen `cami_id`'yi ekle (belge yoksa oluştur). Yeni fotoğraf eklenecekse yalnızca
     CC0/CC BY/kamu malı, insan yüzü öne çıkmayan, geniş açılı ve ≥1600 px fotoğraf; `camiler/`'a koy, `camiler.json`'a kredisiyle ekle.
+    **Denizli camileri (kullanıcı kararı 03.12.2026):** CC BY-SA / Free Art License fotoğraflar da kullanılır (Ulu Camii, Kaleiçi Arasta, Delikliçınar); bunlarda kredi satırına "· Bu video da CC BY-SA 4.0 ile paylaşılır" eklenir (ShareAlike şartı). `etiket` alanı ("Ulu Camii · Denizli") videoda dua panelinin üstünde küçük ve silik yazılır (kullanıcı isteği: cami adı hafifçe görünsün). Kare/yatay fotoğrafta "ust" stilinde cami gövdesi panelin altında kalabilir; kareye bakıp gerekirse dikey fotoğraf seç.
+    **Ney müziği:** plan sayfasından indirilemezse aynı parçanın kullanıldığı eski Cuma videosunun sesi alınabilir (dini videolarda başka ses yok), ör. 13.11 videosu = ney_makam.
   - **Açıklama:** kısa ve samimi (dua + tebrik), satış YOK; sonuna fotoğrafın `kredi` satırı ve müziğin `kredi` satırı (doluysa) eklenir.
 - Birden fazla ürün varsa videoda ve açıklamada KÜÇÜKTEN BÜYÜĞE sırala (ör. 4'lü → 5'li, 40 HP → 101 HP, 3 m³ → 6 m³; ölçü yoksa ucuzdan pahalıya).
 - Ürünlerin hep aynı türden olmaması önemli; bir haftayı tek ürünle doldurma (bu, planlama yapılırken geçerli; kayıtları değiştirme).
