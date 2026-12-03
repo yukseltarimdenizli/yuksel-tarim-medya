@@ -144,6 +144,39 @@ def s_qcatal(p):
     return g, (540, 860, 1.0, 1.02)
 
 
+def kapak_kuyruk(p):
+    """Konuya özel kapak: lacivert zemin, dev devir ibresi 1000'e dayanmış, dönen mil, köşede şaşkın Hasan Dayı."""
+    g = ('<defs><linearGradient id="kq_z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b2a"/><stop offset="1" stop-color="#1c3d63"/></linearGradient>'
+         '<radialGradient id="kq_g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5252" stop-opacity=".55"/><stop offset="1" stop-color="#ff5252" stop-opacity="0"/></radialGradient></defs>'
+         '<rect width="1080" height="1920" fill="url(#kq_z)"/>')
+    cx, cy, r = 540, 1240, 390
+    g += f'<circle cx="{cx+260}" cy="{cy-330}" r="300" fill="url(#kq_g)"/>'
+    g += f'<path d="M{cx-r-40} {cy+20} A{r+40} {r+40} 0 0 1 {cx+r+40} {cy+20} Z" fill="#263238" stroke="#90a4ae" stroke-width="6"/>'
+    g += f'<path d="M{cx-r} {cy+10} A{r} {r} 0 0 1 {cx+r} {cy+10} Z" fill="#fdfaf2"/>'
+    a0, a1 = math.radians(-90 + 900 / 1200 * 180), math.radians(90)
+    g += f'<path d="M{cx+math.sin(a0)*r*.9:.1f} {cy-math.cos(a0)*r*.9:.1f} A{r*.9:.0f} {r*.9:.0f} 0 0 1 {cx+math.sin(a1)*r*.9:.1f} {cy-math.cos(a1)*r*.9:.1f}" stroke="#e53935" stroke-width="34" fill="none"/>'
+    for v in range(0, 1201, 100):
+        a = math.radians(-90 + v / 1200 * 180)
+        g += f'<path d="M{cx+math.sin(a)*r*.80:.1f} {cy-math.cos(a)*r*.80:.1f} L{cx+math.sin(a)*r*.96:.1f} {cy-math.cos(a)*r*.96:.1f}" stroke="#455a64" stroke-width="6"/>'
+    for v, c in ((540, YESIL), (1000, KIRMIZI)):
+        a = math.radians(-90 + v / 1200 * 180)
+        lx, ly = cx + math.sin(a) * r * .58, cy - math.cos(a) * r * .58
+        g += (f'<rect x="{lx-95:.0f}" y="{ly-48:.0f}" width="190" height="96" rx="48" fill="{c}"/>'
+              f'<text x="{lx:.0f}" y="{ly+20:.0f}" text-anchor="middle" font-size="60" font-weight="900" fill="#fff">{v}</text>')
+    a = -90 + 1150 / 1200 * 180
+    g += (f'<g transform="translate({cx} {cy}) rotate({a:.1f})"><path d="M-20 0 L-6 {-r*.95:.0f} L6 {-r*.95:.0f} L20 0 Z" fill="#d32f2f"/></g>'
+          f'<circle cx="{cx}" cy="{cy}" r="44" fill="#263238"/>')
+    for k, (x, y, rr) in enumerate([(870, 870, 26), (950, 980, 18), (800, 800, 14)]):
+        g += f'<text x="{x}" y="{y}" font-size="{rr*3}" text-anchor="middle">⚡</text>'
+    g += (f'<g transform="translate(185 1330)">'
+          + "".join(f'<path d="M{math.cos(math.radians(d))*175:.0f} {math.sin(math.radians(d))*175:.0f} A175 175 0 0 1 {math.cos(math.radians(d+50))*175:.0f} {math.sin(math.radians(d+50))*175:.0f}" stroke="#FFD54F" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>' for d in (200, 20))
+          + f'<g transform="rotate(18)">{mil_ucu(130, 6)}</g></g>')
+    g += dv.kisi(900, 1960, .8, "kasketli", "bel", "endise", "kisi-dayi")
+    return g
+
+
+dv.KAPAK_GORSEL["kuyruk"] = kapak_kuyruk
+
 dv.SAHNELER.update({"qdayi": s_qdayi, "qdevir": s_qdevir, "qdis": s_qdis, "qgaz": s_qgaz, "qcatal": s_qcatal})
 dv.ANIM_EK.update({
     "qdayi": lambda p, kt, n: {"kanca": 6},

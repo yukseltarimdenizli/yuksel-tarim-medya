@@ -132,7 +132,12 @@ def s_kapanis(p):
     return g, (540, 1100, 1.0, 1.04)
 
 
+KAPAK_GORSEL = {}  # 03.12.2026 (kullanıcı): her bölümün kapağı konuya özel; ad -> fn(p) -> svg
+
+
 def s_kapak(p):
+    if p.get("gorsel") in KAPAK_GORSEL:
+        return KAPAK_GORSEL[p["gorsel"]](p), (540, 960, 1.0, 1.0)
     g = arka.manzara()
     g += kisi(300, 1440, .74, "kasketli", "bel", "normal", "kisi-dayi") + kisi(790, 1440, .74, "genc", "isaret", "mutlu", "kisi-usta")
     return g, (540, 960, 1.0, 1.0)
