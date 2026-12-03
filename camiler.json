@@ -1,6 +1,83 @@
 {
- "_aciklama": "Dini paylaşımlarda kullanılan cami fotoğrafları (Wikimedia Commons, ticari kullanım serbest, isim belirtmek şart). 'kredi' satırı açıklamaya eklenir.",
+ "_aciklama": "Dini paylaşımlarda kullanılan cami fotoğrafları (Wikimedia Commons). 'kredi' satırı açıklamaya eklenir; 'etiket' videoda fotoğrafın üstünde küçük ve silik yazılır. CC BY-SA / Free Art License fotoğraflar kullanıcı onayıyla (03.12.2026) eklendi: kullanılan videonun kendisi de aynı lisansla paylaşılır (kredi satırında yazar).",
  "fotolar": [
+  {
+   "id": "denizli_ulu_minare",
+   "dosya": "camiler/denizli_ulu_minare.jpg",
+   "ad": "Ulu Camii",
+   "etiket": "Ulu Camii · Denizli",
+   "stil": "ust",
+   "pos": "50% 30%",
+   "kredi": "📷 Fotoğraf: Biologg – Wikimedia Commons (CC BY-SA 4.0) · Bu video da CC BY-SA 4.0 ile paylaşılır",
+   "kaynak": "https://commons.wikimedia.org/wiki/File%3ADenizli_Ulu_Camii_10.jpg",
+   "lisans": "CC BY-SA 4.0"
+  },
+  {
+   "id": "denizli_ulu_genis",
+   "dosya": "camiler/denizli_ulu_genis.jpg",
+   "ad": "Ulu Camii",
+   "etiket": "Ulu Camii · Denizli",
+   "stil": "vinyet",
+   "pos": "50% 60%",
+   "kredi": "📷 Fotoğraf: A.Savin – Wikimedia Commons (Free Art License) · Bu video da Free Art License ile paylaşılır",
+   "kaynak": "https://commons.wikimedia.org/wiki/File%3ATR_Denizli_asv2020-02_img02_Ulu_Mosque.jpg",
+   "lisans": "FAL"
+  },
+  {
+   "id": "denizli_arasta",
+   "dosya": "camiler/denizli_arasta.jpg",
+   "ad": "Kaleiçi Arasta Camii",
+   "etiket": "Kaleiçi Arasta Camii · Denizli",
+   "stil": "ust",
+   "pos": "50% 25%",
+   "kredi": "📷 Fotoğraf: Biologg – Wikimedia Commons (CC BY-SA 4.0) · Bu video da CC BY-SA 4.0 ile paylaşılır",
+   "kaynak": "https://commons.wikimedia.org/wiki/File%3AKalei%C3%A7i_Arasta_Mosque%2C_Denizli_10.jpg",
+   "lisans": "CC BY-SA 4.0"
+  },
+  {
+   "id": "denizli_delikli",
+   "dosya": "camiler/denizli_delikli.jpg",
+   "ad": "Delikliçınar",
+   "etiket": "Delikliçınar · Denizli",
+   "stil": "vinyet",
+   "pos": "50% 40%",
+   "kredi": "📷 Fotoğraf: Turquieinfo – Wikimedia Commons (CC BY-SA 4.0) · Bu video da CC BY-SA 4.0 ile paylaşılır",
+   "kaynak": "https://commons.wikimedia.org/wiki/File%3AMosqu%C3%A9e_Delikli%C3%A7%C4%B1nar-Denizli.jpg",
+   "lisans": "CC BY-SA 4.0"
+  },
+  {
+   "id": "denizli_ulu_kubbe",
+   "dosya": "camiler/denizli_ulu_kubbe.jpg",
+   "ad": "Ulu Camii",
+   "etiket": "Ulu Camii · Denizli",
+   "stil": "tam",
+   "pos": "50% 30%",
+   "kredi": "📷 Fotoğraf: Biologg – Wikimedia Commons (CC BY-SA 4.0) · Bu video da CC BY-SA 4.0 ile paylaşılır",
+   "kaynak": "https://commons.wikimedia.org/wiki/File%3ADenizli_Ulu_Camii_19.jpg",
+   "lisans": "CC BY-SA 4.0"
+  },
+  {
+   "id": "denizli_ulu_on",
+   "dosya": "camiler/denizli_ulu_on.jpg",
+   "ad": "Ulu Camii",
+   "etiket": "Ulu Camii · Denizli",
+   "stil": "vinyet",
+   "pos": "50% 50%",
+   "kredi": "📷 Fotoğraf: Biologg – Wikimedia Commons (CC BY-SA 4.0) · Bu video da CC BY-SA 4.0 ile paylaşılır",
+   "kaynak": "https://commons.wikimedia.org/wiki/File%3ADenizli_Ulu_Camii_09.jpg",
+   "lisans": "CC BY-SA 4.0"
+  },
+  {
+   "id": "denizli_ulu_ic",
+   "dosya": "camiler/denizli_ulu_ic.jpg",
+   "ad": "Ulu Camii",
+   "etiket": "Ulu Camii · Denizli",
+   "stil": "vinyet",
+   "pos": "50% 50%",
+   "kredi": "📷 Fotoğraf: Biologg – Wikimedia Commons (CC BY-SA 4.0) · Bu video da CC BY-SA 4.0 ile paylaşılır",
+   "kaynak": "https://commons.wikimedia.org/wiki/File%3ADenizli_Ulu_Camii_14.jpg",
+   "lisans": "CC BY-SA 4.0"
+  },
   {
    "id": "camlica_dis",
    "dosya": "camiler/camlica_dis.jpg",
@@ -8,7 +85,8 @@
    "stil": "ust",
    "pos": "50% 15%",
    "kredi": "📷 Fotoğraf: Mondo79 – Wikimedia Commons (CC BY 2.0)",
-   "kaynak": "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1ca_Mosque_front_view.jpg"
+   "kaynak": "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1ca_Mosque_front_view.jpg",
+   "etiket": "Çamlıca Camii · İstanbul"
   },
   {
    "id": "sultanahmet",
@@ -17,7 +95,8 @@
    "stil": "ust",
    "pos": "60% center",
    "kredi": "📷 Fotoğraf: inyucho – Wikimedia Commons (CC BY 2.0)",
-   "kaynak": "https://commons.wikimedia.org/wiki/File:Blue_Mosque,_Istanbul.jpg"
+   "kaynak": "https://commons.wikimedia.org/wiki/File:Blue_Mosque,_Istanbul.jpg",
+   "etiket": "Sultanahmet Camii · İstanbul"
   },
   {
    "id": "camlica_ic",
@@ -26,7 +105,8 @@
    "stil": "vinyet",
    "pos": "center",
    "kredi": "📷 Fotoğraf: Mondo79 – Wikimedia Commons (CC BY 2.0)",
-   "kaynak": "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1ca_Mosque,_Istanbul_Interiror.jpg"
+   "kaynak": "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1ca_Mosque,_Istanbul_Interiror.jpg",
+   "etiket": "Çamlıca Camii · İstanbul"
   }
  ]
 }

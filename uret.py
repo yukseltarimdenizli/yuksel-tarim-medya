@@ -472,7 +472,7 @@ def taslak(kayit_yolu, klasor):
         cfg["scenes"] = [{"type": "gece", "kicker": kick, "title": baslik_vurgula(title), "sub": satirlar[0] if satirlar else {"CUMA": "Cumanız mübarek, emeğiniz bereketli olsun.", "KANDİL": "Kandiliniz mübarek olsun.", "BAYRAM": "Bayramınız mübarek olsun."}.get(kick, ""), "dur": 120}]
         if cami:
             cfg["scenes"].append({"type": "fotomesaj", "stil": cami["stil"], "pos": cami["pos"],
-                                  "foto": str(pathlib.Path(__file__).parent / cami["dosya"]), "cami_id": cami["id"], "cami_kredi": cami["kredi"],
+                                  "foto": str(pathlib.Path(__file__).parent / cami["dosya"]), "cami_id": cami["id"], "cami_kredi": cami["kredi"], "cami_ad": cami.get("etiket", cami.get("ad", "")),
                                   "kicker": _ust(title) if len(title) < 28 else kick, "title": "x", "dua": dua,
                                   "sub": "Yüksel Tarım ailesi olarak " + ("cumanızı" if kick == "CUMA" else ("kandilinizi" if kick == "KANDİL" else "bayramınızı")) + " tebrik ederiz.", "dur": 190})
         cfg["scenes"].append({"type": "outro", "cta": ""})

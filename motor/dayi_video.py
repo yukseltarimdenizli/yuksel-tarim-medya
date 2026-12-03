@@ -302,7 +302,7 @@ def render(sen, out, ses=None, muzik=None, muzik_bas=0, hizala=True, muzik_ses=0
         if ses:
             cmd += ["-i", ses]; filt.append(f"[1:a]aresample=48000,loudnorm=I=-14:TP=-1.5,aresample=48000,apad=whole_dur={dur},atrim=0:{dur},asetpts=PTS-STARTPTS[v]")
         if muzik:
-            cmd += ["-ss", str(muzik_bas), "-i", muzik]; mi = 2 if ses else 1
+            cmd += ["-stream_loop", "-1", "-ss", str(muzik_bas), "-i", muzik]; mi = 2 if ses else 1
             filt.append(f"[{mi}:a]aresample=48000,atrim=0:{dur},asetpts=PTS-STARTPTS,volume={0.14 if ses else muzik_ses},afade=t=out:st={dur-1.5:.2f}:d=1.5[m]")
         if ses and muzik:
             filt.append("[v][m]amix=inputs=2:duration=longest:normalize=0[a]")
