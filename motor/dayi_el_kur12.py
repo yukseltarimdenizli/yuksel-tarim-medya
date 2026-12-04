@@ -78,7 +78,7 @@ for i,(sahne,kim,j,ek) in enumerate(akis):
     print(f"{i:2d} {sahne:9s} {a:6.2f}-{b:6.2f} {dur:5.2f} | {kel[0][0]} … {kel[-1][0]}")
 open(f'{S}/liste.txt','w').write(''.join(f"file '{f}'\n" for f in dos))
 subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',f'{S}/liste.txt','-c','pcm_s16le',f'{S}/birlesik.wav'],check=True)
-sen={"bant":"DAYI SORUYOR #12","marka":True,"kapak":{"ust":"DAYI SORUYOR #12","gorsel":"cizel","baslik":"Pulluk mu, [çizel mi?]","alt":"Yanlış seçim mazotu yakar 👇","sure":0.2},"parcalar":parcalar}
+sen={"bant":"DAYI SORUYOR #12","marka":True,"kapak":{"ust":"DAYI SORUYOR #12","gorsel":"cizel","baslik":"Pulluk mu,<br>[çizel mi?]","alt":"Yanlış seçim mazotu yakar 👇","sure":0.2},"parcalar":parcalar}
 json.dump(sen,open(f'{W}/senaryo.json','w'),ensure_ascii=False,indent=1)
 print('toplam',round(sum(p['sure'] for p in parcalar),2))
 # kesim noktalarında ses düzeyi
