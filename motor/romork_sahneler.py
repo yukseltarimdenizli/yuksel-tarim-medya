@@ -24,6 +24,83 @@ U = "<!--UST-->"
 YESIL, KIRMIZI, MAVI, KOYU = "#2F5737", "#c62828", "#1565c0", "#14281A"
 
 
+def lastik(cx, cy, r):
+    """Römork lastiği (geniş, balon tipi): siyah, çapraz diş, gri jant."""
+    g = f'<g><circle cx="{cx}" cy="{cy}" r="{r}" fill="#1b1b1b"/>'
+    for k in range(18):
+        a = k * 20
+        g += (f'<path d="M{cx} {cy-r+4} l-10 16 l10 14" stroke="#3a3a3a" stroke-width="7" fill="none" stroke-linejoin="round" '
+              f'transform="rotate({a} {cx} {cy})"/>')
+    g += (f'<circle cx="{cx}" cy="{cy}" r="{r*.6:.0f}" fill="#9ea7ad" stroke="#6b757b" stroke-width="5"/>'
+          f'<circle cx="{cx}" cy="{cy}" r="{r*.42:.0f}" fill="#b7c0c5"/>'
+          + "".join(f'<circle cx="{cx + r*.3*__import__("math").cos(k*1.2566):.0f}" cy="{cy + r*.3*__import__("math").sin(k*1.2566):.0f}" r="5" fill="#555"/>' for k in range(5))
+          + f'<circle cx="{cx}" cy="{cy}" r="{r*.16:.0f}" fill="#263238"/></g>')
+    return g
+
+
+def sersed_tandem(yuk=None):
+    """Siyah Ser-Sed havuz kasa tandem damperli römork (yandan, ön sağda).
+    (0,0) çeki halkası; gövde sola uzanır; teker zemini y=+112 (halka yüksekliği 112). Traktör kabininden yüksek (~880)."""
+    Y = 112                       # zemin
+    x1, x0 = -300, -1450          # gövde ön / arka
+    g = '<g class="rmk">'
+    # çeki oku (uzun, görünür) + halka
+    g += (f'<path d="M0 0 L-170 -40 L{x1+40} -70" stroke="#263238" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+          f'<path d="M-30 4 L-170 -30" stroke="#455a64" stroke-width="6"/><circle cx="0" cy="0" r="16" fill="#263238"/><circle cx="0" cy="0" r="6" fill="#90a4ae"/>'
+          f'<path d="M-200 -36 L-200 60" stroke="#37474f" stroke-width="12"/><rect x="-218" y="56" width="36" height="12" rx="4" fill="#37474f"/>')
+    # şase
+    g += f'<rect x="{x0+40}" y="-110" width="{x1-x0-30}" height="40" rx="8" fill="#212121"/>'
+    # alt gövde (yuvarlatılmış alt köşeler)
+    gb, gt = -110, -470
+    g += (f'<path d="M{x0} {gt} L{x1} {gt} L{x1} {gb-40} Q{x1} {gb} {x1-40} {gb} L{x0+60} {gb} Q{x0} {gb} {x0} {gb-60} Z" fill="#111" stroke="#000" stroke-width="6"/>'
+          f'<path d="M{x0+20} {gt+40} L{x1-20} {gt+40}" stroke="#3a3a3a" stroke-width="10" opacity=".8"/>'
+          f'<path d="M{x0+30} {gt+120} L{x1-30} {gt+120}" stroke="#4a4a4a" stroke-width="22" opacity=".45"/>')
+    # dikey orta direk
+    xm = (x0 + x1) / 2
+    g += f'<rect x="{xm-24}" y="{gt-330}" width="48" height="{gb-gt+330}" rx="8" fill="#1c1c1c" stroke="#000" stroke-width="4"/>'
+    # üst ilave kasa (hafif dışa açık, yatay çıtalar)
+    ut = gt - 330
+    g += f'<path d="M{x0-20} {ut} L{x1+20} {ut} L{x1} {gt} L{x0} {gt} Z" fill="#141414" stroke="#000" stroke-width="6"/>'
+    for k in range(4):
+        yy = ut + 30 + k * 76
+        g += f'<path d="M{x0+10} {yy} L{xm-30} {yy} M{xm+30} {yy} L{x1-10} {yy}" stroke="#2e2e2e" stroke-width="14"/>'
+    g += f'<rect x="{x0-30}" y="{ut-14}" width="{x1-x0+60}" height="22" rx="6" fill="#222"/>'
+    # beyaz reflektör şerit + yazılar
+    g += (f'<rect x="{x0+30}" y="-230" width="{xm-x0-60}" height="16" rx="4" fill="#eceff1"/>'
+          f'<rect x="{xm+30}" y="-250" width="{x1-xm-60}" height="16" rx="4" fill="#eceff1"/>'
+          f'<text x="{x1-320}" y="-330" font-size="62" font-weight="900" fill="#fff" letter-spacing="2">SER SED</text>'
+          f'<rect x="{x1-90}" y="-372" width="46" height="34" rx="4" fill="#fff"/><rect x="{x1-84}" y="-366" width="16" height="22" fill="#c62828"/>'
+          f'<text x="{x0+380}" y="-310" font-size="40" font-weight="800" fill="#fff" font-style="italic">10 ton</text>')
+    # sarı-siyah ikaz şeridi
+    hx0, hx1 = x0 + 440, xm + 40
+    g += f'<rect x="{hx0}" y="-150" width="{hx1-hx0}" height="30" fill="#ffd600"/>'
+    g += "".join(f'<path d="M{x} -120 L{x+22} -150 L{x+44} -150 L{x+22} -120 Z" fill="#111"/>' for x in range(int(hx0), int(hx1) - 40, 52))
+    # damper silindiri (kırmızı, sarı-siyah koruma)
+    cx = x0 + 300
+    g += (f'<rect x="{cx-12}" y="-440" width="24" height="300" rx="10" fill="#d32f2f"/>'
+          f'<rect x="{cx+14}" y="-420" width="26" height="250" fill="#ffd600"/>'
+          + "".join(f'<path d="M{cx+14} {-420+k*36} l26 -18 v18 l-26 18 Z" fill="#111"/>' for k in range(7)))
+    # tandem tekerler + çamurluklar
+    r = 125
+    for c in (xm - 170, xm + 170):
+        g += f'<path d="M{c-r-22} {-60} A{r+22} {r+22} 0 0 1 {c+r+22} -60" stroke="#111" stroke-width="22" fill="none"/>'
+        g += lastik(c, Y - r, r)
+    # yük (dolu: üstten taşan tahıl yığını)
+    if yuk == "dolu":
+        g += f'<path d="M{x0} {ut} Q{xm} {ut-200} {x1} {ut} Z" fill="#e6b84f" stroke="#c49434" stroke-width="6"/>'
+    return g + '</g>'
+
+
+def tandem_bagla(yuk=None):
+    """Traktör koordinatında: çeki halkası traktör askısına (-240,-112), arada boşluk."""
+    return f'<g transform="translate(-240 -112)">{sersed_tandem(yuk)}</g>'
+
+
+def tekdingil_bagla(yuk=None):
+    """Kırmızı Ser-Sed tek dingil (ryuk sahnesi): (0,0) çeki halkası askıya; .ykrm dingil etrafında döner."""
+    return f'<g transform="translate(-240 0)"><g class="ykrm">{romork(620, yuk=yuk)}</g></g>'
+
+
 def romork(w=620, renk="#c62828", koyu="#7f1010", dingil=1, yuk=None):
     """Yandan römork; (0,0) çeki halkası (traktör askı ucuna denk), gövde sola uzanır, teker zemini y=0.
     yuk: None | 'on' | 'arka' | 'dolu' — kasadaki çuval yığını."""
@@ -44,16 +121,18 @@ def romork(w=620, renk="#c62828", koyu="#7f1010", dingil=1, yuk=None):
     # tekerler
     cx = [(x0 + x1) / 2] if dingil == 1 else [(x0 + x1) / 2 - 110, (x0 + x1) / 2 + 110]
     for c in cx:
-        g += cizim.teker(c, -95, 95, "rtek")
+        g += lastik(c, -95, 95)
     return g + '</g>'
 
 
 def ust_trk(cls="ustrk"):
     """Üstten traktör + römork (makaslama). (0,0) çeki noktası; traktör sağa, römork sola. Traktör .{cls} döner."""
     g = '<g>'
-    g += ('<g class="ustrm"><rect x="-420" y="-90" width="380" height="180" rx="18" fill="#c62828" stroke="#7f1010" stroke-width="7"/>'
-          '<rect x="-300" y="-112" width="70" height="26" rx="8" fill="#263238"/><rect x="-300" y="86" width="70" height="26" rx="8" fill="#263238"/>'
-          '<path d="M-40 0 L0 0" stroke="#263238" stroke-width="16"/></g>')
+    g += ('<g class="ustrm"><rect x="-600" y="-100" width="480" height="200" rx="18" fill="#161616" stroke="#000" stroke-width="7"/>'
+          '<path d="M-590 -60 H-130 M-590 0 H-130 M-590 60 H-130" stroke="#2e2e2e" stroke-width="10"/>'
+          '<rect x="-430" y="-124" width="70" height="28" rx="8" fill="#263238"/><rect x="-340" y="-124" width="70" height="28" rx="8" fill="#263238"/>'
+          '<rect x="-430" y="96" width="70" height="28" rx="8" fill="#263238"/><rect x="-340" y="96" width="70" height="28" rx="8" fill="#263238"/>'
+          '<path d="M-120 0 L0 0" stroke="#263238" stroke-width="16"/></g>')
     g += (f'<g class="{cls}"><rect x="20" y="-70" width="300" height="140" rx="26" fill="#1565c0" stroke="#0d3c73" stroke-width="7"/>'
           '<rect x="40" y="-106" width="100" height="40" rx="10" fill="#263238"/><rect x="40" y="66" width="100" height="40" rx="10" fill="#263238"/>'
           '<rect x="250" y="-92" width="60" height="26" rx="8" fill="#263238"/><rect x="250" y="66" width="60" height="26" rx="8" fill="#263238"/>'
@@ -67,6 +146,16 @@ def yokus(aci=14, renk="#7cb342", koyu="#558b2f"):
             f'<rect x="-300" y="992" width="1700" height="18" fill="{koyu}"/></g>')
 
 
+def yokus_yol(ox, oy, aci=12):
+    """Manzarada traktörün tekerinden (ox,oy) geçen, aci derece inen yokuş: yeşil tepe + toprak yol."""
+    import math
+    t = math.tan(math.radians(aci)); yl = oy - ox * t; yr = oy + (1080 - ox) * t
+    return (f'<path d="M-10 {yl-12:.0f} L1090 {yr-12:.0f} L1090 1950 L-10 1950 Z" fill="#7cb342"/>'
+            f'<path d="M-10 {yl-12:.0f} L1090 {yr-12:.0f} L1090 {yr+70:.0f} L-10 {yl+70:.0f} Z" fill="#8d6e63"/>'
+            f'<path d="M-10 {yl-12:.0f} L1090 {yr-12:.0f}" stroke="#6d4c41" stroke-width="8"/>'
+            f'<path d="M-10 {yl+70:.0f} L1090 {yr+70:.0f}" stroke="#689f38" stroke-width="10"/>')
+
+
 IKON = [("🚛", "İtiş"), ("⚙️", "Vites"), ("🔗", "Pedallar"), ("⚖️", "Yük"), ("⛰️", "İniş")]
 
 
@@ -74,9 +163,9 @@ IKON = [("🚛", "İtiş"), ("⚙️", "Vites"), ("🔗", "Pedallar"), ("⚖️"
 def s_rdayi(p):
     A = p.get("_a", {})
     g = arka.manzara()
-    g += '<path d="M380 1060 L1080 1210 L1080 1260 L380 1110 Z" fill="#8d6e63" opacity=".55"/>'
-    g += f'<g class="rgrup" transform="translate(860 1180) rotate(12) scale(.36)">{romork(560)}{cizim.traktor("endise")}</g>'
-    g += pop('<g><circle cx="560" cy="800" r="60" fill="#FFD54F" stroke="#14281A" stroke-width="6"/><text x="560" y="826" text-anchor="middle" font-size="64" font-weight="900" fill="#c62828">N</text></g>', A.get("bos", 30), 560, 800)
+    g += yokus_yol(880, 1185)
+    g += f'<g class="rgrup" transform="translate(880 1185) rotate(12) scale(.33)">{tandem_bagla()}{cizim.traktor("endise")}</g>'
+    g += pop('<g><circle cx="980" cy="650" r="60" fill="#FFD54F" stroke="#14281A" stroke-width="6"/><text x="980" y="676" text-anchor="middle" font-size="64" font-weight="900" fill="#c62828">N</text></g>', A.get("bos", 30), 980, 650)
     g += dv.kisi(215, 2050, 1.42, "kasketli", "bel", "mutlu", "kisi-dayi")
     g += U
     if p.get("kanca"):
@@ -88,8 +177,9 @@ def s_rdayi(p):
 def s_rsoru(p):
     A = p.get("_a", {})
     g = arka.manzara()
-    g += f'<g transform="translate(720 1110) rotate(12) scale(.34)">{romork(560)}{cizim.traktor("endise")}</g>'
-    g += pop('<g><path d="M330 900 L560 950" stroke="#c62828" stroke-width="26" stroke-linecap="round"/><path d="M600 958 L520 900 L540 990 Z" fill="#c62828"/></g>', A.get("itiyor", 40), 460, 930)
+    g += yokus_yol(820, 1110)
+    g += f'<g transform="translate(820 1110) rotate(12) scale(.3)">{tandem_bagla()}{cizim.traktor("endise")}</g>'
+    g += pop('<g><path d="M360 870 L560 915" stroke="#ff1744" stroke-width="26" stroke-linecap="round"/><path d="M600 924 L520 866 L540 956 Z" fill="#ff1744"/></g>', A.get("itiyor", 40), 460, 930)
     g += dv.kisi(150, 1960, .92, "kasketli", "bel", "endise", "kisi-dayi")
     g += dv.kisi(915, 1980, .98, "genc", "isaret", "mutlu", "kisi-usta")
     g += U + pop(hap(540, 520, "🚛 Römork seni arkadan itiyor!", KIRMIZI, "#fff", 44), A.get("itiyor", 40), 540, 520)
@@ -99,15 +189,16 @@ def s_rsoru(p):
 def s_rbes(p):
     A = p.get("_a", {})
     g = arka.manzara()
-    g += f'<g transform="translate(720 1110) rotate(12) scale(.34)">{romork(560)}{cizim.traktor("normal")}</g>'
+    g += yokus_yol(840, 1150)
+    g += f'<g transform="translate(840 1150) rotate(12) scale(.26)">{tandem_bagla()}{cizim.traktor("normal")}</g>'
     g += dv.kisi(150, 1960, .92, "kasketli", "bel", "normal", "kisi-dayi")
     g += dv.kisi(915, 1980, .98, "genc", "isaret", "mutlu", "kisi-usta")
-    g += U + pop(hap(540, 520, "Yokuşta işler tersine döner 🔄", YESIL, "#fff", 42), A.get("ters", 6), 540, 520)
+    g += U + pop(hap(540, 470, "Yokuşta işler tersine döner 🔄", YESIL, "#fff", 42), A.get("ters", 6), 540, 470)
     for i, (e, ad) in enumerate(IKON):
         x = 140 + i * 200
-        g += pop(f'<g><circle cx="{x}" cy="690" r="68" fill="#2F5737" stroke="#E2B654" stroke-width="6" filter="url(#golge)"/>'
-                 f'<text x="{x}" y="712" text-anchor="middle" font-size="60">{e}</text>'
-                 f'<text x="{x}" y="800" text-anchor="middle" font-size="30" font-weight="900" fill="#14281A">{ad}</text></g>', A.get("bes", 9999) + i * 5, x, 690)
+        g += pop(f'<g><circle cx="{x}" cy="620" r="68" fill="#2F5737" stroke="#E2B654" stroke-width="6" filter="url(#golge)"/>'
+                 f'<text x="{x}" y="642" text-anchor="middle" font-size="60">{e}</text>'
+                 f'<text x="{x}" y="730" text-anchor="middle" font-size="30" font-weight="900" fill="#14281A">{ad}</text></g>', A.get("bes", 9999) + i * 5, x, 620)
     return g, (540, 900, 1.0, 1.05)
 
 
@@ -116,8 +207,8 @@ def s_ritis(p):
     g = zemin_krem()
     # üstte yandan: yokuş + itiş
     g += '<path d="M60 760 L1020 900 L1020 940 L60 800 Z" fill="#8d6e63"/>'
-    g += f'<g transform="translate(700 875) rotate(8.3) scale(.3)">{romork(560, yuk="dolu")}{cizim.traktor("endise")}</g>'
-    g += pop('<g><path d="M300 690 L470 715" stroke="#c62828" stroke-width="22" stroke-linecap="round"/><path d="M510 722 L440 680 L450 755 Z" fill="#c62828"/></g>', A.get("iter", 9999), 400, 710)
+    g += f'<g transform="translate(700 856) rotate(8.3) scale(.26)">{tandem_bagla("dolu")}{cizim.traktor("endise")}</g>'
+    g += pop('<g><path d="M330 700 L520 735" stroke="#ff1744" stroke-width="22" stroke-linecap="round"/><path d="M560 742 L490 700 L500 775 Z" fill="#ff1744"/></g>', A.get("iter", 9999), 400, 710)
     g += pop(hap(540, 500, "⬇️ Yokuşta römork itici kuvvet yapar", "#14281A", "#FFD54F", 34), A.get("itici", 4), 540, 500)
     # altta üstten: makaslama
     g += f'<g transform="translate(560 1050) scale(.62)">{ust_trk()}</g>'
@@ -163,7 +254,7 @@ def s_rpedal(p):
           '<text x="-70" y="170" text-anchor="middle" font-size="34" font-weight="900" fill="#14281A">SOL</text>'
           '<text x="70" y="170" text-anchor="middle" font-size="34" font-weight="900" fill="#14281A">SAĞ</text></g>')
     # sağ: üstten savrulma
-    g += f'<g transform="translate(760 760) rotate(-90) scale(.55)">{ust_trk("pdtrk")}</g>'
+    g += f'<g transform="translate(780 700) rotate(-90) scale(.42)">{ust_trk("pdtrk")}</g>'
     g += pop(hap(760, 520, "Pedallar ayrıksa ↪️ savrulur", KIRMIZI, "#fff", 30, 440), A.get("ayrik", 9999), 760, 520)
     g += pop(hap(540, 1060, "🔗 Yola çıkmadan pedalları birbirine bağla", YESIL, "#fff", 32), A.get("bagli", 4), 540, 1060)
     g += pop(hap(540, 1160, "🛑 Yola çıkınca hafif fren · römork frenini dene", "#14281A", "#FFD54F", 30), A.get("dene", 9999), 540, 1160)
@@ -175,7 +266,7 @@ def s_ryuk(p):
     A = p.get("_a", {})
     g = zemin_krem()
     g += '<rect x="40" y="1000" width="1000" height="18" rx="8" fill="#8d6e63"/>'
-    g += f'<g transform="translate(760 1000) scale(.42)"><g class="ykrm">{romork(560, yuk="arka")}</g>{cizim.traktor("endise")}</g>'
+    g += f'<g transform="translate(760 1000) scale(.42)">{tekdingil_bagla("arka")}{cizim.traktor("endise")}</g>'
     g += pop('<g transform="translate(250 600)"><rect x="-160" y="-50" width="320" height="100" rx="14" fill="#eceff1" stroke="#455a64" stroke-width="6"/>'
              '<text y="16" text-anchor="middle" font-size="46" font-weight="900" fill="#14281A">MAKS. 6 TON</text></g>', A.get("tonaj", 4), 250, 600)
     g += pop(hap(740, 600, "❌ Fazlası: fren tutmaz", KIRMIZI, "#fff", 30, 440), A.get("fazla", 9999), 740, 600)
@@ -196,7 +287,6 @@ def s_rinis(p):
              '<circle cx="200" cy="940" r="40" fill="#2F5737"/><text x="200" y="955" text-anchor="middle" font-size="44" fill="#fff">✓</text></g>', A.get("duz", 9999), 300, 800)
     g += pop('<g><path d="M610 560 Q900 640 700 760 Q520 860 900 960" stroke="#c62828" stroke-width="16" stroke-dasharray="26 18" fill="none"/>'
              '<circle cx="860" cy="760" r="40" fill="#c62828"/><text x="860" y="776" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">✕</text></g>', A.get("yana", 9999), 760, 760)
-    g += f'<g transform="translate(560 560) rotate(-6) scale(.16)">{romork(560)}{cizim.traktor("normal")}</g>'
     g += pop(hap(560, 470, "⛰️ Çıktığın yokuştan inemeyebilirsin", "#14281A", "#FFD54F", 32), A.get("inemez", 4), 540, 470)
     g += pop(hap(540, 1080, "✅ En hafif eğimden dümdüz in", YESIL, "#fff", 34), A.get("duz", 9999), 540, 1080)
     g += pop(hap(540, 1170, "❌ Yokuşta yana dönme", KIRMIZI, "#fff", 34), A.get("yana", 9999), 540, 1170)
@@ -209,9 +299,9 @@ def kapak_romork(p):
     """Konuya özel kapak: gece mavisi zemin, yokuş aşağı inen traktörü arkadan iten römork + kırmızı itiş oku, N ❌ vites topuzu, büyük Hasan Dayı."""
     g = ('<defs><linearGradient id="kr_z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061230"/><stop offset="1" stop-color="#1d3a78"/></linearGradient></defs>'
          '<rect width="1080" height="1920" fill="url(#kr_z)"/>')
-    g += '<path d="M-20 820 L1100 1080 L1100 1300 L-20 1040 Z" fill="#3e2c22"/><path d="M-20 820 L1100 1080" stroke="#6d4c41" stroke-width="14"/>'
-    g += f'<g transform="translate(760 1060) rotate(13) scale(.46)">{romork(560, yuk="dolu")}{cizim.traktor("endise")}</g>'
-    g += ('<g><path d="M60 700 L330 762" stroke="#ff1744" stroke-width="34" stroke-linecap="round"/><path d="M390 776 L290 708 L300 820 Z" fill="#ff1744"/></g>')
+    g += '<path d="M-20 900 L1100 1160 L1100 1380 L-20 1120 Z" fill="#3e2c22"/><path d="M-20 900 L1100 1160" stroke="#6d4c41" stroke-width="14"/>'
+    g += f'<g transform="translate(720 1075) rotate(13) scale(.34)">{tandem_bagla("dolu")}{cizim.traktor("endise")}</g>'
+    g += ('<g><path d="M210 800 L480 862" stroke="#ff1744" stroke-width="34" stroke-linecap="round"/><path d="M540 876 L440 808 L450 920 Z" fill="#ff1744"/></g>')
     g += ('<g transform="translate(190 1140) scale(.8)"><circle r="92" fill="#E2B654" stroke="#fff" stroke-width="8"/>'
           '<text y="34" text-anchor="middle" font-size="100" font-weight="900" fill="#14281A">N</text>'
           '<circle r="112" fill="none" stroke="#ff1744" stroke-width="18"/><path d="M-80 -80 L80 80" stroke="#ff1744" stroke-width="18"/></g>')
