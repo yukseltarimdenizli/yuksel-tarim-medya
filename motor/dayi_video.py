@@ -254,7 +254,7 @@ def html(sen):
         parts.append(f'<div class="kapak" id="kapak"><svg viewBox="0 0 1080 1920" width="1080" height="1920" font-family="Poppins">{icerik}{arka.isik()}<rect width="1080" height="1920" fill="url(#vinyet)"/></svg><div class="kk"></div>'
                      f'<div class="bant"><img src="{logo}"><b>YÜKSEL TARIM</b><span>· {bant}</span></div>'
                      + (f'<div class="ust">{kp["ust"]}</div>' if kp.get("ust") else "") + (f'<h1 style="font-size:{kp["fs"]}px">{bas}</h1>' if kp.get("fs") else f'<h1>{bas}</h1>')
-                     + (f'<div class="altp">{kp["alt"]}</div>' if kp.get("alt") else "") + '</div>')
+                     + (f'<div class="altp" style="{kp.get("alt_css", "")}">{kp["alt"]}</div>' if kp.get("alt") else "") + '</div>')
     kpj = dict(kp, sahne="statik") if kp else None
     return (f"<html><head><meta charset='utf-8'><style>{cizim.CSS}{CSS_EK}</style></head><body>{cizim.DEFS}{usta.USTA_DEFS}{dayi.EK_DEFS}{arka.ARKA_DEFS}{''.join(parts)}"
             f"<script>window.PARCALAR={json.dumps(sen['parcalar'], ensure_ascii=False)};window.KAPAK={json.dumps(kpj, ensure_ascii=False)};window.ZARF={json.dumps(sen.get('_zarf'))};{cizim.JS}{JS_EK}</script></body></html>")
