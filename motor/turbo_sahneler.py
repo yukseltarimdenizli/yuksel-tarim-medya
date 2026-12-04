@@ -220,7 +220,7 @@ dv.ANIM_EK.update({
     "trbbes": lambda p, kt, n: {"oyle": 6, "bes": _kt(kt, "beş", 60) - 3},
     "trbneden": lambda p, kt, n: {"hava": 8, "egzoz": _kt(kt, "egzozla", 30) - 3, "devir": _kt(kt, "devir", 80) - 3,
                                   "kontak": _kt(kt, "kontağı", 140) - 3, "dur": _kt(kt, "durur", 160), "tikar": _kt(kt, "tıkar", 260) - 3},
-    "trbrolanti": lambda p, kt, n: {"rol": _kt(kt, "rölantide", 60), "ls": _kt(kt, "ls'in", 150) - 3, "alet": _kt(kt, "aletini", 250) - 3},
+    "trbrolanti": lambda p, kt, n: {"rol": _kt(kt, "rölantide", 60), "ls": _kt(kt, "lsin", 150) - 3, "alet": _kt(kt, "aletini", 250) - 3},
     "trbsoguk": lambda p, kt, n: {"boğ": _kt(kt, "gaza", 30) - 3, "yuksek": _kt(kt, "yüksek", 80), "film": _kt(kt, "yağ", 120) - 3, "isit": _kt(kt, "ısıt", 170) - 3},
     "trbfiltre": lambda p, kt, n: {"f0": 4, "f1": _kt(kt, "filtreden", 40) - 3, "toz": _kt(kt, "toz", 60) - 3, "yag": _kt(kt, "kirli", 110) - 3,
                                    "degis": _kt(kt, "değiştir", 200) - 3},
