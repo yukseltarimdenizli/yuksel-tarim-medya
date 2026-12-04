@@ -273,10 +273,15 @@ NOT (06.11.2026): Ürünlü ve firma tanıtımı videolarında ayrı kapak YOK (
 - **Dini mesajlarda (Cuma, kandil, Ramazan/Kurban bayramı, hicri yılbaşı vb.) normal müzikler KULLANILMAZ; yalnızca ney/kaval kayıtları**
   (`muzikler.json` → `dini`: ney_taksim, ney_makam, kaval, ney_kisa; dönüşümlü). `muzik_sec` bunu otomatik yapar (kullanıcı kararı 30.10.2026).
   Kayıtta "Müziksiz" seçiliyse ses yok. Milli bayramlarda (29 Ekim vb.) normal müzik olur.
-- **Dini paylaşım formatı** (kullanıcı onayı 30.10.2026; `uret.py taslak` otomatik kurar): kapak `G` (gece göğü, hilal, dev altın cami silüeti)
-  → `gece` sahnesi (kısa mesaj: "CUMA · Hayırlı Cumalar" + alt yazı) → `fotomesaj` sahnesi (Türkiye'nin büyük camilerinden biri, kenarları yumuşak geçişli,
-  koyu panel içinde DUA) → kapanış (buton yok).
-  - **Dua:** fotomesaj sahnesinin `dua` alanını HER SEFERİNDE YENİ, içten, dua eder gibi uzun bir cümleyle yaz (18-30 kelime; çiftçilik/toprak/bereket/
+- **Dini paylaşım formatı** (kullanıcı kararı 04.12.2026: "ilk baştaki kendi çizimimiz camiyi iptal edelim, direkt gerçek cami görsellerimizle"; `uret.py taslak` otomatik kurar):
+  çizim cami / gece göğü sahnesi ve ayrı kapak (`G`) YOK. Video doğrudan GERÇEK cami fotoğrafıyla açılır: 1. `fotomesaj` (`anlik: true`, yazı ilk karede hazır = kapak):
+  "CUMA" + büyük selam ("Hayırlı [Cumalar]" / "Cumanız [mübarek] olsun") + kısa dilek → 2. `fotomesaj` BAŞKA bir cami fotoğrafı (farklı cami): ayet/hadis (Cuma) ya da dua (kandil/bayram) → kapanış (buton yok).
+  Kullanılan iki `cami_id`'nin ikisi de `meta/cami` → `son`'a eklenir; açıklamaya iki fotoğrafın kredi satırı (aynıysa bir kez) yazılır.
+  - **Cuma mesajları (kullanıcı kararı 04.12.2026, "mesajda daha fazla çeşitlilik"):** kullanıcının verdiği 30 mesaj `cuma_mesajlari.json`'da (15 ayet + 15 hadis: `metin`, `kaynak`, `dilek`).
+    11.12.2026 = 1. mesaj, her Cuma sıradaki (`uret.cuma_mesaji(tarih)`; 30'dan sonra başa döner; `kayit.json`'da `_cuma_sira` ile elle seçilebilir). Metin, kaynak ve dilek KELİMESİ KELİMESİNE kullanılır;
+    bu liste DIŞINDA ayet/hadis yazılmaz, değiştirilmez, uydurulmaz. 1. sahne: dilekten selam başlığı + dilek cümlesi; 2. sahne: "AYET-İ KERİME"/"HADİS-İ ŞERİF" + “metin” + (kaynak).
+    Açıklama: `🕌 <selam>` → boş satır → `“<metin>” (<kaynak>)` → boş satır → `<dilek> 🤲` → `Yüksel Tarım ailesi olarak cumanızı tebrik ederiz.` (tebrik cümlesi `uret.TEBRIK`'ten dönüşümlü) → 📍/🌐/👤 → 📷 kredi(ler) → 🎵 kredi → hashtag'ler (#hayırlıcumalar #cuma #denizli #tarım #yükseltarım + caminin adı).
+  - **Dua (kandil/bayram/diğer dini günler; Cuma'da yukarıdaki liste kullanılır):** fotomesaj sahnesinin `dua` alanını HER SEFERİNDE YENİ, içten, dua eder gibi uzun bir cümleyle yaz (18-30 kelime; çiftçilik/toprak/bereket/
     hasat/huzur temalı, güne uygun: Cuma/kandil/bayram). Bir kelimeyi `[ ]` ile altın yap. Ayet/hadis UYDURMA, alıntı yapma; kendi duamız olsun.
     `uret.py` → `DUALAR` yalnızca yedektir.
   - **Cami fotoğrafı:** `camiler.json` (Wikimedia Commons, CC BY) dönüşümlü; `kayit.json`'a `"_cami_son"` (meta/cami `son`) ver, taslak son kullanılmayanı seçer.

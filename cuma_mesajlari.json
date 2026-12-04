@@ -1,0 +1,215 @@
+{
+ "_aciklama": "Kullanıcının verdiği Cuma mesajları (04.12.2026). Metin, kaynak ve dilek KELİMESİ KELİMESİNE kullanılır; bu liste dışında ayet/hadis yazılmaz. Sıra: 11.12.2026'dan itibaren her Cuma bir sonraki (uret.py → cuma_mesaji).",
+ "mesajlar": [
+  {
+   "no": 1,
+   "tur": "ayet",
+   "metin": "Ey iman edenler! Cuma günü namaz için çağrı yapıldığı zaman, hemen Allah’ı anmaya koşun ve alışverişi bırakın.",
+   "kaynak": "Cuma, 9",
+   "dilek": "Dünya telaşını geride bırakıp huzura erdiğimiz bir gün olsun. Hayırlı Cumalar."
+  },
+  {
+   "no": 2,
+   "tur": "ayet",
+   "metin": "Namaz kılınınca artık yeryüzüne dağılın ve Allah’ın lütfundan nasibinizi arayın. Allah’ı çok zikredin ki kurtuluşa eresiniz.",
+   "kaynak": "Cuma, 10",
+   "dilek": "Kazancınız bereketli, kalbiniz zikirle dolu olsun. Cumanız mübarek olsun."
+  },
+  {
+   "no": 3,
+   "tur": "ayet",
+   "metin": "Şüphesiz Allah katında olan, eğlenceden de ticaretten de daha hayırlıdır. Allah rızık verenlerin en hayırlısıdır.",
+   "kaynak": "Cuma, 11",
+   "dilek": "Rabbim bizlere helalinden bol rızık ve gönül zenginliği versin. Hayırlı Cumalar."
+  },
+  {
+   "no": 4,
+   "tur": "ayet",
+   "metin": "Kalpler ancak Allah’ı anmakla huzur bulur.",
+   "kaynak": "Ra'd, 28",
+   "dilek": "Gönlünüzdeki tüm darlıkların feraha kavuştuğu, sükûnet dolu bir Cuma dilerim. Cumanız mübarek olsun."
+  },
+  {
+   "no": 5,
+   "tur": "ayet",
+   "metin": "Şüphesiz her zorlukla beraber bir kolaylık vardır.",
+   "kaynak": "İnşirah, 6",
+   "dilek": "Rabbim bu mübarek Cuma hürmetine tüm sıkıntılarınıza kapılar açsın, işlerinizi kolaylaştırsın. Hayırlı Cumalar."
+  },
+  {
+   "no": 6,
+   "tur": "ayet",
+   "metin": "Kim Allah’a dayanıp güvenirse O, ona yeter.",
+   "kaynak": "Talak, 3",
+   "dilek": "Tevekkülümüzün tam, dualarımızın kabul olduğu bereketli bir gün dilerim. Cumanız mübarek olsun."
+  },
+  {
+   "no": 7,
+   "tur": "ayet",
+   "metin": "Şüphesiz Allah sabredenlerle beraberdir.",
+   "kaynak": "Bakara, 153",
+   "dilek": "Sabrınızın sonunun selamete, dualarınızın kabule dönüştüğü güzel bir Cuma olsun. Hayırlı Cumalar."
+  },
+  {
+   "no": 8,
+   "tur": "ayet",
+   "metin": "Allah dilediğine hesapsız rızık verir.",
+   "kaynak": "Bakara, 212",
+   "dilek": "Sofranız bereketli, eviniz huzurlu, ömrünüz hayırlı olsun. Cumanız mübarek olsun."
+  },
+  {
+   "no": 9,
+   "tur": "ayet",
+   "metin": "Kullarım sana beni sorduğunda (söyle onlara): Ben çok yakınım. Bana dua ettiği vakit dua edenin dileğine karşılık veririm.",
+   "kaynak": "Bakara, 186",
+   "dilek": "Ellerimizin boş dönmeyeceği, dualarımızın kabul olacağı bir Cuma dilerim. Hayırlı Cumalar."
+  },
+  {
+   "no": 10,
+   "tur": "ayet",
+   "metin": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
+   "kaynak": "Bakara, 201",
+   "dilek": "Bu mübarek günde iki cihan saadeti sizinle olsun. Cumanız mübarek olsun."
+  },
+  {
+   "no": 11,
+   "tur": "ayet",
+   "metin": "Allah, bir güçlükten sonra bir kolaylık yaratacaktır.",
+   "kaynak": "Talak, 7",
+   "dilek": "Umutlarınızın yeşerdiği, gönlünüzün ferahladığı hayırlı bir Cuma dilerim."
+  },
+  {
+   "no": 12,
+   "tur": "ayet",
+   "metin": "Şüphesiz benim Rabbim çok yakındır, duaları kabul edendir.",
+   "kaynak": "Hûd, 61",
+   "dilek": "İçtenlikle edilen her duanın karşılık bulduğu mübarek bir Cuma olsun. Hayırlı Cumalar."
+  },
+  {
+   "no": 13,
+   "tur": "ayet",
+   "metin": "Allah göklerin ve yerin nurudur.",
+   "kaynak": "Nûr, 35",
+   "dilek": "Kur'an'ın nuruyla aydınlanan, rahmetle taçlanan bir gün dilerim. Cumanız mübarek olsun."
+  },
+  {
+   "no": 14,
+   "tur": "ayet",
+   "metin": "Rabbim! Beni ve soyumdan gelecekleri namazı devamlı kılanlardan eyle; Rabbimiz, duamı kabul et!",
+   "kaynak": "İbrahim, 40",
+   "dilek": "Neslimizin salih, dualarımızın makbul olduğu bir Cuma dilerim. Hayırlı Cumalar."
+  },
+  {
+   "no": 15,
+   "tur": "ayet",
+   "metin": "Allah affedicidir, çok merhametlidir.",
+   "kaynak": "Nisa, 106",
+   "dilek": "Rabbimizin rahmeti ve mağfireti hepimizin üzerine olsun. Cumanız mübarek olsun."
+  },
+  {
+   "no": 16,
+   "tur": "hadis",
+   "metin": "Üzerine güneş doğan en hayırlı gün Cuma günüdür.",
+   "kaynak": "Müslim, Cuma, 18",
+   "dilek": "Günlerin efendisi olan bu mübarek vakit ömrünüze hayırlar getirsin. Hayırlı Cumalar."
+  },
+  {
+   "no": 17,
+   "tur": "hadis",
+   "metin": "Cuma gününde öyle bir saat vardır ki, Müslüman bir kul o saate denk getirerek Allah’tan hayırlı bir şey isterse, Allah ona istediğini mutlaka verir.",
+   "kaynak": "Müslim, Cuma, 15",
+   "dilek": "Dualarınızın o mübarek ana denk gelmesi dileğiyle, Cumanız mübarek olsun."
+  },
+  {
+   "no": 18,
+   "tur": "hadis",
+   "metin": "Cuma günü bana çokça salavat getirin; çünkü ümmetimin salavatı her Cuma bana arz olunur.",
+   "kaynak": "Beyhakî",
+   "dilek": "Salavatlarla nurlanan, şefaate vesile olan bir Cuma dilerim. Hayırlı Cumalar."
+  },
+  {
+   "no": 19,
+   "tur": "hadis",
+   "metin": "Kim Cuma günü gusleder, elinden geldiğince temizlenir, güzel koku sürünür, camiye gider ve imam hutbe okurken susup dinlerse, iki Cuma arasındaki günahları bağışlanır.",
+   "kaynak": "Buhârî, Cuma, 6",
+   "dilek": "Mağfiretle arındığımız mübarek bir Cuma olsun."
+  },
+  {
+   "no": 20,
+   "tur": "hadis",
+   "metin": "Allah’ım! Beni Senin sevginle, Seni sevenlerin sevgisiyle ve Sana yaklaştıracak amellerin sevgisiyle rızıklandır.",
+   "kaynak": "Tirmizî, Deavât, 73",
+   "dilek": "Bu güzel Peygamber duası hürmetine Cumanız mübarek olsun."
+  },
+  {
+   "no": 21,
+   "tur": "hadis",
+   "metin": "Allah’ım! Sen affedicisin, affetmeyi seversin, bizi de affeyle.",
+   "kaynak": "Tirmizî, Deavât, 84",
+   "dilek": "Günahlarımızın bağışlandığı, gönüllerimizin huzur bulduğu bir gün dilerim. Hayırlı Cumalar."
+  },
+  {
+   "no": 22,
+   "tur": "hadis",
+   "metin": "Allah’ım! Günahlarımın hepsini; küçüğünü ve büyüğünü, ilkini ve sonunu, gizlisini ve aşikârını bağışla.",
+   "kaynak": "Müslim, Salât, 216",
+   "dilek": "Rahmet kapılarının sonuna kadar açıldığı bu günde Cumanız mübarek olsun."
+  },
+  {
+   "no": 23,
+   "tur": "hadis",
+   "metin": "Kim Cuma günü Kehf Suresi’ni okursa, iki Cuma arasında kendisine bir nur parlar.",
+   "kaynak": "Hâkim",
+   "dilek": "Kur'an'ın nuruyla aydınlanan bereketli bir Cuma dilerim. Hayırlı Cumalar."
+  },
+  {
+   "no": 24,
+   "tur": "hadis",
+   "metin": "Dua ibadetin özüdür.",
+   "kaynak": "Tirmizî, Deavât, 1",
+   "dilek": "Dualarda buluşmak, rahmette birleşmek ümidiyle... Cumanız mübarek olsun."
+  },
+  {
+   "no": 25,
+   "tur": "hadis",
+   "metin": "Mümin, müminin aynasıdır.",
+   "kaynak": "Ebû Dâvûd, Edeb, 49",
+   "dilek": "Birbirimize hayırla dua ettiğimiz, sevgimizin ve kardeşliğimizin pekiştiği bir Cuma dilerim. Hayırlı Cumalar."
+  },
+  {
+   "no": 26,
+   "tur": "hadis",
+   "metin": "Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.",
+   "kaynak": "Buhârî, İlim, 11",
+   "dilek": "Hayatınızdaki tüm düğümlerin çözüldüğü, güzel haberler aldığınız bir Cuma olsun. Cumanız mübarek olsun."
+  },
+  {
+   "no": 27,
+   "tur": "hadis",
+   "metin": "İnsanların en hayırlısı, insanlara faydalı olanıdır.",
+   "kaynak": "Buhârî",
+   "dilek": "İyilikle geçireceğimiz, sevdiklerimize dokunacağımız bereketli bir Cuma dilerim. Hayırlı Cumalar."
+  },
+  {
+   "no": 28,
+   "tur": "hadis",
+   "metin": "Allah’ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim.",
+   "kaynak": "Müslim, Zikir, 72",
+   "dilek": "Peygamber Efendimizin (s.a.v.) bu duası hayatımıza rehber olsun. Cumanız mübarek olsun."
+  },
+  {
+   "no": 29,
+   "tur": "hadis",
+   "metin": "Cuma günü, günlerin efendisidir ve Allah katında en büyük gündür.",
+   "kaynak": "İbn Mâce, İkâmet, 79",
+   "dilek": "Bu büyük günün hürmetine evinize huzur, sofranıza bereket dolsun. Hayırlı Cumalar."
+  },
+  {
+   "no": 30,
+   "tur": "hadis",
+   "metin": "Allah’ım! Bize verdiğin nimetlerin yok olmasından, afiyetinin bozulmasından ve her türlü gazabından Sana sığınırız.",
+   "kaynak": "Müslim, Zikir, 96",
+   "dilek": "Sağlık, afiyet ve huzurla geçireceğiniz hayırlı Cumalar dilerim."
+  }
+ ]
+}

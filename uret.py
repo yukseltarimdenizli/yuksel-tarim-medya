@@ -22,6 +22,7 @@ Adımlar (CLAUDE.md'deki çalışma talimatı bunları sırayla kullanır):
   python3 uret.py urun_listesi <cikti.json>
       Sitenin Ürünler sayfasındaki tüm ürünleri (ad + adres) çıkarır.
 """
+import datetime
 import json, re, sys, html, pathlib, subprocess, urllib.request, io, shutil
 
 REPO = pathlib.Path(__file__).resolve().parent
@@ -431,6 +432,54 @@ DUALAR = [
 ]
 
 
+# Kullanıcı isteği 04.12.2026: Cuma mesajlarında daha fazla çeşitlilik. Açılış sahnesi (büyük yazı + kısa alt satır) ve tebrik satırı haftadan haftaya döner.
+# Çalışan oturum bunları yedek kabul eder; istersen güne uygun YENİ bir selam/alt satır yazabilir (ayet/hadis alıntısı YOK).
+CUMA_SELAM = [
+    ("Hayırlı [Cumalar]", "Cumanız mübarek, emeğiniz bereketli olsun."),
+    ("Cumanız [mübarek] olsun", "Dualarınız kabul, sofralarınız bereketli olsun."),
+    ("Hayırlı [Cumalar]", "Toprağınıza bereket, hanenize huzur dileriz."),
+    ("Mübarek [Cuma]", "Bu güzel günde dualarınız kabul olsun."),
+    ("Cumanız [hayırlı] olsun", "Alın terinize bereket, gönlünüze huzur dileriz."),
+    ("Hayırlı [Cumalar]", "Bereketli bir hafta sonu ve huzurlu bir kış dileriz."),
+    ("Cumanız [bereketli] olsun", "Ektiğiniz her tohum bol hasada dönsün."),
+]
+TEBRIK = {
+    "CUMA": ["Yüksel Tarım ailesi olarak cumanızı tebrik ederiz.", "Yüksel Tarım ailesinden hayırlı cumalar.",
+             "Hayırlı cumalar dileriz · Yüksel Tarım ailesi", "Cumanız mübarek olsun · Yüksel Tarım ailesi"],
+    "KANDİL": ["Yüksel Tarım ailesi olarak kandilinizi tebrik ederiz."],
+    "BAYRAM": ["Yüksel Tarım ailesi olarak bayramınızı tebrik ederiz."],
+}
+
+
+def cuma_mesaji(tarih, sira=None):
+    """Kullanıcının verdiği 30 Cuma mesajından sıradakini döner (11.12.2026 = 1. mesaj, her Cuma bir sonraki; 30'dan sonra başa döner).
+    Metin, kaynak ve dilek AYNEN kullanılır. Dilek 'Hayırlı Cumalar.' / 'Cumanız mübarek olsun.' ile bitiyorsa o kısım açılış başlığı olur."""
+    p = pathlib.Path(__file__).parent / "cuma_mesajlari.json"
+    if not p.exists():
+        return None
+    M = json.loads(p.read_text())["mesajlar"]
+    if sira is None:
+        try:
+            sira = ((datetime.date.fromisoformat(tarih) - datetime.date(2026, 12, 11)).days // 7) % len(M)
+        except Exception:
+            sira = 0
+    m = dict(M[sira % len(M)])
+    d = m["dilek"]; baslik = "Hayırlı [Cumalar]"
+    for son, bs in (("Hayırlı Cumalar.", "Hayırlı [Cumalar]"), ("Cumanız mübarek olsun.", "Cumanız [mübarek] olsun")):
+        k = re.search(r"(?:(?<=\.)|(?<=\.\.\.)|,)\s*" + re.escape(son) + r"$", d)
+        if k:
+            d = d[:k.start()].rstrip(" ,"); d = d if d.endswith((".", "…")) else d + "."; baslik = bs; break
+    m["acilis_baslik"], m["acilis_alt"] = baslik, d
+    return m
+
+
+def _hafta_no(tarih):
+    try:
+        return datetime.date.fromisoformat(tarih).isocalendar()[1]
+    except Exception:
+        return 0
+
+
 def _ust(t):
     return re.sub(r"[\[\]]", "", t).replace("i", "İ").replace("ı", "I").upper()
 
@@ -462,19 +511,45 @@ def taslak(kayit_yolu, klasor):
     tur = kayit.get("type")
     satirlar = [re.sub(r"^\s*(\d+[).]|[-•*])\s*", "", x).strip() for x in re.split(r"\n|(?<=\.)\s+(?=\d+\))", kayit.get("note", "")) if x.strip()]
     if cfg["format"] == "Video" and tur == "Özel gün" and dini_mi(kayit):
-        # Dini günler (kullanıcı onayı 30.10.2026): gece göğü + hilal + altın cami → büyük cami fotoğrafı üstünde dua → kapanış
+        # Dini günler. Kullanıcı kararı 04.12.2026: çizim cami/gece göğü açılışı ve ayrı kapak KALDIRILDI; video doğrudan GERÇEK cami
+        # fotoğrafıyla açılır (ilk kare hazır = kapak), ikinci sahnede başka bir cami fotoğrafı üstünde dua, sonra kapanış.
         C = json.loads((pathlib.Path(__file__).parent / "camiler.json").read_text())["fotolar"]
         son = kayit.get("_cami_son", [])
-        cami = next((c for c in C if c["id"] not in son[-(len(C) - 1):]), C[0]) if C else None
+        bos = [c for c in C if c["id"] not in son[-max(0, len(C) - 2):]] or C
+        cami1 = bos[0] if bos else None
+        cami2 = next((c for c in bos[1:] if c.get("ad") != cami1.get("ad")), None) if cami1 else None
+        cami2 = cami2 or next((c for c in C if cami1 and c["id"] != cami1["id"]), None)
         kucuk = title.lower()
         kick = "KANDİL" if "kandil" in kucuk else ("BAYRAM" if "bayram" in kucuk else ("CUMA" if "cuma" in kucuk else ""))
-        dua = DUALAR[sum(map(ord, kayit.get("date", ""))) % len(DUALAR)]
-        cfg["scenes"] = [{"type": "gece", "kicker": kick, "title": baslik_vurgula(title), "sub": satirlar[0] if satirlar else {"CUMA": "Cumanız mübarek, emeğiniz bereketli olsun.", "KANDİL": "Kandiliniz mübarek olsun.", "BAYRAM": "Bayramınız mübarek olsun."}.get(kick, ""), "dur": 120}]
-        if cami:
-            cfg["scenes"].append({"type": "fotomesaj", "stil": cami["stil"], "pos": cami["pos"],
-                                  "foto": str(pathlib.Path(__file__).parent / cami["dosya"]), "cami_id": cami["id"], "cami_kredi": cami["kredi"], "cami_ad": cami.get("etiket", cami.get("ad", "")),
-                                  "kicker": _ust(title) if len(title) < 28 else kick, "title": "x", "dua": dua,
-                                  "sub": "Yüksel Tarım ailesi olarak " + ("cumanızı" if kick == "CUMA" else ("kandilinizi" if kick == "KANDİL" else "bayramınızı")) + " tebrik ederiz.", "dur": 190})
+        hn = _hafta_no(kayit.get("date", ""))
+        dua = DUALAR[hn % len(DUALAR)]
+        cm = cuma_mesaji(kayit.get("date", ""), kayit.get("_cuma_sira")) if kick == "CUMA" else None
+        if cm and not satirlar:   # kullanıcı kararı 04.12.2026: Cuma'da kullanıcının verdiği ayet/hadis listesi sırayla kullanılır
+            ac_baslik, ac_alt = cm["acilis_baslik"], cm["acilis_alt"]
+        elif kick == "CUMA" and not satirlar:
+            ac_baslik, ac_alt = CUMA_SELAM[hn % len(CUMA_SELAM)]
+        else:
+            ac_baslik = baslik_vurgula(title)
+            ac_alt = satirlar[0] if satirlar else {"KANDİL": "Kandiliniz mübarek olsun.", "BAYRAM": "Bayramınız mübarek olsun."}.get(kick, "")
+        teb = TEBRIK.get(kick) or ["Yüksel Tarım ailesi olarak tebrik ederiz."]
+        def _cs(c):
+            return {"stil": c["stil"], "pos": c["pos"], "foto": str(pathlib.Path(__file__).parent / c["dosya"]),
+                    "cami_id": c["id"], "cami_kredi": c["kredi"], "cami_ad": c.get("etiket", c.get("ad", ""))}
+        cfg["scenes"] = []
+        if cami1:
+            cfg["scenes"].append({"type": "fotomesaj", **_cs(cami1), "kicker": kick, "title": ac_baslik, "fs": 100,
+                                  "sub": ac_alt, "anlik": True, "dur": 115})
+        if cami2 and cm:
+            uz = len(cm["metin"])
+            cfg["scenes"].append({"type": "fotomesaj", **_cs(cami2), "kicker": "AYET-İ KERİME" if cm["tur"] == "ayet" else "HADİS-İ ŞERİF",
+                                  "title": "x", "dua": "“" + cm["metin"] + "”", "dua_fs": 54 if uz <= 90 else (48 if uz <= 130 else (42 if uz <= 175 else 38)),
+                                  "sub": "(" + cm["kaynak"] + ")", "dur": 130 + 4 * len(cm["metin"].split()) + 90})  # kelimeler tek tek akar + ~3 sn okuma
+            cfg["cuma_mesaj"] = {k: cm[k] for k in ("no", "tur", "metin", "kaynak", "dilek")}
+        elif cami2:
+            cfg["scenes"].append({"type": "fotomesaj", **_cs(cami2), "kicker": _ust(title) if len(title) < 28 else kick, "title": "x",
+                                  "dua": dua, "sub": teb[hn % len(teb)], "dur": 190})
+        cfg["cami_idler"] = [c["id"] for c in (cami1, cami2) if c]
+        cfg["cami_krediler"] = list(dict.fromkeys(c["kredi"] for c in (cami1, cami2) if c))
         cfg["scenes"].append({"type": "outro", "cta": ""})
     elif cfg["format"] == "Video" and tur == "Özel gün":
         cfg["scenes"] = [{"type": "intro", "overlap": 24},
@@ -557,7 +632,7 @@ def taslak(kayit_yolu, klasor):
         cfg["kapak"].update(sablon="1", baslik=g0["title"], ust="TRAKTÖR GALERİCİLER SİTESİ",
                             urunler=[{"ad": "Yüksel Tarım", "foto": g0["bg"], "fiyat": None, "ikinci_el": False, "fiyat_etiket": ""}])
     # İlk kare kapak olduğu için ürün/firma galerisiyle açılan videolarda ayrı kapak eklenmez (kullanıcı kararı 06.11.2026)
-    if cfg.get("scenes") and cfg["scenes"][0].get("type") in ("galeri", "photo"):
+    if cfg.get("scenes") and (cfg["scenes"][0].get("type") in ("galeri", "photo") or cfg["scenes"][0].get("anlik")):
         cfg["kapak"] = None
     if tur == "Usta ipucu" and cfg.get("scenes") and cfg["scenes"][0].get("type") == "intro":
         cfg["scenes"] = cfg["scenes"][1:]

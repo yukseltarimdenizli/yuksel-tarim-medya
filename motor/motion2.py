@@ -223,8 +223,9 @@ const R={
    S($('.tfsub',el),{opacity:lerp(t,[16+n*4,30+n*4],[0,1]),transform:`translateY(${lerp(t,[16+n*4,32+n*4],[30,0],eo)}px)`});
    $$('.tfitem',el).forEach((x,i)=>{const s=spring(t-(26+n*4)-i*9,{damping:15,stiffness:120}); S(x,{transform:`translateX(${(1-s)*-700}px)`,opacity:Math.min(1,s*1.5)});});
    pops(el,'.chip',t-(28+n*4),6); pops(el,'.perk',t-(40+n*4),7); S($('.foot',el),{transform:`translateY(${(1-spring(t-12,{damping:16}))*160}px)`}); },
- fotomesaj(el,t,d){ S(el,{opacity:lerp(t,[0,14],[0,1])});
-   S($('.fmfoto',el),{transform:`scale(${lerp(t,[0,d],[1.08,1.0])})`});
+ fotomesaj(el,t0,d){ const cfg=SCENES[el.dataset.i]||{}; const t=cfg.anlik?t0+90:t0;  // anlik (04.12.2026): dini videonun ilk sahnesi, yazı ilk karede hazır (kapak)
+   S(el,{opacity:cfg.anlik?1:lerp(t,[0,14],[0,1])});
+   S($('.fmfoto',el),{transform:`scale(${lerp(t0,[0,d],[1.08,1.0])})`});
    S($('.glogo',el),{opacity:lerp(t,[8,20],[0,1])}); const ca=$('.camiad',el); if(ca) S(ca,{opacity:lerp(t,[14,30],[0,1])}); S($('.hilal',el),{opacity:lerp(t,[10,24],[0,1]),transform:`rotate(${lerp(t,[0,d],[-15,5])}deg)`});
    S($('.gkick',el),{opacity:lerp(t,[16,28],[0,1]),letterSpacing:`${lerp(t,[16,44],[2,10],eo)}px`}); words(el,t-20);
    const n=$$('.wd',el).length; S($('.gline',el),{transform:`scaleX(${lerp(t,[24+n*4,40+n*4],[0,1],eo)})`});
@@ -496,7 +497,7 @@ def build(cfg):
                 # Kullanıcı isteği 03.12.2026: cami adı fotoğrafın üstünde hafif, göze batmayan küçük yazı
                 ad_y = s.get("text_y", ty - 40) - 62
                 cad = (f'<div class="camiad abs" style="left:0;right:0;top:{ad_y}px;text-align:center;font-size:27px;font-weight:600;letter-spacing:1px;color:rgba(255,255,255,.72);text-shadow:0 2px 10px rgba(0,0,0,.8)">📍 {esc(s["cami_ad"])}</div>') if s.get("cami_ad") else ""
-                parts.append(f'<div class="sc" style="background:#0f2014">{ft}{lg}{hil}{cad}{blok(s.get("text_y", ty - 40), panel=True)}{FOOT}</div>')
+                parts.append(f'<div class="sc" data-i="{i}" style="background:#0f2014">{ft}{lg}{hil}{cad}{blok(s.get("text_y", ty - 40), panel=True)}{FOOT}</div>')
         elif t == "outro":
             s.setdefault("dur", 115)
             cta = s.get("cta", "Bilgi için hemen arayın")
