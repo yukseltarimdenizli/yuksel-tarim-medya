@@ -215,7 +215,7 @@ def s_mmarka(p):
         g += pop(kg, A.get("k", 30) + i * 6, cx, 1060)
     if p.get("perk"):
         g += pop(hap(540, 1238, p["perk"], "#14281A", "#FFD54F", 32), A.get("perk", 50), 540, 1238)
-    g += U + dv.baslik(p.get("baslik", "VİTRİN"), "#2F5737")
+    g += U + dv.baslik(p.get("baslik", "VİTRİN"), "#2F5737", fs=p.get("baslik_fs", 58))
     return g, (540, 900, 1.0, 1.03)
 
 

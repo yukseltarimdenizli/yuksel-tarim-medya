@@ -26,10 +26,10 @@ def pip(cx, cy, r, poz="isaret", ifade="mutlu"):
             + dayi.isim(cx, cy + r + 34, USTA_AD) + '</g>')
 
 
-def baslik(metin, renk, yazi="#fff", w=None):
-    w = w or len(metin) * 34 + 120
+def baslik(metin, renk, yazi="#fff", w=None, fs=58):
+    w = w or len(metin) * 34 * fs / 58 + 120
     return (f'<g class="bslk"><rect x="{540-w/2}" y="210" width="{w}" height="100" rx="50" fill="{renk}" filter="url(#golge)"/>'
-            f'<text x="540" y="278" text-anchor="middle" font-size="58" font-weight="900" fill="{yazi}">{metin}</text></g>')
+            f'<text x="540" y="{260 + fs * 0.31:.0f}" text-anchor="middle" font-size="{fs}" font-weight="900" fill="{yazi}">{metin}</text></g>')
 
 
 def doku(x, y, w, h, op=.6):
