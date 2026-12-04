@@ -321,6 +321,7 @@ Sıfır ürünler, Yüksel Tarım güvencesiyle. Denizli'den tüm Türkiye'ye g�
 - `providers`: kaydın `platform` alanına göre `facebook`, `tiktok` (+ yalnız Dayı Soruyor ise `youtube`).
 - `media`: [herkese açık link], `text`: caption, `autoPublish`: true, `draft`: false,
   `publicationDate`: {"dateTime": "<date>T<time>:00", "timezone": "Europe/Istanbul"}.
+- **Kapak resmi ZORUNLU (kullanıcı uyarısı 04.12.2026):** Facebook kapak karesini kendisi seçiyor ve videonun ortasından/sonundan alıyor (#10'da "4. Kardan çatalları", Cuma videosunda kapanış logosu kapak oldu; TikTok ilk kareyi aldığı için orada sorun yoktu). Her videoda ilk kareyi `ffmpeg -ss 0.08 -i videolar/<ad>.mp4 -frames:v 1 -q:v 2 kapaklar/<ad>.jpg` ile çıkar (Dayı'da kapak 0,2 sn; ürünlerde ilk galeri karesi), Read ile bak, commit/push et ve `info.videoThumbnailUrl` = `https://raw.githubusercontent.com/yukseltarimdenizli/yuksel-tarim-medya/<commit>/kapaklar/<ad>.jpg` ver. Buffer'da (Facebook/TikTok/Instagram) video varlığına `"metadata": {"thumbnailOffset": 0}` ekle. Kayda `kapakUrl` yaz.
 - `facebookData`: {"type": "POST"}.
 - `tiktokData`: {"title": "<kaydın başlığı, en fazla 90 karakter>", "privacyOption": "PUBLIC_TO_EVERYONE",
   "commercialContentOwnBrand": true, "commercialContentThirdParty": false, "autoAddMusic": false,
