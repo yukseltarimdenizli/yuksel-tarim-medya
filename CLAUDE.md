@@ -28,7 +28,7 @@ Türkçe ve kısa yaz.
 - **Instagram (30.11.2026'da açıldı):** Buffer'da `metadata.instagram` {"type": "reel", "shouldShareToFeed": true, "isAiGenerated": false}; açıklama Facebook metniyle aynı, yalnız `👤` satırı YOK.
   Şimdilik yalnız **Dayı Soruyor** Instagram'a gider (kullanıcı: "ilk önce dayı serilerini tek tek baştan atmak istiyorum, seri yarıda başlamasın"); ürün/kampanya/diğer paylaşımlar Instagram'a GİTMEZ (kullanıcı kararı 30.11.2026: "şimdilik dayı serisinden kullanıcı toplayalım, sonra oradan da bazı şeylere devam ederiz"); kullanıcı söyleyene kadar böyle.
   **Yetişme planı** (plan sayfası `meta/instagram` → `yetisme`): #1-#7 Buffer'da planlı (1.12 12:30 #1, 19:00 #2; 2.12 #3/#4; 3.12 #5/#6; 4.12 12:30 #7). Sonra 4.12 19:00 #8, 5.12 12:30 #9 ve 19:00 #10, 6.12 19:00 #11;
-  7.12'den itibaren yeni Dayı bölümü Instagram'a da aynı saatte (19:00) gider. Yeni bölüm onaylanıp planlanırken Instagram gönderisini de bu sıraya göre (yetişme bitene kadar `meta/instagram`'daki zamanda) ekle ve `bufferId`'yi yaz.
+  7.12'den itibaren yeni Dayı bölümü Instagram'a da aynı saatte (19:00) gider. Yetişme 6.12'de (#11) BİTTİ. #12'den itibaren yeni bölümün Instagram gönderisi aynı saatte planlanır ve Buffer id'si yalnız bölümün kendi kaydına (`bufferIds.instagram`) yazılır; `meta/instagram` → `yetisme` listesine EKLENMEZ (eklenirse plan sayfası ana kartın altında fazladan "seri sırayla yetişiyor" kartı çizer — kullanıcı uyarısı 04.12.2026).
 - Medya deposu: `yukseltarimdenizli/yuksel-tarim-medya` (herkese açık). Metricool medyayı buradaki
   `https://raw.githubusercontent.com/yukseltarimdenizli/yuksel-tarim-medya/main/...` linklerinden çeker.
 
