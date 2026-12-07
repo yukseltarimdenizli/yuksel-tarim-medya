@@ -249,7 +249,7 @@ NOT (06.11.2026): Ürünlü ve firma tanıtımı videolarında ayrı kapak YOK (
 - `photo`: ürün fotoğrafı; `label`, `name`, `name_fs`, `image`, `frame_h`, `kb` (kamera hareketi), `desc`, `chips`, opsiyonel `price` + `price_label`, opsiyonel `inset` (köşe yakın çekim).
 - `galeri` (ÜRÜN SAHNESİNİN VARSAYILANI, kullanıcı kararı 01.11.2026 — "tek görsel hoş olmuyordu"): `bg` (tam ekran arka plan fotoğrafı, tercihen dikey),
   önde `kartlar` (ürünün diğer fotoğrafları, 2-5 adet) döner; `stil` "deste" (kartlar sırayla fırlar) | "karusel" (3D döner) | "polaroid" (tek tek düşer),
-  `kicker`, `title`, `fs`, opsiyonel `sub`, `price`/`price_label`, `perks`, `chips`; ölçü: `kart_w`/`kart_h`/`kart_y`/`alt_y`. `uret.py taslak` ürün başına otomatik kurar
+  `kicker`, `title`, `fs`, opsiyonel `sub`, `price`/`price_label`, `perks`, `chips`, `serit` (başlığın üstünde büyük kanca bandı, ör. "🔥 KAMPANYALI · SINIRLI SAYIDA"; `serit_renk`/`serit_yazi`), `baslayan`; ölçü: `kart_w`/`kart_h`/`kart_y`/`alt_y`. `uret.py taslak` ürün başına otomatik kurar
   (stiller sırayla döner; uygun fotoğraf azsa eski `photo` sahnesine düşer). Kontrol: arka plan fotoğrafında büyük afiş/levha/filigran öne çıkıyorsa `bg`'yi
   `urunN_fotoK.jpg` adaylarından değiştir; kartlarda afiş/havadan etkinlik fotoğrafı olmasın. Firma tanıtımı/usta ipucunda da kullanıcının fotoğraflarıyla kullanılabilir.
 - `tamfoto`: tam ekran dikey fotoğraf + yazı (kırpmadan); `image`, `kicker`, `title`, `sub`, `items` ([ikon, metin]), `chips`, `perks`.
@@ -267,7 +267,7 @@ NOT (06.11.2026): Ürünlü ve firma tanıtımı videolarında ayrı kapak YOK (
 - Açıklama metnine şu satırı ekle (ürünler karışıksa sıfır ve 2. el için ayrı yaz):
   sıfırda `💳 5 yıl kredi ve kredi kartına taksit imkânı · 🔄 Takas imkânı`, 2. elde `💳 Kredi kartına taksit imkânı · 🔄 Takas imkânı`.
 - Kutlama (Özel gün) videolarında satış koşulu YAZMA.
-- **Hububat Ekim Mibzerleri (12/14/16/18/20/22'lik):** sitedeki fiyat en küçük ölçünün fiyatı; videoda `price_label` "BAŞLAYAN FİYATLARLA", açıklamada "158.000 TL'den başlayan fiyatlarla" (güncel site fiyatıyla) yaz.
+- **Hububat Ekim Mibzerleri (12/14/16/18/20/22'lik):** sitedeki fiyat en küçük ölçünün fiyatı; videoda galeri sahnesine `"baslayan": true` ver (fiyat "158.000 TL'den" + altında BÜYÜK kırmızı "BAŞLAYAN FİYATLARLA" bandı; kullanıcı uyarısı 07.12.2026: küçük etiketle görseldeki makinenin fiyatı sanılıyordu), açıklamada "158.000 TL'den başlayan fiyatlarla" (güncel site fiyatıyla) yaz.
 
 ### Kullanıcı tercihleri
 - Kullanıcı GÖRSEL değil VİDEO istiyor. Kayıtta `format` "Görsel" olsa bile video üret (Facebook + TikTok için aynı dikey video).
