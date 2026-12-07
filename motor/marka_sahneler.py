@@ -195,6 +195,23 @@ def s_mmarka(p):
     if p.get("alt"):
         g += f'<text x="540" y="368" text-anchor="middle" font-size="34" font-weight="800" fill="#6d5c3c">{p["alt"]}</text>'
     b = p.get("buyuk")
+    if b and p.get("tek"):
+        # tek büyük kart (küçük kart yok), beyaz zeminli ürün fotoğrafı kırpılmadan sığdırılır (07.12.2026, Fortis Ares Mini)
+        foto, et, roz = (b + ["", ""])[:3]
+        kg = kart(80, 395, 920, 770, "#fff", 32) + f'<text x="540" y="1120" text-anchor="middle" font-size="46" font-weight="900" fill="#c62828">{et}</text>'
+        sl = p.get("slaytlar")  # [[foto, rozet, "meet"|"slice", bas_sn], ...] sırayla geçen fotoğraflar (07.12.2026)
+        if not sl:
+            sl = [[foto, roz, "meet", 0]]
+        kg += '<defs><clipPath id="mmt"><rect x="100" y="415" width="880" height="640" rx="22"/></clipPath></defs>'
+        for i, s_ in enumerate(sl):
+            f_, r_, fit, bas = (list(s_) + ["", "meet", 0])[:4]
+            son = sl[i + 1][3] if i + 1 < len(sl) else 999
+            ic = f'<g clip-path="url(#mmt)"><image href="{_uri(f_)}" x="100" y="415" width="880" height="640" preserveAspectRatio="xMidYMid {fit}"/></g>'
+            if r_:
+                ic += hap(540, 448, r_, "#c62828", "#fff", 32)
+            kg += f'<g class="sly" data-a="{round(bas*30)}" data-b="{round(son*30)}" opacity="{1 if i == 0 else 0}">{ic}</g>'
+        g += pop(kg, A.get("b", 8), 540, 780)
+        b = None
     if b:
         foto, et, roz = (b + ["", ""])[:3]
         kg = ('<defs><clipPath id="mmb"><rect x="90" y="410" width="900" height="420" rx="24"/></clipPath></defs>' + kart(80, 395, 920, 495, "#fff", 32)
@@ -222,5 +239,5 @@ def s_mmarka(p):
 dv.SAHNELER["mmarka"] = s_mmarka
 dv.ANIM_EK["mmarka"] = lambda p, kt, n: {"b": 8, "k": _kt(kt, p.get("k_kelime", "standart"), 40) - 3, "perk": _kt(kt, "kredi", 70) - 3}
 dv.JS_EK += r"""
-Object.assign(SAHNE,{ mmarka(el,t){ bslk(el,t); poplar(el,t); } });
+Object.assign(SAHNE,{ mmarka(el,t){ bslk(el,t); poplar(el,t); $$('.sly',el).forEach((g,i)=>{ const a=+g.dataset.a, b=+g.dataset.b; let o=i===0?1:Math.min(1,Math.max(0,(t-a)/8)); if(t>=b+8) o=0; g.setAttribute('opacity',o.toFixed(2)); }); } });
 """
