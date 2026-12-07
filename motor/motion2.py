@@ -193,6 +193,7 @@ const R={
    S($('.tfbg',el),{transform:`scale(${1.12-0.1*kb}) translateY(${-30*kb}px)`}); if(cfg.anlik) S($('.tfbg',el),{transform:`scale(${1.18-0.16*kb}) translateY(${-30*kb}px)`});
    S($('.hdr',el),{opacity:lerp(t,[2,14],[0,1])});
    const k=spring(t-6,{damping:14,stiffness:120}); S($('.kick',el),{transform:`scale(${k})`,opacity:Math.min(1,k*2)});
+   const sr=$('.serit',el); if(sr){ const q=spring(t-2,{damping:12,stiffness:130}); S(sr,{transform:`scale(${q*(1+0.03*Math.sin(t0*0.25))})`,opacity:Math.min(1,q*2),transformOrigin:'left center'}); }
    words(el,t-10);
    S($('.tfsub',el),{opacity:lerp(t,[22,36],[0,1])});
    const cards=$$('.gk',el), n=cards.length, ent=spring(tk-8,{damping:15,stiffness:80});
@@ -208,6 +209,7 @@ const R={
      S(c,{transform:tr,opacity:op,zIndex:z}); });
    const pr=$('.price',el); if(pr){ const s=spring(t-30,{damping:10,stiffness:120}); S(pr,{transform:`scale(${s})`,opacity:Math.min(1,s*2)});
      const v=+$('b',pr).dataset.v, kk=lerp(t,[32,60],[0,1],eo); $('b',pr).textContent=(kk>=1?v:Math.round(v*kk/1000)*1000).toLocaleString('tr-TR'); }
+   const bf=$('.bfiyat',el); if(bf){ const q=spring(t-36,{damping:11,stiffness:120}); S(bf,{transform:`scale(${q*(1+0.025*Math.sin(t0*0.22))})`,opacity:Math.min(1,q*2),transformOrigin:'left center'}); }
    pops(el,'.perk',t-48,7); pops(el,'.chip',t-40,6); S($('.foot',el),{transform:`translateY(${(1-spring(t-12,{damping:16}))*160}px)`}); },
  kredi(el,t0,d){ const t=t0+80, kb=lerp(t0,[0,d],[0,1]);
    S($('.tfbg',el),{transform:`scale(${1.15-0.1*kb})`}); S($('.hdr',el),{opacity:1});
@@ -396,17 +398,25 @@ def build(cfg):
             kartlar = "".join(f'<div class="gk abs" style="left:50%;top:50%;width:{cw}px;height:{ch}px;margin:-{ch//2}px 0 0 -{cw//2}px;border-radius:26px;'
                               f'border:10px solid #fff;background:#fff url({uri(x if isinstance(x,str) else x[0])}) {("center" if isinstance(x,str) else x[1])}/cover;'
                               f'box-shadow:0 30px 70px rgba(0,0,0,.55)"></div>' for x in s["kartlar"])
-            price = (f'<div class="price" style="position:relative;transform-origin:left center"><small>{esc(s.get("price_label","KAMPANYA FİYATI"))}</small>'
-                     f'<b data-v="{int(s["price"])}">0</b><span>TL</span></div>') if s.get("price") else ""
+            if s.get("price") and s.get("baslayan"):
+                # "…'den başlayan fiyatlarla" BÜYÜK (kullanıcı uyarısı 07.12.2026: küçük etiketle görseldeki makinenin fiyatı sanılıyordu)
+                price = (f'<div class="price" style="position:relative;transform-origin:left center"><b data-v="{int(s["price"])}">0</b><span>TL\'den</span></div>'
+                         f'<div class="bfiyat" style="font-size:{s.get("baslayan_fs",58)}px;font-weight:800;color:#fff;background:#b71c1c;padding:10px 26px 12px;border-radius:18px;'
+                         f'letter-spacing:1px;box-shadow:0 14px 34px rgba(0,0,0,.45);margin-top:-4px">{esc(s.get("baslayan_yazi","BAŞLAYAN FİYATLARLA"))}</div>')
+            else:
+                price = (f'<div class="price" style="position:relative;transform-origin:left center"><small>{esc(s.get("price_label","KAMPANYA FİYATI"))}</small>'
+                         f'<b data-v="{int(s["price"])}">0</b><span>TL</span></div>') if s.get("price") else ""
             perks = "".join(f'<div class="perk"><i>✓</i>{esc(c)}</div>' for c in s.get("perks", []))
             chips = "".join(f'<div class="chip">{esc(c)}</div>' for c in s.get("chips", []))
             alt_y = s.get("alt_y", cy + ch // 2 + 70)
+            serit = (f'<div class="serit" style="font-size:{s.get("serit_fs",46)}px;font-weight:800;color:{s.get("serit_yazi","#fff")};background:{s.get("serit_renk","#c62828")};'
+                     f'padding:10px 26px 12px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.45);letter-spacing:.5px">{esc(s["serit"])}</div>') if s.get("serit") else ""
             parts.append(f'<div class="sc" data-i="{i}" style="background:#0f2014;overflow:hidden">'
                          f'<div class="tfbg abs" style="inset:0;background:url({im}) {s.get("pos","center")}/cover;filter:brightness({s.get("parlak",.8)}) saturate(1.1) blur({s.get("bulanik",0)}px)"></div>'
                          f'<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(10,22,14,.85) 0%,rgba(10,22,14,.5) 20%,rgba(10,22,14,.15) 40%,rgba(10,22,14,.15) 62%,rgba(10,22,14,.7) 80%,rgba(10,22,14,.92) 100%)"></div>'
                          f'{hdr(logo)}'
                          f'<div class="abs" style="left:64px;right:110px;top:{s.get("text_y",285)}px;display:flex;flex-direction:column;align-items:flex-start;gap:16px">'
-                         + (f'<div class="kick">{esc(s["kicker"])}</div>' if s.get("kicker") else "")
+                         + serit + (f'<div class="kick">{esc(s["kicker"])}</div>' if s.get("kicker") else "")
                          + f'<div class="gtitle" style="text-align:left;font-size:{s.get("fs",96)}px;text-shadow:0 6px 30px rgba(0,0,0,.7)">{title_html(s["title"])}</div>'
                          + (f'<div class="tfsub" style="font-size:38px;font-weight:600;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.85)">{esc(s["sub"])}</div>' if s.get("sub") else "")
                          + '</div>'
