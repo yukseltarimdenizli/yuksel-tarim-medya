@@ -1,0 +1,55 @@
+{
+ "donem": "17 Kasım – 8 Aralık 2026",
+ "veri_zamani": "9 Aralık 16:00",
+ "sure_metni": "3 haftada",
+ "gunluk_aralik": "9 Kasım – 8 Aralık",
+ "vurgu_baslangic": "2026-11-23",
+ "vurgu_metni": "#3 ile başlayan dönem (23 Kasım sonrası)",
+ "ig_takipci": 488,
+ "saat_notu": "TikTok + Facebook + Instagram (FB #0–#4 yaklaşık)",
+ "kisa_adlar": {
+  "Özel": "Pulluk-rotavatör (sessiz)",
+  "#1": "Kış bakımı",
+  "#2": "Toprak analizi",
+  "#3": "Soğukta çalışma",
+  "#4": "İlaçlama makinesi",
+  "#5": "Sert taban",
+  "#6": "Yem seçme",
+  "#7": "Merdane",
+  "#8": "Süt / yem karma",
+  "#9": "Pulluk ayarı",
+  "#10": "Kuyruk mili",
+  "#11": "Rotavatör bıçağı",
+  "#12": "Pulluk mu çizel mi",
+  "#13": "Yem karma bakımı"
+ },
+ "ozet": "Dayı Soruyor 3 haftada üç platformda <b>yaklaşık 950 bin</b> izlenmeye ulaştı. Sesli bir bölüm Facebook'ta diğer paylaşımlarımızın ortalama <b>25 katı</b> izleniyor (37.525'e karşı 1.531). Facebook sayfasına gelen günlük takip seriden önce <b>2,5</b> iken 23 Kasım'dan sonra <b>112</b>'ye çıktı. Instagram 1 Aralık'ta açıldı, 9 günde <b>488 takipçi</b> topladı.",
+ "bulgular": [
+  [
+   "Tarla ve toprak işleme konuları Facebook'u uçuruyor.",
+   "Sert taban 150 bin, merdane 95 bin, pulluk ayarı 59 bin, pulluk-çizel 50 bin. TikTok'ta önde kış bakımı (100 bin), sert taban (46 bin), merdane (43 bin)."
+  ],
+  [
+   "Tek parçaya odaklanan konular zayıf.",
+   "Kuyruk mili Facebook'ta 1.706, rotavatör bıçağı 771 görüntüleme. Rotavatör bıçağı TikTok'ta da 695; “Sizin İçin” payı %84 (diğerlerinde %95–99), yani TikTok yeni kitleye dağıtmadı."
+  ],
+  [
+   "Zayıf bölümler sayfayı yavaşlatıyor.",
+   "Facebook'ta günlük yeni takip 26 Kasım–3 Aralık'ta 73–264 iken 4–6 Aralık'ta 25–66'ya indi; #12 ile 7 Aralık'ta 93'e çıktı."
+  ],
+  [
+   "Instagram iyi başladı.",
+   "#1 kış bakımı 73 bin izlenme, 65 bin erişim. Ortalama izleme 14–38 sn; en uzun sert taban (38 sn)."
+  ],
+  [
+   "İzleyiciyi tutuyoruz.",
+   "Ortalama izleme TikTok'ta 10–24 sn, Facebook'ta 10–30 sn; Facebook'taki diğer paylaşımlarımızda 3,7 sn."
+  ],
+  [
+   "Kaydetme ve paylaşım yüksek, yorum az.",
+   "Üç platformda 3.530 kaydetme ve 2.020 paylaşım geldi; TikTok'ta yalnız 74 yorum yapıldı."
+  ]
+ ],
+ "kaynak_notu": "Kaynaklar: TikTok Studio (10 binin üstü TikTok'un yuvarladığı hâliyle), Meta Business Suite (Facebook), Buffer (Instagram istatistikleri).",
+ "ek_not": "Facebook takibi sayfanın 23 Kasım–8 Aralık toplamıdır (bölüm başına okunamadı). Instagram bölümleri yetişme planıyla paylaşıldı. #13 1 günlük; YouTube dahil değil."
+}
