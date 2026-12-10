@@ -353,6 +353,7 @@ Sıfır ürünler, Yüksel Tarım güvencesiyle. Denizli'den tüm Türkiye'ye g�
     Facebook: `metadata.facebook.type` "post". TikTok: `metadata.tiktok.title` (kaydın başlığı, en fazla 90 karakter).
     YouTube: `metadata.youtube` {"title": Metricool'daki YouTube başlığıyla aynı kural, "categoryId": "2" (Autos & Vehicles; usta ipucu "26" Howto & Style,
     kutlama "22" People & Blogs), "privacy": "public", "madeForKids": false}.
+  - **Buffer medya (10.12.2026'dan beri):** `create_post`/`edit_post` artık URL değil asset id alır: önce `upload_asset` (organizationId + `url` = commit'li raw link, `name` = dosya adı) → dönen `id` ile `assets: [{"video": {"id": <id>, "metadata": {"thumbnailOffset": 0}}}]`; `status` "processing" ise `list_assets` ile "ready" olunca ekle. Bağlayıcı "additional permissions" hatası verirse kullanıcı Buffer bağlayıcısını yeniden bağlamalı (10.12'de yapıldı).
   - Kayda `bufferIds` {"facebook": id, "tiktok": id, "youtube": id} yaz. Değişmiş kayıtta `edit_post` ile güncelle (asset ve metadata'yı eksiksiz gönder).
   - Bir kanal hata verirse (ör. TikTok işletme hesabı değilse) diğerlerini yine planla, `uyari`'ya hangi kanalın gitmediğini yaz.
   - "Yayınlanmış mı" ve "silinen kart" kontrollerini Buffer kayıtları için `list_posts` (status scheduled/sent/error) ile yap; `error` durumundaki
