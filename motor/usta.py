@@ -1,7 +1,7 @@
 """Yüksel Tarım çizim videoları — detaylı 'usta' karakteri (önden, hafif 3/4).
 usta(model, poz, ifade) → SVG grubu. Yerel koordinat: (0,0) ayak altı ortası, boy ~1000.
 model: "yelekli" | "tulumlu" | "kasketli" | "genc"
-poz:   "duz" | "bel" | "salla" | "basparmak" | "isaret"
+poz:   "duz" | "bel" | "salla" | "basparmak" | "isaret" | "dua"
 ifade: "mutlu" | "normal" | "endise"
 Gereken ortak tanımlar cizim.DEFS'te (ten, kareli, kot, golge) + USTA_DEFS.
 """
@@ -44,6 +44,7 @@ KOLLAR = {  # (omuz, dirsek, bilek) — sağ kol için; sol kol x aynalanır
     "salla": ((118, -684), (226, -730), (250, -872)),
     "basparmak": ((118, -684), (176, -566), (232, -650)),
     "isaret": ((118, -684), (214, -668), (318, -716)),
+    "dua": ((118, -684), (204, -530), (86, -590)),  # 10.12.2026 kandil: iki el göğüs hizasında açık (dua)
 }
 
 
@@ -72,6 +73,13 @@ def _el(b, tur, yon=1):
         return (f'<g transform="translate({x} {y-18})">' + "".join(
             f'<rect x="{-30+k*15}" y="-72" width="15" height="52" rx="7.5" fill="url(#u_ten)" {s} transform="rotate({-12+k*8} {-22+k*15} -20)"/>' for k in range(4)) +
                 f'<ellipse cx="0" cy="0" rx="34" ry="32" fill="url(#u_ten)" {s}/><rect x="{24*yon}" y="-14" width="14" height="40" rx="7" fill="url(#u_ten)" {s} transform="rotate({-40*yon} {24*yon} 0)"/></g>')
+    if tur == "dua":  # 10.12.2026: avuç içi yukarı/yüze dönük, parmaklar bitişik (🤲)
+        return (f'<g transform="translate({x} {y}) rotate({-16*yon})">'
+                f'<rect x="-27" y="-92" width="54" height="74" rx="24" fill="url(#u_ten)" {s}/>'
+                + "".join(f'<path d="M{-14+k*13} -88 v26" stroke="{CIZGI}" stroke-width="2.5" opacity=".55"/>' for k in range(3)) +
+                f'<ellipse cx="0" cy="-12" rx="32" ry="30" fill="url(#u_ten)" {s}/>'
+                f'<ellipse cx="0" cy="-22" rx="20" ry="17" fill="#f7cfa8" opacity=".9"/>'
+                f'<rect x="{-44 if yon > 0 else 20}" y="-34" width="24" height="44" rx="12" fill="url(#u_ten)" {s} transform="rotate({30*yon} {-32*yon} -12)"/></g>')
     if tur == "basparmak":
         return (f'<g transform="translate({x} {y})"><rect x="-30" y="-28" width="58" height="54" rx="20" fill="url(#u_ten)" {s}/>'
                 + "".join(f'<path d="M-30 {-14+k*13} h22" stroke="{CIZGI}" stroke-width="3"/>' for k in range(3)) +
@@ -237,13 +245,13 @@ def _usta(model="yelekli", poz="duz", ifade="mutlu"):
     g += (f'<path d="M-44 -712 L-6 -676 L-30 -650 L-62 -700 Z" fill="{yaka}" {s}/><path d="M44 -712 L6 -676 L30 -650 L62 -700 Z" fill="{yaka}" {s}/>')
     # kollar + eller
     kisa = m["kol"] == "kisa"
-    sol = KOLLAR["bel" if poz in ("salla", "basparmak", "isaret") else poz]
+    sol = KOLLAR["bel" if poz in ("salla", "basparmak", "isaret") else poz]  # "dua": iki kol simetrik
     sol = tuple((-x, y) for x, y in sol)
     sag = KOLLAR[poz]
     kumas = m["gomlek"]
-    g += _kol(*sol, kumas, None, kisa) + _el(sol[2], "yumruk" if poz != "duz" else "duz", -1)
+    g += _kol(*sol, kumas, None, kisa) + _el(sol[2], "dua" if poz == "dua" else ("yumruk" if poz != "duz" else "duz"), -1)
     g += _kol(*sag, kumas, None, kisa)
-    g += _el(sag[2], {"salla": "acik", "basparmak": "basparmak", "isaret": "isaret"}.get(poz, "duz"), 1)
+    g += _el(sag[2], {"salla": "acik", "dua": "dua", "basparmak": "basparmak", "isaret": "isaret"}.get(poz, "duz"), 1)
     # baş
     g += f'<g transform="translate(0 -860)">{_bas(m, ifade)}</g>'
     return f'<g class="usta">{g}</g>'

@@ -251,7 +251,7 @@ def html(sen):
         icerik, _ = SAHNELER["kapak"](kp)
         icerik = icerik.replace('href="LOGO"', f'href="{logo}"')
         bas = re.sub(r"\[(.+?)\]", r"<i>\1</i>", kp.get("baslik", ""))
-        parts.append(f'<div class="kapak" id="kapak"><svg viewBox="0 0 1080 1920" width="1080" height="1920" font-family="Poppins">{icerik}{arka.isik()}<rect width="1080" height="1920" fill="url(#vinyet)"/></svg><div class="kk"></div>'
+        parts.append(f'<div class="kapak" id="kapak"><svg viewBox="0 0 1080 1920" width="1080" height="1920" font-family="Poppins">{icerik}{arka.isik()}<rect width="1080" height="1920" fill="url(#vinyet)"/></svg><div class="kk"' + (f' style="{kp["kk_css"]}"' if kp.get("kk_css") else "") + '></div>'
                      f'<div class="bant"><img src="{logo}"><b>YÜKSEL TARIM</b><span>· {bant}</span></div>'
                      + (f'<div class="ust">{kp["ust"]}</div>' if kp.get("ust") else "") + (f'<h1 style="font-size:{kp["fs"]}px">{bas}</h1>' if kp.get("fs") else f'<h1>{bas}</h1>')
                      + (f'<div class="altp" style="{kp.get("alt_css", "")}">{kp["alt"]}</div>' if kp.get("alt") else "") + '</div>')
