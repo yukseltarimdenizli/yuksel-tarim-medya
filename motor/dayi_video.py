@@ -149,8 +149,8 @@ JS_EK = r"""
 function agiz(el,sn,i){ const P=window.PARCALAR[i], k=P.konusan; if(!k) return; const Z=window.ZARF&&window.ZARF[i];
   let acik=false; if(Z){ const f=Math.floor(sn*FPS); acik=(Z[f]||0)>0.18; }
   else { const kon=P.konusma||[[0.15,P.sure*0.9]]; const ic=kon.some(([a,b])=>sn>=a&&sn<=b); acik= ic && (Math.sin(sn*26)+0.5*Math.sin(sn*41+1))>0.15; }
-  $$('.kisi-'+k,el).forEach(g=>{ const a1=$('.agiz1',g), a2=$('.agiz2',g); if(a1&&a2){ a1.setAttribute('opacity',acik?0:1); a2.setAttribute('opacity',acik?1:0);} });
-  const diger=k==='dayi'?'usta':'dayi'; $$('.kisi-'+diger,el).forEach(g=>{ const a1=$('.agiz1',g), a2=$('.agiz2',g); if(a1&&a2){ a1.setAttribute('opacity',1); a2.setAttribute('opacity',0);} }); }
+  $$(k==='ikisi'?'.kisi-dayi, .kisi-usta':'.kisi-'+k,el).forEach(g=>{ const a1=$('.agiz1',g), a2=$('.agiz2',g); if(a1&&a2){ a1.setAttribute('opacity',acik?0:1); a2.setAttribute('opacity',acik?1:0);} });
+  if(k==='ikisi') return; const diger=k==='dayi'?'usta':'dayi'; $$('.kisi-'+diger,el).forEach(g=>{ const a1=$('.agiz1',g), a2=$('.agiz2',g); if(a1&&a2){ a1.setAttribute('opacity',1); a2.setAttribute('opacity',0);} }); }
 function kamera(el,lt,d){ const k=$('.kam',el); if(!k) return; const [cx,cy,s0,s1]=k.dataset.k.split(',').map(Number); const e=ease(lt/d); const s=s0+(s1-s0)*(1-Math.pow(1-lt/d,2));
   k.setAttribute('transform',`translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`); }
 function sallan(el,t){ $$('.kisi-dayi, .kisi-usta',el).forEach((g,i)=>{ if(!g.dataset.x) return; const x=+g.dataset.x, y=+g.dataset.y, s=+g.dataset.s; const b=Math.sin(t*0.08+i*1.3)*4*s;
@@ -192,7 +192,7 @@ window.renderFrame=function(f){ _rf(f); let acc=0; const P=window.PARCALAR, K=wi
 
 CSS_EK = """.konusan{position:absolute;left:50%;top:1290px;transform:translateX(-50%);font-size:34px;font-weight:900;padding:8px 26px;border-radius:30px;color:#fff;letter-spacing:1px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3)}
 .konusan small{font-size:28px;color:#E2B654;font-weight:900;letter-spacing:1px}
-.konusan.dayi{background:#83303f;border:3px solid #E2B654}.konusan.usta{background:#2F5737;border:3px solid #E2B654}"""
+.konusan.dayi{background:#83303f;border:3px solid #E2B654}.konusan.ikisi{background:linear-gradient(90deg,#83303f,#2F5737);border:3px solid #E2B654}.konusan.usta{background:#2F5737;border:3px solid #E2B654}"""
 
 
 def rotor_sinifi(svg):
@@ -241,7 +241,7 @@ def html(sen):
         icerik = rotor_sinifi(icerik).replace('href="LOGO"', f'href="{logo}"')
         kon = p.get("konusan")
         usta_et = USTA_AD + (' <small>· YÜKSEL TARIM</small>' if sen.get("marka") else "")
-        etk = f'<div class="konusan {kon}">{DAYI_AD if kon=="dayi" else usta_et}</div>' if kon else ""
+        etk = f'<div class="konusan {kon}">{DAYI_AD if kon=="dayi" else (DAYI_AD + " & " + USTA_AD if kon=="ikisi" else usta_et)}</div>' if kon else ""  # ikisi: birlikte söyler (10.12.2026)
         parts.append(f'<div class="p" id="p{i}"><svg data-a=\'{json.dumps(p["_a"])}\' viewBox="0 0 1080 1920" width="1080" height="1920" font-family="Poppins">'
                      f'<g class="kam" data-k="{",".join(map(str, kam))}">{icerik.split("<!--UST-->")[0]}</g>{arka.isik()}<rect width="1080" height="1920" fill="url(#vinyet)"/>'
                      f'{"".join(icerik.split("<!--UST-->")[1:])}</svg>'

@@ -1,0 +1,6 @@
+file '/home/claude/yuksel-tarim-medya/dayi_ses/kandil/p00.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/kandil/p01.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/kandil/p02.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/kandil/p03.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/kandil/p04.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/kandil/p05.wav'

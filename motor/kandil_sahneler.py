@@ -154,9 +154,9 @@ dv.KAPAK_GORSEL["kandil"] = kapak_kandil
 dv.SAHNELER.update({"kselam": s_kselam, "kmubarek": s_kmubarek, "kdua": s_kdua, "kson": s_kson})
 dv.ANIM_EK.update({
     "kselam": lambda p, kt, n: {"uc": 6},
-    "kmubarek": lambda p, kt, n: {"kart": max(4, _kt(kt, "mübarek", 30) - 20)},
-    "kdua": lambda p, kt, n: {"d0": _kt(kt, "Recep", 20) - 3, "d1": _kt(kt, "Şaban", 60) - 3, "d2": _kt(kt, "Ramazan", 100) - 3,
-                              "nasip": _kt(kt, "toprağımıza", 150) - 3},
+    "kmubarek": lambda p, kt, n: ({"kart": max(4, _kt(kt, "mübarek", 30) - 20)} if p.get("konusan") == "usta" else {"kart": -40}),
+    "kdua": lambda p, kt, n: ({"d0": _kt(kt, "Recep", 20) - 3, "d1": _kt(kt, "Şaban", 60) - 3, "d2": _kt(kt, "Ramazan", 100) - 3,
+                               "nasip": _kt(kt, "toprağımıza", 150) - 3} if "Recep" in p.get("metin", "") else {"d0": -40, "d1": -40, "d2": -40, "nasip": -40}),
     "kson": lambda p, kt, n: {"kart": 6, "logo": 40},
 })
 dv.JS_EK += r"""
