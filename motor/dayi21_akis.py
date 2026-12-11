@@ -12,7 +12,7 @@ akis=[
  ("tepki","d",[3],{"balon":["Gübre bir hafta bekler,","toprağın yarası [yıllarca!]"]}),
  ("mmarka","u",[16],{"baslik":"FORTIS ARES MİNİ SERİSİ","baslik_fs":54,"alt":"Merdaneli · Merdanesiz · Tüm modeller için arayın 📞","tek":True,"k_kelime":"Fortis",
    "buyuk":[F+"fortis_ares_mini.png","Fortis Ares Mini Serisi Çizeller","MERDANELİ · MERDANESİZ"],"perk":"🏦 5 yıl kredi · 💳 Taksit · 🔄 Takas",
-   "slaytlar":[[F+"ares_saha1.jpg","MERDANELİ","slice",0],[F+"fortis_ares_mini.png","MERDANESİZ","meet",2.6],[F+"ares_saha2.jpg","MERDANELİ","slice",4.8],[F+"ares_saha3.jpg","MERDANELİ","slice",7.0]]}),
+   "slaytlar":[[F+"ares_saha1.jpg","MERDANELİ","slice",0],[F+"fortis_ares_mini.png","MERDANESİZ","meet",4.09],[F+"ares_saha2.jpg","MERDANELİ","slice",5.61],[F+"ares_saha3.jpg","MERDANELİ","slice",6.85]]}),
  ("mimza","u",[17],{}),
  ("mkapanis","d",[4],{"soru1":"Siz yağmurdan kaç gün sonra","soru2":"tarlaya çıkıyorsunuz?"}),
 ]

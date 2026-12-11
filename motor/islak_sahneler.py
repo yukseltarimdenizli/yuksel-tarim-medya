@@ -95,6 +95,15 @@ def traktor_g(x, y, s, cls="iktrk"):
     return f'<g class="{cls}" transform="translate({x} {y}) scale({s})">{cizim.traktor("normal")}</g>'
 
 
+def _tam(p, kelime, vars):
+    """Kelimenin TAM eşleştiği ilk kare (ör. "top" → "toprak" değil)."""
+    import re
+    for w, t in zip(p.get("metin", "").split(), p.get("kelime_t", [])):
+        if re.sub(r"[^\wçğıöşü]", "", w.lower()) == kelime:
+            return int(round(t * dv.FPS))
+    return vars
+
+
 # ------------------------------------------------------------------ sahneler
 def s_ikdayi(p):
     A = p.get("_a", {})
@@ -246,13 +255,13 @@ def kapak_islak(p):
     """Konuya özel kapak: arduvaz mavisi zemin; yağmur bulutu + damlalar; derin teker izli, su dolu tarla; büyük dertli Hasan Dayı. Cevap yok."""
     g = ('<defs><linearGradient id="ki_z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1620"/><stop offset="1" stop-color="#3b5266"/></linearGradient></defs>'
          '<rect width="1080" height="1920" fill="url(#ki_z)"/>')
-    g += bulut(330, 760, 1.35, "#90a4ae") + bulut(790, 700, 1.1, "#b0bec5")
+    g += bulut(330, 760, 1.35, "#cfd8dc") + bulut(790, 700, 1.1, "#eceff1")
     g += "".join(f'<path d="M{140 + _rnd(i+3)*820:.0f} {820 + _rnd(i+9)*260:.0f} l-8 34" stroke="#90caf9" stroke-width="7" stroke-linecap="round" opacity=".8"/>' for i in range(40))
-    g += '<path d="M0 1120 Q540 1080 1080 1120 V1320 H0 Z" fill="#3e2a1a"/>'
-    # perspektifle iki derin iz, içleri su dolu
-    for x1, x2 in [(260, 420), (560, 700)]:
-        g += f'<path d="M{x1} 1320 L{x1+120} 1110 L{x1+150} 1110 L{x2} 1320 Z" fill="#24170d"/>'
-        g += f'<path d="M{x1+30} 1320 L{x1+128} 1125 L{x1+142} 1125 L{x2-30} 1320 Z" fill="#5c7f99" opacity=".85"/>'
+    g += '<path d="M0 1120 Q540 1080 1080 1120 V1920 H0 Z" fill="#3e2a1a"/>'
+    # perspektifle iki derin iz (ufuktan öne genişler), içleri su dolu
+    for ux, ax1, ax2 in [(400, 40, 330), (560, 560, 850)]:
+        g += f'<path d="M{ux-12} 1105 L{ux+12} 1105 L{ax2} 1920 L{ax1} 1920 Z" fill="#24170d"/>'
+        g += f'<path d="M{ux-6} 1118 L{ux+6} 1118 L{ax2-45} 1920 L{ax1+45} 1920 Z" fill="#5c7f99" opacity=".85"/>'
     g += birikinti(150, 1180, 90, 16) + birikinti(860, 1150, 110, 18)
     g += dv.kisi(850, 2000, .95, "kasketli", "bel", "endise", "kisi-dayi")
     return g
@@ -268,7 +277,7 @@ dv.ANIM_EK.update({
     "ikezilir": lambda p, kt, n: {"tav": 6, "islak": 14, "uzman": _kt(kt, "uzmanlara", 40) - 3, "agir": _kt(kt, "ağır", 100) - 3, "kural": _kt(kt, "kural", 160) - 3},
     "ikyillar": lambda p, kt, n: {"arastirma": _kt(kt, "ağır", 40) - 3, "ilk": _kt(kt, "ilk", 80) - 3, "on": _kt(kt, "sonra", 140) - 3,
                                   "su": _kt(kt, "su", 200) - 3, "kok": _kt(kt, "kök", 230) - 3, "ekin": _kt(kt, "ekin", 260) - 3},
-    "ikavuc": lambda p, kt, n: {"yirmi": _kt(kt, "yirmi", 30) - 3, "sik": _kt(kt, "sık", 70) - 3, "top": _kt(kt, "top", 110) - 3, "lastik": _kt(kt, "lastik", 190) - 3},
+    "ikavuc": lambda p, kt, n: {"yirmi": _kt(kt, "yirmi", 30) - 3, "sik": _kt(kt, "sık", 70) - 3, "top": _tam(p, "top", 110) - 3, "lastik": _kt(kt, "lastik", 190) - 3},
     "ikkaydet": lambda p, kt, n: {"kaydet": _kt(kt, "kaydet", 8) - 2, "gonder": _kt(kt, "gönder", 80) - 3},
     "ikmecbur": lambda p, kt, n: {"mecbur": _kt(kt, "mecbur", 10) - 3, "yuk": _kt(kt, "yükü", 60) - 3, "tur": _kt(kt, "gereksiz", 90) - 3,
                                   "iz": _kt(kt, "aynı", 120) - 3, "cizel": _kt(kt, "çizelle", 200) - 3},
