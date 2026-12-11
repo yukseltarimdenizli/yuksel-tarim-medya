@@ -72,20 +72,29 @@ def s_mkopru(p):
           + f'<g clip-path="url(#kfoto)"><image href="{_uri(p["foto"])}" x="110" y="380" width="860" height="520" preserveAspectRatio="xMidYMid slice"/></g>')
     g += pop('<rect x="90" y="830" width="430" height="86" rx="43" fill="#2F5737" stroke="#E2B654" stroke-width="5"/>'
              '<text x="305" y="887" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">Yüksel Tarım\'da ✅</text>', A.get("var", 6), 305, 873)
-    g += f'<text x="540" y="1000" text-anchor="middle" font-size="70" font-weight="900" fill="#14281A">{p.get("urun_ad", "")}</text>'
-    if p.get("urun_alt"):
-        g += f'<text x="540" y="1052" text-anchor="middle" font-size="36" font-weight="800" fill="#6d5c3c">{p["urun_alt"]}</text>'
+    by = 1110
+    if p.get("baslayan"):  # kullanıcı uyarısı 07.12.2026: başlayan fiyat BÜYÜK kırmızı bantla
+        g += pop('<rect x="190" y="928" width="700" height="72" rx="20" fill="#c62828" stroke="#fff" stroke-width="5" filter="url(#golge)"/>'
+                 '<text x="540" y="979" text-anchor="middle" font-size="46" font-weight="900" fill="#fff" letter-spacing="2">BAŞLAYAN FİYATLARLA</text>', A.get("fiyat", 10) + 4, 540, 964)
+        g += f'<text x="540" y="1072" text-anchor="middle" font-size="62" font-weight="900" fill="#14281A">{p.get("urun_ad", "")}</text>'
+        if p.get("urun_alt"):
+            g += f'<text x="540" y="1116" text-anchor="middle" font-size="34" font-weight="800" fill="#6d5c3c">{p["urun_alt"]}</text>'
+        by = 1140
+    else:
+        g += f'<text x="540" y="1000" text-anchor="middle" font-size="70" font-weight="900" fill="#14281A">{p.get("urun_ad", "")}</text>'
+        if p.get("urun_alt"):
+            g += f'<text x="540" y="1052" text-anchor="middle" font-size="36" font-weight="800" fill="#6d5c3c">{p["urun_alt"]}</text>'
     if p.get("fiyat"):
-        f = f'{p["fiyat"]:,}'.replace(",", ".") + " TL"
+        f = f'{p["fiyat"]:,}'.replace(",", ".") + (" TL'den" if p.get("baslayan") else " TL")
         g += pop('<rect x="610" y="830" width="380" height="86" rx="43" fill="#E2B654" stroke="#fff" stroke-width="5" filter="url(#golge)"/>'
-                 f'<text x="800" y="889" text-anchor="middle" font-size="52" font-weight="900" fill="#14281A">{f}</text>', A.get("fiyat", 10), 800, 873)
+                 f'<text x="800" y="889" text-anchor="middle" font-size="{44 if p.get("baslayan") else 52}" font-weight="900" fill="#14281A">{f}</text>', A.get("fiyat", 10), 800, 873)
     perks = (["Kredi kartına taksit", "Takas imkânı"] if p.get("ikinci_el") else ["5 yıl kredi", "Kredi kartına taksit", "Takas imkânı"])
     ikon = {"5 yıl kredi": "🏦", "Kredi kartına taksit": "💳", "Takas imkânı": "🔄"}
     xs = [540] if len(perks) == 1 else ([330, 750] if len(perks) == 2 else [205, 540, 875])
     for i, (x, pk) in enumerate(zip(xs, perks)):
         w = 320
-        g += pop(f'<rect x="{x-w/2+5}" y="1110" width="{w-10}" height="120" rx="26" fill="#fff" stroke="#2F5737" stroke-width="4" filter="url(#golge)"/>'
-                 + emo(x, 1166, ikon[pk], 46) + f'<text x="{x}" y="1212" text-anchor="middle" font-size="{28 if len(pk) > 14 else 31}" font-weight="900" fill="#2F5737">{pk}</text>',
+        g += pop(f'<rect x="{x-w/2+5}" y="{by}" width="{w-10}" height="120" rx="26" fill="#fff" stroke="#2F5737" stroke-width="4" filter="url(#golge)"/>'
+                 + emo(x, by + 56, ikon[pk], 46) + f'<text x="{x}" y="{by+102}" text-anchor="middle" font-size="{28 if len(pk) > 14 else 31}" font-weight="900" fill="#2F5737">{pk}</text>',
                  A.get("perk", 16) + i * 5, x, 1170)
     g += U + dv.baslik(p.get("baslik", "İHTİYACIN VARSA"), "#2F5737")
     return g, (540, 900, 1.0, 1.03)

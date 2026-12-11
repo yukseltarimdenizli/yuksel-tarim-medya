@@ -1,0 +1,20 @@
+akis=[
+ ("krdayi","d",[0],{"balon":["Komşunun buğdayı [halı gibi],","benimki seyrek! 😄"],"kanca":"Sebebi toprağın altında 👇"}),
+ ("krkomsu","u",[0],{}),
+ ("krne","u",[1],{}),
+ ("tepki","d",[1],{"balon":["Bir tohum [aile] kuruyor!","Benimkiler bekâr kalmış! 😄"]}),
+ ("krdort","u",[2],{}),
+ ("krderin","u",[3,4],{}),
+ ("krtohum","u",[5],{}),
+ ("dayi_soru","d",[2],{"balon":["Az çıkar diye","[fazladan bir çuval] attım…"]}),
+ ("krmiktar","u",[6],{}),
+ ("krkaydet","u",[7],{}),
+ ("krfosfor","u",[8],{}),
+ ("dayi_soru","d",[3],{"balon":["Bütün gübreyi","[baharda bir kerede] serptim!"]}),
+ ("krazot","u",[9,10],{}),
+ ("mkopru","u",[11],{"foto":"/home/claude/yuksel-tarim-medya/dayi_ses/18/foto/mibzer.jpg","urun_ad":"Hububat Mibzerleri","urun_alt":"12 · 14 · 16 · 18 · 20 · 22 sıralı","fiyat":158000,"baslayan":True,"baslik":"DOĞRU EKİM İÇİN"}),
+ ("tepki","d",[4],{"balon":["Gelecek sezon [serpme yok],","mibzer var! 😄"]}),
+ ("mimza","u",[12],{}),
+ ("mkapanis","d",[5],{"soru1":"Sizin buğday","soru2":"kaç kardeş verdi?"}),
+]
+KAPAK={"ust":"DAYI SORUYOR #18","gorsel":"kardes","baslik":"Komşunun buğdayı neden<br>[seninkinden gür?]","fs":72,"alt":"Sebebi toprağın<br>altında 👇","alt_css":"left:40px;transform:none;top:1370px;text-align:left;white-space:nowrap;font-size:52px;line-height:1.15","sure":0.2}
