@@ -50,7 +50,7 @@ os.makedirs(W,exist_ok=True)
 for i,(sahne,kim,j,ek) in enumerate(akis):
     src=f'{S}/{"dayi" if kim=="d" else "usta"}.mp3'; SG=(SD if kim=="d" else SU); a,b=SG[j[0]][0],SG[j[-1]][1]; g=sum(((GD if kim=="d" else GU)[q] for q in j),[])
     satir=' '.join((LD if kim=="d" else LU)[q] for q in j)
-    if sahne=="mkopru" and os.path.exists(f'{S}/ek/usta_zaman.json'):  # fiyatlı mibzer cümlesi (kullanıcı isteği 11.12)
+    if sahne in ("mkopru","bdurun") and os.path.exists(f'{S}/ek/usta_zaman.json'):  # fiyatlı mibzer cümlesi (kullanıcı isteği 11.12)
         src=f'{S}/ek/usta.mp3'; satir=satirlar(f'{S}/ek/usta_prompt.txt')[0]
         g=el_ses.kelime_zamanlari(f'{S}/ek/usta_zaman.json'); assert [w for w,_,_ in g]==satir.split(), g
         ed=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src],capture_output=True,text=True).stdout)

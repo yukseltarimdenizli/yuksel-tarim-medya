@@ -240,12 +240,22 @@ def s_bdparcala(p):
 
 
 def s_bdurun(p):
+    """Tek büyük ürün kartı (kullanıcı 11.12.2026: 2. eli kaldır, "135.000 TL'den başlayan fiyatlarla")."""
     A = p.get("_a", {})
     g = zemin_krem()
-    g += _urun_kart(60, 420, 470, p["foto1"], "Sıfır Dal Sap Parçalama", 135000, False, A, A.get("sifir", 6))
-    g += _urun_kart(550, 420, 470, p["foto2"], "Sıfır Ayarında", 110000, True, A, A.get("ikinci", 12))
-    g += pop(hap(540, 1080, "🌳 Bağ · bahçe · tarla için", YESIL, "#fff", 36), A.get("son", 20), 540, 1080)
-    g += pop(hap(540, 1190, "Yüksel Tarım'da ✅", KOYU, "#FFD54F", 40), A.get("son", 20) + 8, 540, 1190)
+    x, y, w, h = 70, 375, 940, 862
+    kg = (f'<defs><clipPath id="ukbuyuk"><rect x="{x+18}" y="{y+18}" width="{w-36}" height="470" rx="26"/></clipPath></defs>'
+          f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="38" fill="#fff" stroke="{YESIL}" stroke-width="7" filter="url(#golge)"/>'
+          f'<g clip-path="url(#ukbuyuk)"><image href="{_uri(p["foto1"])}" x="{x+18}" y="{y+18}" width="{w-36}" height="470" preserveAspectRatio="xMidYMid slice"/></g>'
+          f'<rect x="{x+34}" y="{y+34}" width="150" height="62" rx="31" fill="{YESIL}"/>'
+          f'<text x="{x+109}" y="{y+76}" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">SIFIR</text>'
+          f'<text x="540" y="{y+560}" text-anchor="middle" font-size="50" font-weight="900" fill="#14281A">Dal Sap Parçalama Makineleri</text>'
+          f'<rect x="230" y="{y+590}" width="620" height="100" rx="50" fill="{ALTIN}"/>'
+          f'<text x="540" y="{y+661}" text-anchor="middle" font-size="64" font-weight="900" fill="#14281A">135.000 TL\'den</text>'
+          f'<rect x="150" y="{y+710}" width="780" height="72" rx="20" fill="{KIRMIZI}"/>'
+          f'<text x="540" y="{y+760}" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">BAŞLAYAN FİYATLARLA</text>'
+          f'<text x="540" y="{y+838}" text-anchor="middle" font-size="34" font-weight="900" fill="{YESIL}">🏦 5 yıl kredi · 💳 Taksit · 🔄 Takas</text>')
+    g += pop(kg, A.get("sifir", 6), 540, y + h / 2)
     g += U + dv.baslik("DAL SAP PARÇALAMA", YESIL)
     return g, (540, 860, 1.0, 1.02)
 
@@ -280,7 +290,7 @@ dv.ANIM_EK.update({
     "bdyakma": lambda p, kt, n: {"arastirma": _kt(kt, "araştırmalara", 20) - 3, "kirlet": _kt(kt, "kirletiyor", 120) - 3, "hastalik": _kt(kt, "hastalık", 150) - 3},
     "bdparcala": lambda p, kt, n: {"parcala": _kt(kt, "parçala", 30) - 3, "arastirma": _kt(kt, "antalya", 80) - 3,
                                    "organik": _kt(kt, "organik", 200) - 3, "su": _kt(kt, "su", 300) - 3},
-    "bdurun": lambda p, kt, n: {"sifir": _kt(kt, "sıfır", 4) - 3, "ikinci": _kt(kt, "ayarında", 80) - 3, "son": _kt(kt, "yüksel", 160) - 3},
+    "bdurun": lambda p, kt, n: {"sifir": 6},
 })
 dv.JS_EK += r"""
 function dumanlar(el,t){ $$('.dmn',el).forEach(c=>{ const x=+c.dataset.x, y=+c.dataset.y, i=+c.dataset.i; const q=((t*0.02+i/6)%1);
