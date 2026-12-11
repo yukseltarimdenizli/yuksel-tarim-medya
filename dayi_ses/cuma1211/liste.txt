@@ -1,0 +1,6 @@
+file '/home/claude/yuksel-tarim-medya/dayi_ses/cuma1211/p00.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/cuma1211/p01.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/cuma1211/p02.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/cuma1211/p03.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/cuma1211/p04.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/cuma1211/p05.wav'
