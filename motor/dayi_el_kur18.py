@@ -50,6 +50,11 @@ os.makedirs(W,exist_ok=True)
 for i,(sahne,kim,j,ek) in enumerate(akis):
     src=f'{S}/{"dayi" if kim=="d" else "usta"}.mp3'; SG=(SD if kim=="d" else SU); a,b=SG[j[0]][0],SG[j[-1]][1]; g=sum(((GD if kim=="d" else GU)[q] for q in j),[])
     satir=' '.join((LD if kim=="d" else LU)[q] for q in j)
+    if sahne=="mkopru" and os.path.exists(f'{S}/ek/usta_zaman.json'):  # fiyatlı mibzer cümlesi (kullanıcı isteği 11.12)
+        src=f'{S}/ek/usta.mp3'; satir=satirlar(f'{S}/ek/usta_prompt.txt')[0]
+        g=el_ses.kelime_zamanlari(f'{S}/ek/usta_zaman.json'); assert [w for w,_,_ in g]==satir.split(), g
+        ed=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src],capture_output=True,text=True).stdout)
+        a=max(0,g[0][1]-0.05); b=round(min(ed,g[-1][2]+0.25),3)
     on=.25 if i==0 else .15; son={"tepki":.5,"mkapanis":1.4,"skaydet":.4,"mimza":.6}.get(sahne,.45 if kim=="d" else .3)
     dur=round(on+(b-a)+son,3); out=f'{S}/p{i:02d}.wav'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-af',f'atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.015,afade=t=out:st={max(0,b-a-0.03):.3f}:d=0.03,adelay={int(on*1000)}:all=1,apad=whole_dur={dur}','-ac','1','-ar','48000',out],check=True)
