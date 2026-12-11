@@ -265,6 +265,7 @@ NOT (06.11.2026): Ürünlü ve firma tanıtımı videolarında ayrı kapak YOK (
 ### Firma satış koşulları (her ürün videosunda ve açıklamada vurgula)
 - **Sıfır ürün:** "5 yıl kredi" + "Kredi kartına taksit" + "Takas imkânı".
 - **İkinci el ürün:** SADECE "Kredi kartına taksit" + "Takas imkânı" (5 yıl kredi YAZMA).
+- **Takas her üründe var (kullanıcı teyidi 11.12.2026):** sitedeki ürün adında "Takas : Hayır" yazsa bile takas rozeti ve satırı kalır; o ibare videoya/açıklamaya yazılmaz.
 - Ürünün sıfır/ikinci el bilgisi `uret.py taslak` çıktısındaki `ikinci_el` alanından gelir; `photo` sahnesinin `perks` alanı bunu otomatik doldurur, kontrol et.
 - Açıklama metnine şu satırı ekle (ürünler karışıksa sıfır ve 2. el için ayrı yaz):
   sıfırda `💳 5 yıl kredi ve kredi kartına taksit imkânı · 🔄 Takas imkânı`, 2. elde `💳 Kredi kartına taksit imkânı · 🔄 Takas imkânı`.
