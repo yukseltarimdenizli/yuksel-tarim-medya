@@ -202,8 +202,9 @@ def s_ptagirlik(p):
     g += pop(hap(230, 615, "💧 Lastiğe su", MAVI, "#fff", 32), A.get("su", 9999), 230, 615)
     g += pop(hap(540, 1110, "⬇️ %10'un altında kayıyorsa fazlasını çıkar", KOYU, "#FFD54F", 30), A.get("alt", 9999), 540, 1110)
     # 2. bölüm: alt bant
-    g += pop('<g><rect x="60" y="1060" width="960" height="210" fill="#F7F1E3"/>'
-             + hap(300, 1115, "💧 Su en fazla %40", MAVI, "#fff", 32) + hap(780, 1115, "⚖️ İki lastiğe eşit", YESIL, "#fff", 32) + '</g>', A.get("kirk", 9999), 540, 1115)
+    g += pop('<g><rect x="120" y="1066" width="840" height="100" rx="24" fill="#F7F1E3"/>'
+             + hap(300, 1115, "💧 Su en fazla %40", MAVI, "#fff", 32) + '</g>', A.get("kirk", 9999), 540, 1115)
+    g += pop(hap(780, 1115, "⚖️ İki lastiğe eşit", YESIL, "#fff", 32), A.get("esit", 9999), 780, 1115)
     g += pop(hap(540, 1215, "🛞 Dişi bitmiş lastik de kaydırır", KIRMIZI, "#fff", 34), A.get("dis", 9999), 540, 1215)
     g += U + ss.rozet(4, 5, "#b8860b") + dv.baslik("4. AĞIRLIK", YESIL)
     return g, (540, 860, 1.0, 1.02)
@@ -219,9 +220,9 @@ def s_ptolc(p):
     g += pop(f'<g class="whl" data-cx="{cx}" data-cy="{cy}"><rect x="{cx-12}" y="{cy-r*0.78:.0f}" width="24" height="{r*0.36:.0f}" rx="8" fill="#fff" stroke="#bdbdbd" stroke-width="3"/></g>',
              A.get("tebesir", 9999), cx, cy - r * 0.6)
     g += pop(hap(300, 1083, "✍️ Tebeşirle işaret", KOYU, "#fff", 30), A.get("tebesir", 9999), 300, 1083)
-    g += pop(bayrak(600, YER) + bayrak(960, YER) + f'<path d="M600 {YER+80} H960" stroke="#14281A" stroke-width="6"/>'
-             f'<path d="M600 {YER+62} v36 M960 {YER+62} v36" stroke="#14281A" stroke-width="6"/>'
-             f'<text x="780" y="{YER+130}" text-anchor="middle" font-size="32" font-weight="900" fill="#14281A">Aynı mesafe</text>', A.get("mesafe", 9999), 780, YER - 60)
+    g += pop(bayrak(600, YER) + bayrak(960, YER) + f'<path d="M600 {YER-40} H960" stroke="#14281A" stroke-width="6"/>'
+             f'<path d="M600 {YER-58} v36 M960 {YER-58} v36" stroke="#14281A" stroke-width="6"/>'
+             f'<text x="780" y="{YER-62}" text-anchor="middle" font-size="32" font-weight="900" fill="#14281A">Aynı mesafe</text>', A.get("mesafe", 9999), 780, YER - 60)
     kart = lambda y, ikon, t, renk: (f'<g><rect x="560" y="{y}" width="450" height="120" rx="28" fill="#fff" stroke="{renk}" stroke-width="7" filter="url(#golge)"/>'
                                      f'<text x="605" y="{y+78}" text-anchor="middle" font-size="48">{ikon}</text>'
                                      f'<text x="645" y="{y+74}" font-size="34" font-weight="900" fill="#14281A">{t}</text></g>')
@@ -277,7 +278,7 @@ dv.ANIM_EK.update({
     "ptbasinc": lambda p, kt, n: {"yuzey": _kt(kt, "yüzeyle", 80) - 3, "goz": _kt(kt, "göz", 140) - 3, "kilavuz": _kt(kt, "kılavuzundaki", 170) - 3},
     "ptkaydet": lambda p, kt, n: {"kaydet": _kt(kt, "kaydet", 8) - 2, "gonder": _kt(kt, "gönder", 80) - 3},
     "ptagirlik": lambda p, kt, n: {"ekle": _kt(kt, "ekle", 60) - 3, "demir": _kt(kt, "demir", 80) - 3, "su": _kt(kt, "su", 100) - 3,
-                                   "alt": _kt(kt, "altında", 140) - 3, "kirk": _kt(kt, "kırkı", 200) - 3, "dis": _kt(kt, "dişi", 260) - 3},
+                                   "alt": _kt(kt, "altında", 140) - 3, "kirk": _kt(kt, "kırkı", 200) - 3, "esit": _kt(kt, "eşit", 230) - 3, "dis": _kt(kt, "dişi", 260) - 3},
     "ptolc": lambda p, kt, n: {"tebesir": _kt(kt, "tebeşirle", 60) - 3, "mesafe": _kt(kt, "mesafe", 120) - 3, "toprakta": _kt(kt, "topraktayken", 140) - 3,
                                "kalkik": _kt(kt, "kalkıkken", 200) - 3, "on": _kt(kt, "on", 280) - 3, "dokuz": _kt(kt, "dokuz", 300) - 3,
                                "sonuc": _kt(kt, "kıvamında", 340) - 10},
