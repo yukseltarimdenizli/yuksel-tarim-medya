@@ -336,7 +336,7 @@ def _rehber_taslak(kayit, klasor):
 
 
 # Sitedeki bilinen yazım hataları (ürün adı başka türlü birebir korunur)
-YAZIM_DUZELT = {"Taışma": "Taşıma", "Hububaz": "Hububat"}
+YAZIM_DUZELT = {"Taışma": "Taşıma", "Hububaz": "Hububat", "Sılaj": "Silaj"}
 
 
 def urun_adi_duzelt(ad):
