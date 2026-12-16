@@ -1,0 +1,22 @@
+{
+ "donem": "8 – 15 Aralık 2026 (son 1 hafta)",
+ "veri_zamani": "16 Aralık 09:20",
+ "sure_metni": "1 haftada",
+ "gunluk_aralik": "15 Kasım – 14 Aralık",
+ "vurgu_baslangic": "2026-12-08",
+ "vurgu_metni": "bu hafta (8–14 Aralık)",
+ "ig_takipci": 224,
+ "saat_notu": "TikTok + Facebook + Instagram (FB #13–#15 yaklaşık)",
+ "kisa_adlar": {"#13": "Yem karma bakımı", "#14": "Turbo / kontak", "#15": "Emniyet cıvatası", "#16": "Yokuşta römork", "#17": "ÇKS son gün", "#18": "Buğday kardeşlenme"},
+ "ozet": "Dayı Soruyor son bir haftada üç platformda <b>yaklaşık 309 bin</b> izlenmeye ulaştı. Haftanın yıldızı <b>#17 ÇKS</b>: iki günde <b>176 bin</b> izlenme (Instagram 74 bin, Facebook 60 bin, TikTok 42 bin). Sesli bir bölüm Facebook'ta diğer paylaşımlarımızın ortalama <b>28 katı</b> izleniyor (21.837'ye karşı 782). Takipçi: TikTok net +157, Facebook sayfası +374 takip, Instagram 488'den <b>712</b>'ye.",
+ "bulgular": [
+  ["Gündem + para + son tarih en güçlü kanca.", "ÇKS (#17) üç platformda 176 bin izlenme, 1.065 paylaşım, 1.052 kaydetme aldı; Instagram'da tek başına 804 paylaşım. Facebook'ta 14 Aralık'ta sayfaya 180 yeni takip geldi (hafta içi günlük 19–62)."],
+  ["Toprak/traktör pratik bilgisi istikrarlı.", "#14 turbo ve #15 emniyet cıvatası her platformda 7–12 bin aralığında; Instagram'da ortalama izleme 22–28 sn."],
+  ["Hayvancılık yine zayıf.", "#13 yem karma TikTok'ta 9.9 bin ama Facebook'ta 2.069, Instagram'da 1.473 izlenmede kaldı. Haftada en fazla 1 kuralı doğru çıkıyor."],
+  ["Platformlar farklı tepki verebiliyor.", "#16 römork TikTok'ta 1.9 bin ile zayıf (“Sizin İçin” payı %91, diğerlerinde %96–99) ama Facebook'ta 26.7 bin, Instagram'da 9.6 bin."],
+  ["18:00 denemesi: ilk işaretler olumlu ama erken.", "#18 Facebook'ta ilk 15 saatte 19.9 bin (19:00'daki #14/#15'in bir haftalık toplamından fazla), TikTok'ta 5.3 bin. Kalıcı karar hafta sonu, ilk 3 gün karşılaştırmasıyla."],
+  ["Paylaşım ve kaydetme yüksek, yorum az.", "Haftada 1.206 paylaşım ve 1.368 kaydetme geldi; TikTok'ta 20, Instagram'da 6 yorum. Somut soru ve “İzleyicimiz sordu” bölümleriyle yorum artırılabilir."]
+ ],
+ "kaynak_notu": "Kaynaklar: TikTok Studio (10 binin üstü TikTok'un yuvarladığı hâliyle), Meta Business Suite (Facebook içerik tablosu ve Sonuçlar, 15 Kasım–14 Aralık), Buffer (Instagram bölüm istatistikleri), Instagram profili (takipçi).",
+ "ek_not": "#18 bir günlük; Instagram rakamları Buffer'ın 15 Aralık 19:18 güncellemesi (#18 için çok erken). Facebook takibi sayfanın 8–14 Aralık toplamıdır. Instagram takipçi artışı 9 Aralık (488) – 16 Aralık (712). Tebrik videoları ve YouTube dahil değil."
+}
