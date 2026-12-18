@@ -116,6 +116,14 @@ def etiket(x, y, emo, metin, deger, renk, fs=40):
 DORT = [("❄️", "Kar yorgan"), ("🌡️", "Kaç derece?"), ("🧊", "Don kabarması"), ("🌱", "Ölü mü, diri mi?")]
 
 
+def yarin_karti(p, A, s1, s2):
+    """Kapanışta bir sonraki bölümün büyük tanıtım kartı (kullanıcı uyarısı 18.12.2026: küçük hap zayıf kalıyordu)."""
+    return pop('<g><rect x="90" y="595" width="900" height="210" rx="34" fill="#0d47a1" stroke="#FFD54F" stroke-width="7" filter="url(#golge)"/>'
+               '<text x="540" y="650" text-anchor="middle" font-size="34" font-weight="900" fill="#FFD54F">📺 YARINKİ BÖLÜMDE</text>'
+               f'<text x="540" y="714" text-anchor="middle" font-size="48" font-weight="900" fill="#fff">{p.get("yarin1", s1)}</text>'
+               f'<text x="540" y="774" text-anchor="middle" font-size="48" font-weight="900" fill="#fff">{p.get("yarin2", s2)}</text></g>', A.get("yarin", 9999), 540, 720)
+
+
 # ------------------------------------------------------------------ sahneler
 def s_azdayi(p):
     A = p.get("_a", {})
@@ -300,9 +308,9 @@ def s_azkapanis(p):
     g += ('<text x="540" y="400" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">Sizin tarlada kar var mı,</text>'
           '<text x="540" y="480" text-anchor="middle" font-size="58" font-weight="900" fill="#FFD54F">ayaz mı? 🥶</text>'
           '<text x="540" y="568" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">Yorumlara yazın 💬</text>')
-    g += pop(hap(540, 680, "📺 Yarın: Don vurdu, sigortan ödemedi mi?", "#0d47a1", "#fff", 34), A.get("yarin", 9999), 540, 680)
-    g += dv.kisi(300, 1770, .95, "genc_mont", "salla", "mutlu", "kisi-usta")
-    g += ('<g class="takip" transform="translate(600 860)"><rect class="btn" width="400" height="110" rx="55" fill="#FE2C55" filter="url(#golge)"/>'
+    g += yarin_karti(p, A, "Don vurdu,", "sigortan neden ödemedi? 🤔")
+    g += dv.kisi(300, 1860, .95, "genc_mont", "salla", "mutlu", "kisi-usta")
+    g += ('<g class="takip" transform="translate(600 880)"><rect class="btn" width="400" height="110" rx="55" fill="#FE2C55" filter="url(#golge)"/>'
           '<text class="btnyazi" x="200" y="74" text-anchor="middle" font-size="50" font-weight="900" fill="#fff">+ Takip et</text><text class="el" x="230" y="200" font-size="110">👆</text></g>')
     return g, (540, 1100, 1.0, 1.03)
 
@@ -351,7 +359,7 @@ dv.ANIM_EK.update({
                                  "beyaz": _kt(kt, "beyaz", 160) - 3, "kahverengi": _kt(kt, "yumuşaksa", 200) - 8},
     "aztest": lambda p, kt, n: {"sok": _kt(kt, "sök", 20) - 3, "saksi": _kt(kt, "saksıya", 40) - 3, "sula": _kt(kt, "sula", 60) - 3,
                                 "eve": _kt(kt, "eve", 80) - 3, "uc": _kt(kt, "üç", 110) - 3, "alti": _kt(kt, "altı", 150) - 3, "karar": _kt(kt, "karar", 200) - 3},
-    "azkapanis": lambda p, kt, n: {"yarin": _kt(kt, "yarın", 60) - 3, "tap": _kt(kt, "takip", n - 40)},
+    "azkapanis": lambda p, kt, n: {"yarin": _kt(kt, "yarınki", 60) - 3, "tap": _kt(kt, "takip", n - 40)},
 })
 dv.JS_EK += r"""
 function sallan2(el,t){ $$('.kisi-usta',el).forEach(g=>{ const x=+g.dataset.x,y=+g.dataset.y,s=+g.dataset.s; g.setAttribute('transform',`translate(${x} ${(y+Math.sin(t*0.08)*4*s).toFixed(1)}) scale(${s})`); }); }

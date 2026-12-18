@@ -23,7 +23,7 @@ import dayi
 import soguk_sahneler as ss
 from toprak_sahneler import pop, hap, zemin_krem, _kt
 from kardes_sahneler import _nci
-from ayaz_sahneler import soguk_zemin, nefes, kiragi, tik_daire, kar_tanesi
+from ayaz_sahneler import yarin_karti, soguk_zemin, nefes, kiragi, tik_daire, kar_tanesi
 
 U = "<!--UST-->"
 YESIL, KIRMIZI, KOYU, ALTIN, MAVI, MOR = "#2F5737", "#c62828", "#14281A", "#E2B654", "#1565c0", "#4a148c"
@@ -238,9 +238,9 @@ def s_tskapanis(p):
     g += ('<text x="540" y="400" text-anchor="middle" font-size="60" font-weight="900" fill="#fff">Sizin poliçede</text>'
           '<text x="540" y="480" text-anchor="middle" font-size="60" font-weight="900" fill="#FFD54F">don var mı? 🤔</text>'
           '<text x="540" y="568" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">Yorumlara yazın 💬</text>')
-    g += pop(hap(540, 680, "📺 Yarın: Makineye hibe alacaksan dur!", "#0d47a1", "#fff", 34), A.get("yarin", 9999), 540, 680)
-    g += dv.kisi(300, 1770, .95, "genc_mont", "salla", "mutlu", "kisi-usta")
-    g += ('<g class="takip" transform="translate(600 860)"><rect class="btn" width="400" height="110" rx="55" fill="#FE2C55" filter="url(#golge)"/>'
+    g += yarin_karti(p, A, "Makineye hibe alacaksan,", "önce bunu izle! 👀")
+    g += dv.kisi(300, 1860, .95, "genc_mont", "salla", "mutlu", "kisi-usta")
+    g += ('<g class="takip" transform="translate(600 880)"><rect class="btn" width="400" height="110" rx="55" fill="#FE2C55" filter="url(#golge)"/>'
           '<text class="btnyazi" x="200" y="74" text-anchor="middle" font-size="50" font-weight="900" fill="#fff">+ Takip et</text><text class="el" x="230" y="200" font-size="110">👆</text></g>')
     return g, (540, 1100, 1.0, 1.03)
 
@@ -276,7 +276,7 @@ dv.ANIM_EK.update({
     "tssure": lambda p, kt, n: {"on": _kt(kt, "on", 60) - 3, "onbes": _kt(kt, "dolu", 100) - 3, "mobil": _kt(kt, "mobil", 150) - 3,
                                 "internet": _kt(kt, "internetten", 170) - 3, "acente": _kt(kt, "acenteden", 190) - 3, "foto": _kt(kt, "ürüne", 230) - 3,
                                 "itiraz": _kt(kt, "eksperin", 280) - 3},
-    "tskapanis": lambda p, kt, n: {"yarin": _kt(kt, "yarın", 60) - 3, "tap": _kt(kt, "takip", n - 40)},
+    "tskapanis": lambda p, kt, n: {"yarin": _kt(kt, "yarınki", 60) - 3, "tap": _kt(kt, "takip", n - 40)},
 })
 dv.JS_EK += r"""
 Object.assign(SAHNE,{
