@@ -34,6 +34,11 @@ MODELLER = {
                      sapka="kasket", sapka_renk="url(#u_tvid)", sac="#cfcfcf", biyik="#ececec", biyik_ac="#ffffff", yas=2, kol="uzun"),
     "genc":     dict(gomlek="url(#u_polo)", ust="polo", pantolon="url(#u_haki)", bot="#5d4037",
                      sapka="kep", sapka_renk="#2F5737", sac="#2b2420", biyik=None, sakal=True, yas=0, kol="kisa"),
+    # 18.12.2026 (#23 karsız ayaz, kullanıcı isteği): kışlık kıyafet — dayıya yün palto + atkı, ustaya firma yeşili şişme mont
+    "kasketli_palto": dict(gomlek="url(#u_beyaz)", ust="palto", palto="#5d4037", kolkumas="#5d4037", atki="#b71c1c", pantolon="url(#u_gri)", bot="url(#u_bot)",
+                     sapka="kasket", sapka_renk="url(#u_tvid)", sac="#cfcfcf", biyik="#ececec", biyik_ac="#ffffff", yas=2, kol="uzun"),
+    "genc_mont": dict(gomlek="url(#u_polo)", ust="mont", mont="#2F5737", kolkumas="#2F5737", pantolon="url(#u_haki)", bot="#5d4037",
+                     sapka="kep", sapka_renk="#2F5737", sac="#2b2420", biyik=None, sakal=True, yas=0, kol="uzun"),
     "muhendis": dict(gomlek="#9fb8cf", ust="onluk", pantolon="url(#u_gri)", bot="#3e2f28",
                      sapka="yok", sapka_renk="none", sac="#4a3426", biyik=None, yas=1, kol="uzun", gozluk=True),
 }
@@ -233,22 +238,47 @@ def _usta(model="yelekli", poz="duz", ifade="mutlu"):
         g += ('<rect x="-94" y="-612" width="40" height="46" rx="5" fill="#eef1f3" stroke="#9aa5ad" stroke-width="2"/>'
               '<path d="M-84 -628 v30 M-72 -630 v30" stroke="#1565c0" stroke-width="5" stroke-linecap="round"/>'
               '<rect x="50" y="-640" width="70" height="26" rx="5" fill="#2F5737"/><text x="85" y="-621" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">ZİRAAT</text>')
+    elif ust == "palto":
+        P = m["palto"]
+        g += (f'<path d="M-128 -692 Q-150 -560 -156 -326 L156 -326 Q150 -560 128 -692 Q60 -716 0 -712 Q-60 -716 -128 -692 Z" fill="{P}" {s}/>'
+              '<path d="M128 -680 Q148 -560 152 -330 L104 -330 Q104 -560 96 -688 Z" fill="#000" opacity=".22"/>'
+              '<path d="M-116 -670 Q-136 -560 -140 -360" stroke="#fff" stroke-opacity=".12" stroke-width="12" fill="none" stroke-linecap="round"/>'
+              '<path d="M8 -650 L14 -326" stroke="#3e2723" stroke-width="5"/>'
+              + "".join(f'<circle cx="-14" cy="{y}" r="9" fill="#3e2723"/><circle cx="-16" cy="{y-2}" r="3" fill="#8d6e63"/>' for y in (-600, -520, -440))
+              + '<path d="M-44 -712 L-8 -620 L-70 -560 L-96 -690 Z" fill="#4e342e" stroke="#2b1d17" stroke-width="4"/>'
+              '<path d="M44 -712 L8 -620 L70 -560 L96 -690 Z" fill="#4e342e" stroke="#2b1d17" stroke-width="4"/>'
+              '<path d="M-110 -470 h56 M54 -470 h56" stroke="#3e2723" stroke-width="6" stroke-linecap="round"/>')
+    elif ust == "mont":
+        M = m["mont"]
+        g += (f'<path d="M-134 -694 Q-156 -580 -138 -420 L138 -420 Q156 -580 134 -694 Q60 -720 0 -716 Q-60 -720 -134 -694 Z" fill="{M}" {s}/>'
+              + "".join(f'<path d="M{-140+ (6 if y<-600 else 0)} {y} Q0 {y+14} {140-(6 if y<-600 else 0)} {y}" stroke="#1d3a24" stroke-width="5" fill="none" opacity=".7"/>' for y in (-640, -580, -520, -460))
+              + '<path d="M132 -682 Q152 -580 134 -424 L96 -424 Q112 -580 100 -690 Z" fill="#000" opacity=".2"/>'
+              '<path d="M0 -712 V-420" stroke="#14281A" stroke-width="7"/><path d="M0 -712 V-420" stroke="#9e9e9e" stroke-width="2" stroke-dasharray="5 5"/>'
+              '<rect x="-48" y="-748" width="96" height="56" rx="16" fill="#26492e" stroke="#14281A" stroke-width="4"/>'
+              '<circle cx="66" cy="-618" r="26" fill="#F7F1E3" stroke="#E2B654" stroke-width="3"/><image href="LOGO" x="45" y="-639" width="42" height="42"/>')
     elif ust == "polo":
         g += ('<path d="M-12 -700 L-12 -620 L12 -620 L12 -700" fill="#2b5e36" stroke="#1d3f25" stroke-width="3"/><circle cx="0" cy="-680" r="4" fill="#E2B654"/><circle cx="0" cy="-650" r="4" fill="#E2B654"/>'
               '<circle cx="62" cy="-620" r="24" fill="#F7F1E3" stroke="#E2B654" stroke-width="3"/><image href="LOGO" x="42" y="-640" width="40" height="40"/>')
     # kemer (tulum hariç)
-    if ust not in ("tulum", "onluk"):
+    if ust not in ("tulum", "onluk", "palto", "mont"):
         g += f'<rect x="-114" y="-492" width="228" height="26" rx="6" fill="#4e342e" {s}/><rect x="-18" y="-496" width="36" height="34" rx="6" fill="none" stroke="#E2B654" stroke-width="6"/>'
     # boyun + yaka
     g += f'<path d="M-36 -770 L36 -770 L40 -700 L-40 -700 Z" fill="#e3a676" {s}/><path d="M-36 -730 Q0 -712 36 -730 L38 -706 L-38 -706 Z" fill="#c98552" opacity=".5"/>'
-    yaka = {"yelek": "#a93226", "tulum": "#2f5d8a", "orgu": "#f4f4f4", "polo": "#2b5e36", "onluk": "#7f9bb5"}[ust]
-    g += (f'<path d="M-44 -712 L-6 -676 L-30 -650 L-62 -700 Z" fill="{yaka}" {s}/><path d="M44 -712 L6 -676 L30 -650 L62 -700 Z" fill="{yaka}" {s}/>')
+    yaka = {"yelek": "#a93226", "tulum": "#2f5d8a", "orgu": "#f4f4f4", "polo": "#2b5e36", "onluk": "#7f9bb5", "palto": "#f4f4f4", "mont": "#26492e"}[ust]
+    if ust != "mont":
+      g += (f'<path d="M-44 -712 L-6 -676 L-30 -650 L-62 -700 Z" fill="{yaka}" {s}/><path d="M44 -712 L6 -676 L30 -650 L62 -700 Z" fill="{yaka}" {s}/>')
+    if m.get("atki"):
+        A_ = m["atki"]
+        g += (f'<path d="M-58 -722 Q0 -690 58 -722 L64 -684 Q0 -650 -64 -684 Z" fill="{A_}" stroke="#5c0f0f" stroke-width="4"/>'
+              f'<path d="M24 -684 L52 -560 L18 -552 L-2 -676 Z" fill="{A_}" stroke="#5c0f0f" stroke-width="4"/>'
+              '<path d="M22 -566 l-4 22 M32 -568 l0 24 M42 -570 l4 22" stroke="#5c0f0f" stroke-width="4" stroke-linecap="round"/>'
+              '<path d="M-50 -704 Q0 -680 50 -704" stroke="#fff" stroke-opacity=".25" stroke-width="5" fill="none"/>')
     # kollar + eller
     kisa = m["kol"] == "kisa"
     sol = KOLLAR["bel" if poz in ("salla", "basparmak", "isaret") else poz]  # "dua": iki kol simetrik
     sol = tuple((-x, y) for x, y in sol)
     sag = KOLLAR[poz]
-    kumas = m["gomlek"]
+    kumas = m.get("kolkumas", m["gomlek"])
     g += _kol(*sol, kumas, None, kisa) + _el(sol[2], "dua" if poz == "dua" else ("yumruk" if poz != "duz" else "duz"), -1)
     g += _kol(*sag, kumas, None, kisa)
     g += _el(sag[2], {"salla": "acik", "dua": "dua", "basparmak": "basparmak", "isaret": "isaret"}.get(poz, "duz"), 1)
