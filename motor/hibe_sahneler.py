@@ -1,5 +1,5 @@
 """Dayı Soruyor #25 — Makineye hibe alacaksan dur! (Kırsal Kalkınma Yatırım Programı, Tebliğ 2026/9; kullanıcı onayı 18.12.2026, storyboard).
-Ürün reklamı YOK, yalnız imza. Kıyafet: kış haftası — dayı palto + atkı, usta mont.
+Ürün reklamı YOK, yalnız imza. Kıyafet: kış haftası — dayı palto + atkı, usta mont. TİTREME/NEFES YOK, normal manzara (kullanıcı 18.12.2026: don bölümü geçti).
   hbdayi    soğuk tarla, dayının elinde pulluk faturası, "Devlete ➜"; kanca + balon
   hbsoru    usta: "Dur Dayı, dur!" 4 başlık ikonu (4.: hibeyi faiziyle geri ödeme)
   hbsira    1. ÖNCE SÖZLEŞME: başvuru → onay → sözleşme → makine; sözleşmeden önceki fatura ✗ (karşılanmaz, fesih)
@@ -19,7 +19,8 @@ import dayi
 import soguk_sahneler as ss
 from toprak_sahneler import pop, hap, zemin_krem, _kt
 from kardes_sahneler import _nci
-from ayaz_sahneler import yarin_karti, soguk_zemin, nefes, tik_daire
+from ayaz_sahneler import yarin_karti, tik_daire
+import arka
 from cizel_sahneler import pulluk_govde
 from sigorta_sahneler import cip
 
@@ -69,11 +70,10 @@ def ok_sag(x, y, renk="#14281A"):
 # ------------------------------------------------------------------ sahneler
 def s_hbdayi(p):
     A = p.get("_a", {})
-    g = soguk_zemin()
+    g = arka.manzara()
     g += f'<g class="hbfat" transform="translate(790 1000) rotate(6)">{fatura(0, 0, 1.05)}</g>'
     g += pop(hap(790, 740, "Devlete ➜ 📮", TURUNCU, "#fff", 40), A.get("kanca", 6) + 20, 790, 740)
     g += dv.kisi(300, 2050, 1.42, "kasketli_palto", "isaret", "mutlu", "kisi-dayi")
-    g += nefes(470, 1270)
     g += U
     if p.get("kanca"):
         g += pop(hap(540, 196, p["kanca"], KIRMIZI, "#fff", 34), A.get("kanca", 6), 540, 196)
@@ -86,7 +86,7 @@ DORT = [("✍️", "Sıra"), ("🏗️", "Proje"), ("💳", "Para"), ("🔒", "B
 
 def s_hbsoru(p):
     A = p.get("_a", {})
-    g = soguk_zemin()
+    g = arka.manzara()
     g += dv.kisi(150, 1960, .92, "kasketli_palto", "bel", "endise", "kisi-dayi")
     g += dv.kisi(915, 1980, .98, "genc_mont", "isaret", "mutlu", "kisi-usta")
     g += U + pop('<g><rect x="90" y="430" width="900" height="130" rx="65" fill="#fff" stroke="#c62828" stroke-width="7" filter="url(#golge)"/>'
@@ -246,6 +246,14 @@ def s_hbkapanis(p):
     return g, (540, 1100, 1.0, 1.03)
 
 
+def s_hbtepki(p):
+    g = arka.manzara()
+    g += dv.kisi(820, 1420, .8, "genc_mont", "basparmak", "mutlu", "kisi-usta")
+    g += dv.kisi(300, 1700, 1.1, "kasketli_palto", "basparmak", "mutlu", "kisi-dayi")
+    g += U + '<g class="balon" data-x="540" data-y="380">' + dayi.balon(60, 230, 960, 280, p.get("balon", ["?"]), 280, 600, 62) + '</g>'
+    return g, (540, 1100, 1.1, 1.0)
+
+
 def kapak_hibe(p):
     """Konuya özel kapak: koyu turuncu zemin; dev pulluk + 'HİBE %?' etiketi; büyük paltolu Hasan Dayı."""
     g = ('<defs><linearGradient id="kh_z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1604"/><stop offset=".6" stop-color="#8a3b0c"/><stop offset="1" stop-color="#c0621a"/></linearGradient></defs>'
@@ -268,7 +276,7 @@ def kapak_hibe(p):
 dv.KAPAK_GORSEL["hibe"] = kapak_hibe
 
 dv.SAHNELER.update({"hbdayi": s_hbdayi, "hbsoru": s_hbsoru, "hbsira": s_hbsira, "hbproje": s_hbproje, "hbdisi": s_hbdisi,
-                    "hbpara": s_hbpara, "hbbes": s_hbbes, "hbtakvim": s_hbtakvim, "hbkapanis": s_hbkapanis})
+                    "hbpara": s_hbpara, "hbbes": s_hbbes, "hbtakvim": s_hbtakvim, "hbkapanis": s_hbkapanis, "hbtepki": s_hbtepki})
 dv.ANIM_EK.update({
     "hbdayi": lambda p, kt, n: {"kanca": 6},
     "hbsoru": lambda p, kt, n: {"cek": 4, "dort": _kt(kt, "dört", 60) - 3, "bilen": _kt(kt, "dördüncüsünü", 100) - 3},
@@ -293,8 +301,9 @@ dv.ANIM_EK.update({
 })
 dv.JS_EK += r"""
 Object.assign(SAHNE,{
- hbdayi(el,t){ clouds(el,t); balon(el,t); poplar(el,t); titre(el,t,false); nefesA(el,t); const f=$('.hbfat',el); if(f) f.setAttribute('transform',`translate(790 1000) rotate(${(6+Math.sin(t*0.22)*5).toFixed(2)})`); },
- hbsoru(el,t){ clouds(el,t); poplar(el,t); titre(el,t,false); sallan2(el,t); },
+ hbdayi(el,t){ clouds(el,t); balon(el,t); poplar(el,t); const f=$('.hbfat',el); if(f) f.setAttribute('transform',`translate(790 1000) rotate(${(6+Math.sin(t*0.22)*5).toFixed(2)})`); },
+ hbsoru(el,t){ clouds(el,t); poplar(el,t); },
+ hbtepki(el,t){ clouds(el,t); balon(el,t); },
  hbsira(el,t){ bslk(el,t); poplar(el,t); },
  hbproje(el,t){ bslk(el,t); poplar(el,t); },
  hbdisi(el,t){ bslk(el,t); poplar(el,t); },
