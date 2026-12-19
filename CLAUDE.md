@@ -301,6 +301,7 @@ NOT (06.11.2026): Ürünlü ve firma tanıtımı videolarında ayrı kapak YOK (
     **Ney müziği:** plan sayfasından indirilemezse aynı parçanın kullanıldığı eski Cuma videosunun sesi alınabilir (dini videolarda başka ses yok), ör. 13.11 videosu = ney_makam.
   - **Açıklama:** kısa ve samimi (dua + tebrik), satış YOK; sonuna fotoğrafın `kredi` satırı ve müziğin `kredi` satırı (doluysa) eklenir.
 - **Alpler çizeller KULLANILMAZ (kullanıcı kararı 07.12.2026: "alpler çizelleri girmeyeceğiz bundan sonra"):** ürün videosu, Dayı bölümü ürün/köprü sahnesi (`mkopru`, `mmarka`) ve açıklamalarda Alpler çizel yer almaz. Çizel gerekiyorsa **Fortis Ares Mini serisi merdaneli/merdanesiz çizeller** kullanılır (fotoğraflar: `dayi_ses/12/foto/fortis_ares_mini.png` katalog, `ares_saha1-3.jpg` saha). Alpler pulluklar (dönerli vb.) bu karardan etkilenmez. Plan sayfasında Alpler çizelli kayıt görürsen üretme, özette kullanıcıya sor.
+- **Çakmak Römork (kullanıcı teyidi 19.12.2026; sitede marka adı yazmıyor):** `4-ton-5-ton-tek-dingil-romork-…-4065`, `6-8-10-ton-cift-dingil-romork-…-6818`, `10-ton-12-ton-tandem-dingil-rmork-…-m` ilanları ÇAKMAK markadır; videoda/açıklamada "Çakmak" diye an, Ser-Sed deme. Ser-Sed yalnız adında "Ser-sed/Sersed" geçen ilanlar.
 - Birden fazla ürün varsa videoda ve açıklamada KÜÇÜKTEN BÜYÜĞE sırala (ör. 4'lü → 5'li, 40 HP → 101 HP, 3 m³ → 6 m³; ölçü yoksa ucuzdan pahalıya).
 - Ürünlerin hep aynı türden olmaması önemli; bir haftayı tek ürünle doldurma (bu, planlama yapılırken geçerli; kayıtları değiştirme).
 
