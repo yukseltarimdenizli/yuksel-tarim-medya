@@ -294,11 +294,11 @@ def _k(kt, kok, d):
 
 dv.ANIM_EK.update({
     "khgiris": lambda p, kt, n: {"uc": 6},
-    "khsari": lambda p, kt, n: {"sari": _k(kt, "sarı", 20), "kus": _k(kt, "benimki", 80)},
-    "khaku": lambda p, kt, n: {"kusmez": _k(kt, "küsmez", 10), "aku": _k(kt, "soğukta", 40), "bak": _k(kt, "aküne", 80)},
+    "khsari": lambda p, kt, n: {"sari": _k(kt, "mehmet", 10), "kus": _k(kt, "benimki", 80)},
+    "khaku": lambda p, kt, n: {"kusmez": 6, "aku": _k(kt, "soğukta", 40), "bak": _k(kt, "aküne", 80)},
     "khilac": lambda p, kt, n: ({"sise": 6, "doz": _k(kt, "dozu", 30), "fazla": _k(kt, "fazlası", 60), "urun": _k(kt, "ürüne", 80), "cep": _k(kt, "cebe", 100)}
-                                if p.get("cevap") else {"sise": _k(kt, "ilacı", 10), "soru": _k(kt, "böcek", 50)}),
-    "khay": lambda p, kt, n: ({"ay": 6, "tav": _k(kt, "toprağın", 40)} if p.get("cevap") else {"ay": _k(kt, "dolunayda", 10), "soru": _k(kt, "çift", 40)}),
+                                if p.get("cevap") else {"sise": 6, "soru": _k(kt, "böcek", 50)}),
+    "khay": lambda p, kt, n: ({"ay": 6, "tav": _k(kt, "toprağın", 40)} if p.get("cevap") else {"ay": 6, "soru": _k(kt, "dolunayda", 40)}),
     "khcay": lambda p, kt, n: {},
     "khyorum": lambda p, kt, n: {"b0": 8, "b1": 20, "b2": 32, "yaz": _k(kt, "yorumlara", 50)},
 })

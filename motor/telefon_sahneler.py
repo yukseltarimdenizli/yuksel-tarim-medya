@@ -186,7 +186,7 @@ def _k(kt, kok, d):
 
 dv.ANIM_EK.update({
     "tlters": lambda p, kt, n: {"ters": _k(kt, "ters", 10), "kulak": _k(kt, "kulak", 30)},
-    "tlkomut": lambda p, kt, n: {"komut": _k(kt, "traktörü", 8), "yok": _k(kt, "bak", 60)},
+    "tlkomut": lambda p, kt, n: {"komut": 6, "yok": _k(kt, "bak", 60)},
     "tlkuyruk": lambda p, kt, n: {"kuyruk": _k(kt, "müdürlük", 6), "evden": _k(kt, "kurtarır", 40), "hap": _k(kt, "çks", 6) if p.get("konusan") == "usta" else 6},
     "tledevlet": lambda p, kt, n: {"yok": _k(kt, "arazinde", 4), "ara": _k(kt, "aramaya", 40), "parsel": _k(kt, "parsellerini", 120),
                                    "urun": _k(kt, "ürününü", 160), "onay": _k(kt, "onayla", 180), "bitti": _k(kt, "bitti", 200)},
