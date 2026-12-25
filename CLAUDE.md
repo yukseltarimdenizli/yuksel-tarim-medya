@@ -380,6 +380,9 @@ Son mesaj olarak kısa Türkçe özet yaz (telefon bildirimine gider), ör.:
 İşlenecek kayıt yoksa: "Bugün hazırlanacak yeni paylaşım yok." Hata varsa nedenini sade dille yaz.
 
 ## Kurallar
+- **Kaynak gösterme (kullanıcı kararı 25.12.2026):** destek, mevzuat ya da rakam veren her Dayı bölümünde açıklamaya (hashtag'lerden önce, tüm ağlarda) LİNKSİZ kısa satır konur:
+  `📚 Kaynak: Resmî Gazete 31.10.2026 / 33416 · Tebliğ 2024/39` (TikTok/Instagram/Shorts'ta link tıklanmaz). Facebook için tıklanan linklerle "ilk yorum" metni hazırlanıp kullanıcıya verilir
+  (Buffer ücretsiz planda otomatik ilk yorum yok); linkler verilmeden önce Chrome'da tek tek açılıp çalıştığı doğrulanır. Ürün videolarında kaynak satırı yok.
 - **ElevenLabs = YALNIZ v4 Turbo ile ses üretimi (GENEL KURAL, kullanıcı kararı 02.12.2026: "elevenlabs sadece ve sadece v4 turbo ile ses üretim işleminde kullanılsın").**
   ElevenLabs hiçbir işte, hiçbir kanaldan (bağlantı/MCP, `el_ses.py`, başka betik) başka bir model ya da özellikle kullanılmaz: yalnız `model_id` **`eleven_v4_turbo`** ile metinden ses (TTS).
   `eleven_v4`, multilingual vb. modeller; Scribe/yazıya dökme, görsel, video, müzik, efekt, ses tasarımı, ajan gibi diğer ElevenLabs özellikleri KULLANILMAZ.
