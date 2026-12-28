@@ -17,6 +17,13 @@ import soguk_sahneler as ss
 from toprak_sahneler import pop, hap, zemin_krem, _kt, bugday, tik
 from cks_sahneler import takvim, belge
 
+def _son(p, kok, vars):
+    """Kelimenin SON geçişinin karesi ("iki bin yirmi yedi ... yedi yüz"): kelime_t'den."""
+    m = [w.lower() for w in p.get("metin", "").split()]; t = p.get("kelime_t") or []
+    ix = [k for k, w in enumerate(m) if w.startswith(kok) and k < len(t)]
+    return round(t[ix[-1]] * dv.FPS) if ix else vars
+
+
 U = "<!--UST-->"
 YESIL, KIRMIZI, KOYU, ALTIN, MAVI = "#2F5737", "#c62828", "#14281A", "#E2B654", "#1565c0"
 
@@ -161,6 +168,9 @@ def s_dkhesap(p):
     A = p.get("_a", {})
     g = zemin_krem()
     g += pop(hap(610, 500, "📋 Havzanın planlama listesindeyse", MAVI, "#fff", 34), A.get("liste", 9999), 610, 500)
+    g += ('<g><rect x="110" y="560" width="860" height="230" rx="34" fill="#2F5737" stroke="#fff" stroke-width="7" filter="url(#golge)"/>'
+          '<text x="540" y="628" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">🌾 1 dekar buğday</text>'
+          '<text x="540" y="738" text-anchor="middle" font-size="106" font-weight="900" fill="#FFD54F">? TL</text></g>')
     g += pop('<g><rect x="110" y="560" width="860" height="230" rx="34" fill="#2F5737" stroke="#fff" stroke-width="7" filter="url(#golge)"/>'
              '<text x="540" y="628" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">🌾 1 dekar buğday · 2027 üretim yılı</text>'
              '<text x="540" y="738" text-anchor="middle" font-size="106" font-weight="900" fill="#FFD54F">1.149 TL</text></g>', A.get("bin", 9999), 540, 675)
@@ -238,7 +248,7 @@ dv.ANIM_EK.update({
     "dkbugday": lambda p, kt, n: {"yok": _kt(kt, "yok", 60) - 3, "toplam": _kt(kt, "bütün", 90) - 3, "bir": _kt(kt, "dekarı", 130) - 6,
                                   "yem": _kt(kt, "yem", 170) - 3, "bes": _kt(kt, "beş", 190) - 3, "bire": _kt(kt, "bire", 210) - 3},
     "dkhesap": lambda p, kt, n: {"liste": _kt(kt, "havzanın", 80) - 3, "bin": _kt(kt, "dekara", 130) - 3, "bes": _kt(kt, "beş", 200) - 3,
-                                 "toplam": _kt(kt, "yedi", 230) - 12},
+                                 "toplam": _son(p, "yedi", 230) - 12},
     "dkdrone": lambda p, kt, n: {"uydu": _kt(kt, "uydudan", 30) - 3, "drone": _kt(kt, "drone", 50) - 3, "kagit": _kt(kt, "kâğıtta", 90) - 3,
                                  "baska": _kt(kt, "tarlada", 120) - 3, "duzelt": _kt(kt, "düzelttir", 150) - 3, "yok": _kt(kt, "düzeltmezsen", 180) - 3},
     "dkson": lambda p, kt, n: {"cks": _kt(kt, "önce", 40) - 3, "son": _kt(kt, "son", 80) - 3},
