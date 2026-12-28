@@ -380,6 +380,9 @@ Son mesaj olarak kısa Türkçe özet yaz (telefon bildirimine gider), ör.:
 İşlenecek kayıt yoksa: "Bugün hazırlanacak yeni paylaşım yok." Hata varsa nedenini sade dille yaz.
 
 ## Kurallar
+- **DAYI VİDEOLARI HER YERDE MÜZİKSİZ, TEK DOSYA (kullanıcı kararı 28.12.2026, #27'den itibaren):** "tüm platformlara arka plan müziği olmadan yapalım, heryerde aynı olsun". Facebook, TikTok, Instagram ve YouTube'a
+  AYNI dosya gider (`videolar/<ad>.mp4`; yalnız konuşma sesi, loudnorm I=-14). Ayrı `videolar/yt/` kopyası artık yapılmaz (YouTube kapak karesi yine `videolar/yt/kapak/` ya da `kapaklar/`dan yüklenir). Açıklamada 🎵 satırı olmaz.
+  Render/önizleme: `motor/dayi_yap.py`; bölümün akış listesi `motor/dayi<N>_akis.py` olarak depoda saklanır (/tmp silinir).
 - **Kaynak gösterme (kullanıcı kararı 25.12.2026):** destek, mevzuat ya da rakam veren her Dayı bölümünde açıklamaya (hashtag'lerden önce, tüm ağlarda) LİNKSİZ kısa satır konur:
   `📚 Kaynak: Resmî Gazete 31.10.2026 / 33416 · Tebliğ 2024/39` (TikTok/Instagram/Shorts'ta link tıklanmaz). Facebook için tıklanan linklerle "ilk yorum" metni hazırlanıp kullanıcıya verilir
   (Buffer ücretsiz planda otomatik ilk yorum yok); linkler verilmeden önce Chrome'da tek tek açılıp çalıştığı doğrulanır. Ürün videolarında kaynak satırı yok.
