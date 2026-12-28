@@ -43,6 +43,7 @@ def kes(G, dur, nm):
     seg[0][0]=max(0,seg[0][0]-0.05); seg[-1][1]=round(min(dur, seg[-1][1]+0.25),3)
     return seg
 SD=kes(GD,DUR['dayi'],'dayi'); SU=kes(GU,DUR['usta'],'usta')
+OKUNUS=[('Çe Ka Se','ÇKS'),('İki bin dokuzdan',"2009'dan"),('iki bin yirmi yedi','2027')]
 temiz=lambda s: re.sub(r'\s*\[.*?\]\s*',' ',s).strip()
 import importlib; _m=importlib.import_module(f'dayi{N}_akis'); akis, KAPAK, BANT = _m.akis, _m.KAPAK, getattr(_m,'BANT',f'DAYI SORUYOR #{N}')
 parcalar=[]; dos=[]
@@ -55,15 +56,28 @@ for i,(sahne,kim,j,ek) in enumerate(akis):
         g=el_ses.kelime_zamanlari(f'{S}/ek/usta_zaman.json'); assert [w for w,_,_ in g]==satir.split(), g
         ed=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src],capture_output=True,text=True).stdout)
         a=max(0,g[0][1]-0.05); b=round(min(ed,g[-1][2]+0.25),3)
-    on=.25 if i==0 else .15; son={"tepki":.5,"mkapanis":1.4,"skaydet":.4,"mimza":1.6,"dkapanis":.6,"c4son":2.2,"c4ayet":.9,"c4dua":.7}.get(sahne,.45 if kim=="d" else .3)
+    on=.25 if i==0 else .15; son={"tepki":.5,"mkapanis":1.4,"skaydet":.4,"mimza":1.6,"dkapanis":.6,"c4son":2.2,"c4ayet":.9,"c4dua":.7,"ybson":3.2,"ybkampanya":.6}.get(sahne,.45 if kim=="d" else .3)
     dur=round(on+(b-a)+son,3); out=f'{S}/p{i:02d}.wav'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-af',f'atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.015,afade=t=out:st={max(0,b-a-0.03):.3f}:d=0.03,adelay={int(on*1000)}:all=1,apad=whole_dur={dur}','-ac','1','-ar','48000',out],check=True)
     kel=[w for w in g if not w[0].startswith('[')]
-    q=0
-    while q<len(kel)-2:  # okunuş "Çe Ka Se'yi" -> altyazı "ÇKS'yi"
-        if kel[q][0]=='Çe' and kel[q+1][0]=='Ka' and kel[q+2][0].startswith('Se'): kel[q:q+3]=[('ÇKS'+kel[q+2][0][2:],kel[q][1],kel[q+2][2])]
-        q+=1
-    metin=re.sub(r'Çe Ka Se','ÇKS',temiz(satir)); assert len(kel)==len(metin.split())
+    metin=temiz(satir)
+    for oku,yaz in OKUNUS:  # okunuş -> altyazı ("Çe Ka Se'yi" -> "ÇKS'yi", "İki bin dokuzdan" -> "2009'dan")
+        o=oku.split(); n=len(o); q=0
+        while q<=len(kel)-n:
+            if all(kel[q+r][0]==o[r] for r in range(n-1)) and kel[q+n-1][0].startswith(o[-1]): kel[q:q+n]=[(yaz+kel[q+n-1][0][len(o[-1]):],kel[q][1],kel[q+n-1][2])]
+            q+=1
+        metin=metin.replace(oku,yaz)
+    assert len(kel)==len(metin.split()),(kel,metin)
+    if ek.get('_geri'):  # birlikte geri sayım: iki ses üst üste, eşit aralıkla
+        q=ek.pop('_geri'); ara=1.15; ts=[on+r*ara for r in range(len(q))]; dur=round(on+len(q)*ara+2.1,3); gir=[]; fl=[]; et=[]
+        for nm,SS,GG in (('dayi',SD,GD),('usta',SU,GU)):
+            gir+=['-i',f'{S}/{nm}.mp3']
+            for r,x in enumerate(q):
+                w=[z for z in GG[x] if not z[0].startswith('[')]; b0,b1=max(SS[x][0],w[0][1]-.05),min(SS[x][1],w[-1][2]+.25); e=f'{nm[0]}{r}'
+                fl.append(f"[{0 if nm=='dayi' else 1}]atrim={b0}:{b1},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.01,afade=t=out:st={max(0,b1-b0-.05):.3f}:d=0.05,volume=0.85,adelay={int(ts[r]*1000)}:all=1[{e}]"); et.append(f'[{e}]')
+        subprocess.run(['ffmpeg','-y','-loglevel','error',*gir,'-filter_complex',';'.join(fl)+';'+''.join(et)+f'amix=inputs={len(et)}:normalize=0,apad=whole_dur={dur}','-ac','1','-ar','48000','-t',str(dur),out],check=True)
+        parcalar.append(dict(sahne=sahne,konusan="ikisi",metin=metin,sure=dur,kelime_t=[round(x,3) for x in ts],konusma=[[round(x,3),round(x+.6,3)] for x in ts],_say=[*ts,on+len(q)*ara],**ek)); dos.append(out)
+        print(f"{i:2d} {sahne:9s} birlikte {dur:5.2f}"); continue
     kt=[round(max(0,on+s-a-0.04),3) for _,s,_ in kel]
     kon=[]
     for _,s,e in kel:
