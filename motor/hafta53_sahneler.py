@@ -208,7 +208,7 @@ def s_unucar(p):
     A = p.get("_a", {})
     g = '<rect width="1080" height="1920" fill="#dfeaf0"/><path d="M0 860 L1080 960 V1920 H0 Z" fill="#a98055"/><path d="M0 860 L1080 960 V1920 H0 Z" filter="url(#a_doku)" opacity=".4"/>'
     g += "".join(f'<path d="M0 {900+k*60} L1080 {1000+k*60}" stroke="#8b6642" stroke-width="6"/>' for k in range(7))
-    g += f'<g class="hgor" data-t="{A.get("ruzgar", 60)}" opacity="0">' + "".join(f'<path class="hruz" data-i="{k}" d="M0 0 q60 -26 130 0 t130 0" stroke="#90a4ae" stroke-width="9" fill="none" stroke-linecap="round"/>' for k in range(6)) + toz(120, 860, 16, 760, "#c2a07a") + '</g>'
+    g += f'<g class="hgor" data-t="{A.get("toz", 10)}" opacity="0">' + "".join(f'<path class="hruz" data-i="{k}" d="M0 0 q60 -26 130 0 t130 0" stroke="#90a4ae" stroke-width="9" fill="none" stroke-linecap="round"/>' for k in range(6)) + toz(120, 860, 16, 760, "#c2a07a") + '</g>'
     g += (f'<g class="hgor" data-t="{A.get("sel", 100)}" opacity="0"><path d="M420 900 C480 960 380 1020 470 1090 S430 1200 560 1290 H760 C640 1200 720 1130 640 1060 S640 960 560 912 Z" fill="#8d6e4a"/>'
           + "".join(f'<path class="hsel" data-i="{k}" d="M470 {930+k*56} q46 22 92 0 t92 10" stroke="#6d4c33" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/>' for k in range(6)) + '</g>')
     g += pop(kutu(80, 480, 440, 130, "#fff", "#607d8b") + T(300, 566, "💨 Rüzgâr alır", 48), A.get("ruzgar", 9999), 300, 545)
@@ -235,7 +235,7 @@ def s_unayar(p):
 def s_ungecis(p):
     A = p.get("_a", {}); Y = 960
     g = zemin_krem()
-    g += pop(kutu(80, 480, 440, 200, "#fff", KIRMIZI) + T(300, 560, "🚜🚜🚜🚜🚜", 48) + T(300, 640, "çok geçiş ❌", 44, KIRMIZI), A.get("gecis", 9999), 300, 580)
+    g += pop(kutu(80, 480, 440, 200, "#fff", KIRMIZI) + T(300, 560, "🚜🚜🚜🚜🚜", 48) + T(300, 640, "çok geçiş ❌", 44, KIRMIZI), 4, 300, 580)
     g += pop(kutu(560, 480, 440, 200, "#e8f5e9") + T(780, 560, "🚜", 56) + T(780, 640, "az geçiş ✅", 44, YESIL), A.get("iyi", 9999), 780, 580)
     g += pop(hap(540, 750, "💧 Toprak tavındayken gir", MAVI, "#fff", 42), A.get("tav", 9999), 540, 750)
     rnd = random.Random(3)
@@ -296,7 +296,7 @@ def s_drmazot(p):
     g += pop(kutu(80, 480, 440, 500, "#fff", KIRMIZI) + f'<g transform="translate(300 770) scale(.62)">{bidon("MAZOT", "#c62828", False)}</g>' + T(300, 940, "Mazot ⬆️", 54, KIRMIZI), A.get("yakar", 9999), 300, 730)
     g += pop(kutu(560, 480, 440, 500, "#fff", "#546e7a") + f'<g transform="translate(790 640) scale(1.25)">{govde_yan(0, 0)}<path d="M-88 150 l22 -10 l-4 18 Z" fill="#fff"/></g><path d="M640 860 l26 -18 l20 16 l24 -20" stroke="{KIRMIZI}" stroke-width="7" fill="none"/>'
              + T(780, 940, "Aşınma ⬆️", 52, "#37474f"), A.get("yipranir", 9999), 780, 730)
-    g += pop(kutu(80, 1030, 920, 200, "#FFD54F", KOYU) + T(540, 1112, "💸 Derin sürüm", 54) + T(540, 1190, "pahalı sürüm", 60, KIRMIZI), A.get("pahali", 9999), 540, 1130)
+    g += pop(kutu(80, 1030, 920, 200, "#FFD54F", KOYU) + T(540, 1112, "💸 Derin sürüm", 54) + T(540, 1190, "pahalı sürüm", 60, KIRMIZI), 4, 540, 1130)
     g += U + ss.rozet(3, 4, KIRMIZI) + dv.baslik("3. DERİN SÜRÜM PAHALI", KIRMIZI, fs=54)
     return g, (540, 860, 1.0, 1.02)
 
@@ -359,6 +359,10 @@ def s_ykserit(p):
     g = zemin_krem()
     sol = '<path d="M80 760 L520 560 V1010 H80 Z" fill="#8a5e3a"/>' + "".join(f'<path d="M{80+k*88} {760-k*40} L{80+(k+1)*88} {760-(k+1)*40} V1010 H{80+k*88} Z" fill="{"#66bb6a" if k%2 else "#a9794c"}"/>' for k in range(5)) \
         + "".join(f'<path d="M{186+k*176+j*18} {712-k*80-j*8} v-34" stroke="#2e7d32" stroke-width="7" stroke-linecap="round"/>' for k in range(2) for j in range(4))
+    # başta: dik yamaçta traktör (şerit/teras kartları üstünü kapatır)
+    a = 24; t = math.tan(math.radians(a))
+    g += pop(kutu(60, 480, 960, 640, "#eaf4fb") + f'<path d="M70 {640:.0f} L1010 {640+940*t:.0f} V1110 H70 Z" fill="#8a5e3a"/><path d="M70 640 L1010 {640+940*t:.0f}" stroke="#43a047" stroke-width="14"/>'
+             + f'<g transform="translate(470 {640+400*t:.0f}) rotate({a}) scale(.40)">{traktor("endise")}</g>' + T(300, 1060, "Eğim arttıkça...", 50, "#fff"), 4, 540, 800)
     g += pop(kutu(60, 480, 470, 640, "#eaf4fb") + sol + '<rect x="70" y="1000" width="450" height="20" fill="#5d3f26"/>' + T(295, 1085, "🌿 Şerit ekim", 50), A.get("serit", 9999), 295, 800)
     bas = "".join(f'<path d="M{570+k*108} {960-k*95} h108 V1010 H{570+k*108} Z" fill="#a9794c"/><path d="M{570+k*108} {960-k*95} h108" stroke="#43a047" stroke-width="16"/><rect x="{570+k*108-7}" y="{960-k*95}" width="14" height="{95 if k else 50}" fill="#78909c"/>' for k in range(4))
     g += pop(kutu(550, 480, 470, 640, "#eaf4fb") + bas + '<rect x="560" y="1000" width="450" height="20" fill="#5d3f26"/>' + T(785, 1085, "🪜 Teras", 52), A.get("teras", 9999), 785, 800)
@@ -444,7 +448,7 @@ dv.ANIM_EK.update({
     "mfderin": A_(ayni="aynı", beraber="hepsi", kimi="kimi", kus="kuş", birornek="bir"),
     "mfyer": A_(yonca="yonca", cayir="çayır", bugday="buğdayda"),
     "unkaymak": A_(yagmur="yağmuru", kabuk="kabuk", filiz="filiz", delemez="delemez"),
-    "unucar": A_(ruzgar="rüzgâr", sel="sel", geri="geri"),
+    "unucar": A_(toz="ikincisi", ruzgar="rüzgâr", sel="sel", geri="geri"),
     "unayar": A_(hizli="rotor", yavas="traktör", un="un", devri="devri", hizlandir=("ya", 2)),
     "ungecis": A_(gecis="kadar", iyi=("kadar", 1), tav="toprak", ustu="üstü", alti="altı"),
     "drbahar": A_(tav="tavı", enst="araştırma", yeter="on"),
