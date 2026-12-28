@@ -59,7 +59,11 @@ for i,(sahne,kim,j,ek) in enumerate(akis):
     dur=round(on+(b-a)+son,3); out=f'{S}/p{i:02d}.wav'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-af',f'atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.015,afade=t=out:st={max(0,b-a-0.03):.3f}:d=0.03,adelay={int(on*1000)}:all=1,apad=whole_dur={dur}','-ac','1','-ar','48000',out],check=True)
     kel=[w for w in g if not w[0].startswith('[')]
-    metin=temiz(satir); assert len(kel)==len(metin.split())
+    q=0
+    while q<len(kel)-2:  # okunuş "Çe Ka Se'yi" -> altyazı "ÇKS'yi"
+        if kel[q][0]=='Çe' and kel[q+1][0]=='Ka' and kel[q+2][0].startswith('Se'): kel[q:q+3]=[('ÇKS'+kel[q+2][0][2:],kel[q][1],kel[q+2][2])]
+        q+=1
+    metin=re.sub(r'Çe Ka Se','ÇKS',temiz(satir)); assert len(kel)==len(metin.split())
     kt=[round(max(0,on+s-a-0.04),3) for _,s,_ in kel]
     kon=[]
     for _,s,e in kel:
