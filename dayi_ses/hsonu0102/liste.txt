@@ -1,0 +1,8 @@
+file '/home/claude/yuksel-tarim-medya/dayi_ses/hsonu0102/p00.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/hsonu0102/p01.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/hsonu0102/p02.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/hsonu0102/p03.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/hsonu0102/p04.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/hsonu0102/p05.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/hsonu0102/p06.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/hsonu0102/p07.wav'
