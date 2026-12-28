@@ -149,6 +149,9 @@ Kayıt türü "Teslimat / müşteri" ve ürün seçilmemişse video sitedeki **R
    (Ürün sayfası linki DEĞİL, referans linki konur — kullanıcı kararı.) YouTube: `category` "AUTOS_VEHICLES".
 7. Planlandıktan sonra `meta/referanslar`: `kullanilan`'a slug, `son_urun`'a ürün türü, `son_il`'e il eklenir (son ikisi en fazla 6).
 
+**Günlük müşteri denemesi (kullanıcı isteği 28.12.2026):** 29.12.2026'dan itibaren bir hafta her gün 13:00'te bir mutlu müşteri videosu (Facebook + TikTok; Instagram'a gitmez). Hafta sonunda rakamlara bakılıp devamına kullanıcı karar verir.
+Biçim (~15 sn, örnek `motor/ornek_musteri_hikaye.py`): kapak/intro YOK; ilk kare `galeri` (anlik) + müşterinin yorumundan DOĞRU bir hikâye başlığı ("12 saat dolmadan teslim!", "Aynı anda 3 römork aldı!") → `quote` (söz kelimesi kelimesine) → kapanış. Fotoğraflar kırpılmaz (4:3'e bulanık dolguyla). Alpler/Zeta/çizel müşterileri seçilmez; art arda aynı il/ürün gelmez.
+
 ### Dayı Soruyor (çizimli soru-cevap serisi; kullanıcı onayı 10.11.2026)
 - **Karakter adları (kullanıcı kararı 18.11.2026):** dayı = **Hasan Dayı** (adı işyeri sahibi Ahmet Bey'in babasından geliyor — kullanıcı 04.12.2026; karakter sevimli ve saygın kalır, kapakta hep ön planda), usta = **Ahmet Usta** (`motor/dayi.py` → `DAYI_AD`, `USTA_AD`). Videoda ve açıklamada bu adlar kullanılır.
 - **Bölüm numarası (kullanıcı kararı 20.11.2026):** seri numaralı ilerler: #1 = Kış bakımı (19.11), #2 = Toprak analizi (21.11), sonraki bölüm #3, #4… (17.11'deki seslendirmesiz pulluk-rotavatör numaraya sayılmaz). Videoda `bant` ve `kapak.ust` "DAYI SORUYOR #N"; açıklamanın ilk satırı "🎙️ DAYI SORUYOR #N | <başlık>"; TikTok başlığı "Dayı Soruyor #N: <başlık>"; YouTube "<başlık> | Dayı Soruyor #N | Yüksel Tarım #shorts". Kapanışta "serinin devamı için takip" çağrısı. Sıradaki numara için plan sayfasındaki son "Dayı Soruyor" kaydına bak.
