@@ -1,4 +1,4 @@
-# #34 Sal 05.01.2027 18:00 – İlaçlama saati (TASLAK, kullanıcı onayı bekliyor)
+# #34 Sal 05.01.2027 18:00 – İlaçlama saati (METİN ONAYLANDI 29.12.2026)
 Kapak: "İlacı attın,<br>ot [neden ölmedi?]" / alt: "Suç ilaçta olmayabilir"
 
 DAYI: Ahmet Usta, geçen yaz mısırda ota ilaç attım; ot ölmedi, üstüne bir de boy attı evladım!
