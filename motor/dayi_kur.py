@@ -56,7 +56,7 @@ for i,(sahne,kim,j,ek) in enumerate(akis):
         g=el_ses.kelime_zamanlari(f'{S}/ek/usta_zaman.json'); assert [w for w,_,_ in g]==satir.split(), g
         ed=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',src],capture_output=True,text=True).stdout)
         a=max(0,g[0][1]-0.05); b=round(min(ed,g[-1][2]+0.25),3)
-    on=.25 if i==0 else .15; son={"tepki":.5,"mkapanis":1.4,"skaydet":.4,"mimza":1.6,"dkapanis":.6,"c4son":2.2,"c4ayet":.9,"c4dua":.7,"ybson":3.2,"ybkampanya":.6}.get(sahne,.45 if kim=="d" else .3)
+    on=.25 if i==0 else .15; son={"tepki":.5,"mkapanis":1.4,"skaydet":.4,"mimza":1.6,"dkapanis":.6,"c4son":2.2,"mrayet":1.0,"mrisik":.9,"mrelli":.9,"mrdua":.7,"mrhuzun":.6,"mrson":1.3,"c4ayet":.9,"c4dua":.7,"ybson":3.2,"ybkampanya":.6}.get(sahne,.45 if kim=="d" else .3)
     dur=round(on+(b-a)+son,3); out=f'{S}/p{i:02d}.wav'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-af',f'atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,afade=t=in:d=0.015,afade=t=out:st={max(0,b-a-0.03):.3f}:d=0.03,adelay={int(on*1000)}:all=1,apad=whole_dur={dur}','-ac','1','-ar','48000',out],check=True)
     kel=[w for w in g if not w[0].startswith('[')]

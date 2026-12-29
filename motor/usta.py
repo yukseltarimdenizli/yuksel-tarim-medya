@@ -2,7 +2,7 @@
 usta(model, poz, ifade) → SVG grubu. Yerel koordinat: (0,0) ayak altı ortası, boy ~1000.
 model: "yelekli" | "tulumlu" | "kasketli" | "genc"
 poz:   "duz" | "bel" | "salla" | "basparmak" | "isaret" | "dua"
-ifade: "mutlu" | "normal" | "endise"
+ifade: "mutlu" | "normal" | "endise" | "huzun" (kaş içleri yukarıda, üzgün)
 Gereken ortak tanımlar cizim.DEFS'te (ten, kareli, kot, golge) + USTA_DEFS.
 """
 
@@ -112,7 +112,7 @@ def _bas(m, ifade):
     # kaşlar
     kalin = 14 if m["yas"] < 2 else 12
     kas_renk = m["biyik"] or m["sac"]
-    egim = {"endise": 10, "mutlu": -4}.get(ifade, 0)
+    egim = {"endise": 10, "mutlu": -4, "huzun": -12}.get(ifade, 0)
     for sx in (-1, 1):
         g += f'<path d="M{sx*14} -30 Q{sx*36} {-44+(egim if sx<0 else egim)} {sx*60} -30" stroke="{kas_renk if m["yas"]<2 else "#bdbdbd"}" stroke-width="{kalin}" fill="none" stroke-linecap="round" transform="rotate({sx*egim*-1} {sx*36} -36)"/>'
     # gözler
@@ -136,7 +136,7 @@ def _bas(m, ifade):
     g += '<g class="agiz1">'
     if ifade == "mutlu":
         g += '<path d="M-34 66 Q0 104 34 66 Q0 80 -34 66 Z" fill="#7a2e22" stroke="#3b2a1f" stroke-width="3"/><path d="M-26 68 Q0 78 26 68 L24 74 Q0 82 -24 74 Z" fill="#fff"/>'
-    elif ifade == "endise":
+    elif ifade in ("endise", "huzun"):
         g += '<path d="M-22 80 Q-11 70 0 80 Q11 90 22 80" stroke="#5b2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         g += '<path d="M-22 76 Q0 88 22 76" stroke="#5b2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>'
