@@ -37,9 +37,11 @@ def gok(tohum=3):
     return DEFS + '<rect width="1080" height="1920" fill="url(#mr_gok)"/><path d="M-80 830 Q500 420 1160 60 L1160 250 Q560 600 -80 1000 Z" fill="#9fd0ff" opacity=".13" filter="url(#mr_bul)"/>' + yildiz(tohum=tohum) + '<path class="mrkay" d="M0 0 L-150 -62" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0"/>'
 
 
-def tarla(y=1110):
+def tarla(y=1110, ev=False):   # ev yalnız kişisiz sahnede (karakterin başının arkasında kalmasın)
     g = f'<path d="M0 {y+20} Q250 {y-55} 540 {y-10} Q820 {y+30} 1080 {y-40} V1920 H0 Z" fill="url(#mr_top)"/>'
     g += "".join(f'<path d="M540 {y+10} Q{540+(i-6)*110} {y+260} {540+(i-6)*330} 1920" stroke="#0a211f" stroke-width="{8+abs(i-6)}" fill="none" opacity=".8"/>' for i in range(13))
+    selvi = lambda X: "".join(f'<path d="M{x} {y+6} q-20 -70 0 -150 q20 80 0 150 Z" fill="#081a20"/>' for x in X)
+    if not ev: return g + selvi((60, 100, 1020))
     return g + f'<g transform="translate(905 {y-6})"><rect x="-58" y="-62" width="116" height="66" fill="#0c2230"/><path d="M-72 -60 L0 -112 L72 -60 Z" fill="#081722"/><rect x="-16" y="-44" width="32" height="28" fill="#ffd98a"/></g>' + "".join(f'<path d="M{x} {y+6} q-20 -70 0 -150 q20 80 0 150 Z" fill="#081a20"/>' for x in (790, 60, 100))
 
 
@@ -80,14 +82,14 @@ def kabe(x, y, s=1.0):
 
 def aksa(x, y, s=1.0):
     """Mescid-i Aksâ (Harem-i Şerif): önde Kıble Mescidi (kurşun kubbe, 7 kemerli cephe, ortası yüksek), arkada altın kubbeli Kubbetü's-Sahra."""
-    g = '<ellipse cy="8" rx="350" ry="36" fill="#cfe0ea" opacity=".3"/>'
+    g = '<ellipse cy="8" rx="410" ry="34" fill="#cfe0ea" opacity=".25"/>'
     # Kubbetü's-Sahra (arkada solda)
-    g += '<g transform="translate(-215 -52)"><rect x="-150" y="-6" width="300" height="60" fill="#8fa3ad"/><path d="M-122 -6 V-84 L-74 -96 H74 L122 -84 V-6 Z" fill="#2f7fa6"/><path d="M-122 -84 L-74 -96 H74 L122 -84 V-70 L74 -80 H-74 L-122 -70 Z" fill="#e8d9a8"/>' + "".join(f'<path d="M{k} -6 V-42 a9 10 0 0 1 18 0 V-6 Z" fill="#123c54"/>' for k in (-108, -62, -26, 10, 46, 90)) + '<rect x="-52" y="-128" width="104" height="36" fill="#2b6f94"/><path d="M-60 -126 C-66 -176 -30 -212 0 -222 C30 -212 66 -176 60 -126 Z" fill="url(#mr_altin)"/><path d="M0 -222 v-26" stroke="#e8bd5a" stroke-width="5"/><path d="M-7 -258 a9 9 0 1 0 14 0" stroke="#e8bd5a" stroke-width="4" fill="none"/></g>'
+    g += '<g transform="translate(-252 -40) scale(.86)"><rect x="-140" y="-6" width="280" height="54" fill="#8fa3ad"/><path d="M-122 -6 V-84 L-74 -96 H74 L122 -84 V-6 Z" fill="#2f7fa6"/><path d="M-122 -84 L-74 -96 H74 L122 -84 V-70 L74 -80 H-74 L-122 -70 Z" fill="#e8d9a8"/>' + "".join(f'<path d="M{k} -6 V-42 a9 10 0 0 1 18 0 V-6 Z" fill="#123c54"/>' for k in (-108, -62, -26, 10, 46, 90)) + '<rect x="-52" y="-128" width="104" height="36" fill="#2b6f94"/><path d="M-60 -126 C-66 -176 -30 -212 0 -222 C30 -212 66 -176 60 -126 Z" fill="url(#mr_altin)"/><path d="M0 -222 v-26" stroke="#e8bd5a" stroke-width="5"/><path d="M-7 -258 a9 9 0 1 0 14 0" stroke="#e8bd5a" stroke-width="4" fill="none"/></g>'
     # Kıble Mescidi
-    g += '<g transform="translate(110 0)"><rect x="-44" y="-204" width="88" height="40" fill="#d8cba8"/><path d="M-56 -200 C-60 -246 -28 -274 0 -282 C28 -274 60 -246 56 -200 Z" fill="url(#mr_kursun)"/><path d="M0 -282 v-22" stroke="#e8bd5a" stroke-width="5"/><path d="M-6 -313 a8 8 0 1 0 12 0" stroke="#e8bd5a" stroke-width="4" fill="none"/>'
+    g += '<g transform="translate(150 0)"><rect x="-44" y="-204" width="88" height="40" fill="#d8cba8"/><path d="M-56 -200 C-60 -246 -28 -274 0 -282 C28 -274 60 -246 56 -200 Z" fill="url(#mr_kursun)"/><path d="M0 -282 v-22" stroke="#e8bd5a" stroke-width="5"/><path d="M-6 -313 a8 8 0 1 0 12 0" stroke="#e8bd5a" stroke-width="4" fill="none"/>'
     g += '<path d="M-70 -120 L0 -172 L70 -120 Z" fill="#c9b98f"/><rect x="-205" y="-126" width="410" height="130" fill="#e6d8b4"/><path d="M-52 -124 V-146 L0 -176 L52 -146 V-124 Z" fill="#efe4c6"/><rect x="-211" y="-133" width="150" height="11" fill="#a8956a"/><rect x="61" y="-133" width="150" height="11" fill="#a8956a"/>'
     g += "".join(f'<path d="M{k*56-(24 if k==0 else 19)} 4 V{-74 if k==0 else -56} Q{k*56-(24 if k==0 else 19)} {-98 if k==0 else -78} {k*56} {-112 if k==0 else -90} Q{k*56+(24 if k==0 else 19)} {-98 if k==0 else -78} {k*56+(24 if k==0 else 19)} {-74 if k==0 else -56} V4 Z" fill="#ffd98a"/><path d="M{k*56-(24 if k==0 else 19)} 4 V{-74 if k==0 else -56} Q{k*56-(24 if k==0 else 19)} {-98 if k==0 else -78} {k*56} {-112 if k==0 else -90} Q{k*56+(24 if k==0 else 19)} {-98 if k==0 else -78} {k*56+(24 if k==0 else 19)} {-74 if k==0 else -56} V4" stroke="#a8956a" stroke-width="5" fill="none"/>' for k in range(-3, 4)) + '</g>'
-    g += _selvi(-20, 6, 120) + _selvi(338, 6, 130) + _selvi(-338, 6, 104)
+    g += _selvi(-98, 8, 128) + _selvi(384, 8, 124) + _selvi(-392, 8, 100)
     return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
 
 
@@ -138,11 +140,11 @@ def s_mrayet(p):
     A = p.get("_a", {}); W = p.get("_w", [])
     g = gok(9) + cadir_col()
     # ışık yolu: Harâm -> Aksâ
-    yol = "M205 985 C300 770 700 740 800 960"
+    yol = "M205 985 C300 770 680 740 768 950"
     g += f'<path class="mryol" data-t="{A.get("haram", 9999)}" data-t2="{A.get("aksa", 9999)+16}" d="{yol}" stroke="#fff3c4" stroke-width="26" fill="none" stroke-linecap="round" opacity=".28" filter="url(#mr_bul)"/><path class="mryol" data-t="{A.get("haram", 9999)}" data-t2="{A.get("aksa", 9999)+16}" d="{yol}" stroke="#ffe9a8" stroke-width="7" fill="none" stroke-linecap="round"/>'
-    g += f'<g class="mrisin" data-t="{A.get("haram", 9999)}" opacity="0"><circle cx="205" cy="1090" r="230" fill="url(#mr_nur)"/></g><g class="mrisin" data-t="{A.get("aksa", 9999)}" opacity="0"><circle cx="800" cy="1070" r="290" fill="url(#mr_nur)"/></g>'
-    g += kabe(205, 1165, .84) + aksa(790, 1165, .74)
-    g += pop(hap(205, 1222, "Mescid-i Harâm", "#08213d", "#ffe9a8", 32), A.get("haram", 9999), 205, 1222) + pop(hap(800, 1222, "Mescid-i Aksâ", "#08213d", "#ffe9a8", 32), A.get("aksa", 9999), 800, 1222)
+    g += f'<g class="mrisin" data-t="{A.get("haram", 9999)}" opacity="0"><circle cx="205" cy="1090" r="230" fill="url(#mr_nur)"/></g><g class="mrisin" data-t="{A.get("aksa", 9999)}" opacity="0"><circle cx="768" cy="1070" r="290" fill="url(#mr_nur)"/></g>'
+    g += kabe(205, 1165, .84) + aksa(768, 1165, .7)
+    g += pop(hap(205, 1222, "Mescid-i Harâm", "#08213d", "#ffe9a8", 32), A.get("haram", 9999), 205, 1222) + pop(hap(768, 1222, "Mescid-i Aksâ", "#08213d", "#ffe9a8", 32), A.get("aksa", 9999), 800, 1222)
     n = 0; satir = ""
     for i, s in enumerate(AYET):
         sp = ""
@@ -175,7 +177,7 @@ def s_mrhadis(p):
 
 
 def s_mrelli(p):
-    A = p.get("_a", {}); g = gok(15) + tarla(1230) + U
+    A = p.get("_a", {}); g = gok(15) + tarla(1230, True) + U
     t1, t2, t3 = A.get("elli", 9999), A.get("bese", 9999), A.get("sevap", 9999)
     for i in range(50):
         r, c = divmod(i, 10); x, y = 108 + c * 96, 560 + r * 104; bes = c == 4
@@ -222,17 +224,17 @@ def s_mrdua(p):
 
 
 def s_mrson(p):
-    g = gok(21) + isin(520, 1130, 50, 210, -99) + tarla(1110) + aksa(520, 1130, 1.12) + '<path d="M0 1126 Q540 1100 1080 1126 V1920 H0 Z" fill="#0b2226"/>' + iki(p.get("pa", "bel"), p.get("pb", "salla")) + U
+    g = gok(21) + isin(530, 975, 40, 190, -99) + '<path d="M0 1060 Q250 965 540 968 Q830 965 1080 1050 V1920 H0 Z" fill="#123a3c"/>' + aksa(530, 976, .55) + tarla(1130) + iki(p.get("pa", "bel"), p.get("pb", "salla")) + U
     g += pop(kart(70, 262, 940, 400) + yaz(364, ["Tüm İslam âleminin", "[Miraç Kandili]", "mübarek olsun"], 78, 1.32), 4, 540, 460)
     g += pop('<g><rect x="290" y="694" width="500" height="96" rx="48" fill="#F7F1E3" filter="url(#golge)"/><image href="LOGO" x="308" y="702" width="80" height="80"/><text x="590" y="756" text-anchor="middle" font-size="38" font-weight="900" fill="#2F5737">Yüksel Tarım ailesi</text></g>', 16, 540, 742)
     return g, (540, 960, 1.0, 1.0)
 
 
 def kapak_mirac(p):
-    g = gok(31) + '<circle cx="400" cy="700" r="420" fill="url(#mr_nur)" opacity=".5"/>' + isin(400, 1270, 46, 250, -99).replace('opacity="0"', 'opacity="1"', 1)
-    g += '<path d="M0 1262 Q400 1230 1080 1270 V1920 H0 Z" fill="#0b2a2c"/><path d="M0 1330 Q500 1290 1080 1340 V1920 H0 Z" fill="#071c20"/>' + aksa(402, 1290, 1.06)
+    g = gok(31) + '<circle cx="330" cy="700" r="420" fill="url(#mr_nur)" opacity=".5"/>' + isin(330, 1270, 46, 250, -99).replace('opacity="0"', 'opacity="1"', 1)
+    g += '<path d="M0 1262 Q400 1230 1080 1270 V1920 H0 Z" fill="#0b2a2c"/><path d="M0 1330 Q500 1290 1080 1340 V1920 H0 Z" fill="#071c20"/>' + aksa(330, 1290, .76)
     g += '<rect x="40" y="1346" width="400" height="52" rx="26" fill="#08213d" opacity=".85"/><text x="240" y="1382" text-anchor="middle" font-size="29" font-weight="700" fill="#fff">Mescid-i Aksâ · Kudüs</text>'
-    return g + dv.kisi(810, 2010, .95, DAYI, "dua", "mutlu", "kisi-dayi")
+    return g + dv.kisi(845, 2010, .95, DAYI, "dua", "mutlu", "kisi-dayi")
 
 
 dv.KAPAK_GORSEL["mirac"] = kapak_mirac
