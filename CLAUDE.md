@@ -302,6 +302,9 @@ NOT (06.11.2026): Ürünlü ve firma tanıtımı videolarında ayrı kapak YOK (
   - **Dua (kandil/bayram/diğer dini günler; Cuma'da yukarıdaki liste kullanılır):** fotomesaj sahnesinin `dua` alanını HER SEFERİNDE YENİ, içten, dua eder gibi uzun bir cümleyle yaz (18-30 kelime; çiftçilik/toprak/bereket/
     hasat/huzur temalı, güne uygun: Cuma/kandil/bayram). Bir kelimeyi `[ ]` ile altın yap. Ayet/hadis UYDURMA, alıntı yapma; kendi duamız olsun.
     `uret.py` → `DUALAR` yalnızca yedektir.
+  - **Dayı'lı Hayırlı Cumalar kapağı her hafta BAŞKA (kullanıcı uyarısı 29.12.2026: "kapakları aynı yapıyorsun… bundan sonra değişik cami örnekleri… Türkiye'nin büyük tarihi camilerinin silüetini çizebilirsin"):**
+    `motor/tarihicami_sahneler.py`; `kapak.gorsel` sırayla: 08.01.2027 `c_selimiye`, 15.01 `c_sultanahmet`, 22.01 `c_bursaulu`, 29.01 `c_suleymaniye`, 05.02 `c_ortakoy`. Bitince başa DÖNMEDEN yeni tarihi camiler çizilir
+    (minare/şerefe/kubbe sayısı gerçeğe uygun olacak, önce doğrulanır). Zemin rengi, günün saati ve Dayı'nın duruşu da her hafta değişir; cami adı kapakta küçük yazılır. Video içi arka plan için `tarihicami_sahneler.sahne(ad)` kullanılabilir. 01.01.2027 kapağı aynen kalır.
   - **Cami fotoğrafı:** `camiler.json` (Wikimedia Commons, CC BY) dönüşümlü; `kayit.json`'a `"_cami_son"` (meta/cami `son`) ver, taslak son kullanılmayanı seçer.
     Planlandıktan sonra `meta/cami` belgesinin `son` listesine seçilen `cami_id`'yi ekle (belge yoksa oluştur). Yeni fotoğraf eklenecekse yalnızca
     CC0/CC BY/kamu malı, insan yüzü öne çıkmayan, geniş açılı ve ≥1600 px fotoğraf; `camiler/`'a koy, `camiler.json`'a kredisiyle ekle.
