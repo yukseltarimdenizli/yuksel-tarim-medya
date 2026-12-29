@@ -728,3 +728,162 @@ function gHep(el,t){
 }
 ['gbuc','gbtakvim','gbyagmur','gbmm','gbsicak','gbdon','gbozet'].forEach(k=>{ SAHNE[k]=(el,t)=>{ bslk(el,t); gHep(el,t); }; });
 """
+
+
+# ================================================================ #37 Yağmur defteri
+def olcer(x, y, s=1.0, dolu=.25, direk=170):
+    """Kazığa takılı yağış ölçer; (x,y) toprak yüzeyi."""
+    H = 190; top = -direk - H
+    return (f'<g transform="translate({x} {y}) scale({s})"><rect x="-12" y="{-direk-60}" width="24" height="{direk+90}" fill="#8d5a2b" stroke="#5d3816" stroke-width="5"/>'
+            f'<path d="M-66 {top-20} H66 L40 {top+24} V{top+H} Q40 {top+H+18} 22 {top+H+18} H-22 Q-40 {top+H+18} -40 {top+H} V{top+24} Z" fill="#fff" fill-opacity=".95" stroke="{KOYU}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<rect x="-34" y="{top+H+12-H*dolu:.0f}" width="68" height="{H*dolu:.0f}" fill="#42a5f5"/>' + "".join(f'<path d="M40 {top+H-k*26} h-{26 if k%2==0 else 15}" stroke="{KOYU}" stroke-width="4"/>' for k in range(7)) + '</g>')
+
+
+def defter(x, y, s=1.0, satir=None, a=0):
+    """Açık yağmur defteri. satir: [[gün, mm], ...]"""
+    satir = satir or [["Pzt", "0"], ["Sal", "2"], ["Çar", "0"], ["Per", "4"]]
+    g = '<path d="M-190 -140 Q-100 -166 0 -140 Q100 -166 190 -140 V140 Q100 114 0 140 Q-100 114 -190 140 Z" fill="#fffdf2" stroke="#6d4322" stroke-width="9" stroke-linejoin="round"/><path d="M0 -140 V140" stroke="#c9b98f" stroke-width="6"/>'
+    g += "".join(f'<path d="M{sx} {-84+k*50} h158" stroke="#b3cbe0" stroke-width="3"/>' for sx in (-176, 18) for k in range(5))
+    g += T(-97, -98, "YAĞMUR", 32, KIRMIZI) + T(97, -98, "mm", 34, MAVI)
+    g += "".join(T(-97, -42 + k * 50, d, 34, KOYU) + T(97, -42 + k * 50, m, 38, MAVI) for k, (d, m) in enumerate(satir))
+    return f'<g transform="translate({x} {y}) rotate({a}) scale({s})">{g}</g>'
+
+
+def s_dfsohbet(p):
+    """İkili sohbet: p["konusan"] balonu alır. dayi/usta ifadesi ve pozu ayrı; p["defter"]: dayının elinde defter; p["yagmur"]: ıslak tarla."""
+    k = p.get("konusan", "dayi"); A = p.get("_a", {})
+    g = arka.manzara()
+    if p.get("yagmur"):
+        g += "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.2:.0f}" fill="#90caf9" stroke="#64b5f6" stroke-width="4" opacity=".9"/>' for x, y, r in ((560, 1240, 90), (150, 1330, 110), (930, 1470, 120), (560, 1600, 130)))
+    g += dv.kisi(820, 1420, .8, "genc", p.get("ustapoz", "bel"), p.get("usta", "mutlu"), "kisi-usta") + dv.kisi(300, 1700, 1.1, "kasketli", p.get("poz", "bel"), p.get("ifade", "mutlu"), "kisi-dayi")
+    if p.get("defter"): g += defter(330, 1130, .78, p.get("satir"), -6)
+    g += U
+    if p.get("kanca"): g += pop(hap(540, 196, p["kanca"], KIRMIZI, "#fff", 34), 6, 540, 196)
+    kx, ky = (280, 600) if k == "dayi" else (800, 690)
+    return g + '<g class="balon" data-x="540" data-y="380">' + dayi.balon(60, 236, 960, 274, p["balon"], kx, ky, p.get("bfs", 60)) + '</g>', (540, 1100, 1.1, 1.0)
+
+
+def s_dfolcer(p):
+    A = p.get("_a", {}); Y = 960
+    g = '<rect width="1080" height="1920" fill="#bfe0f2"/>' + arka._bulut(330, 560, .7) + '<path d="M0 880 Q400 830 1080 880 V1000 H0 Z" fill="#7cb342"/>' + toprak(0, Y, 1080, 960, "#7a5233", 0) + "".join(bas(40 + k * 118, Y + 6, .95) for k in range(10))
+    g += pop(olcer(230, Y + 20, 1.35, .24), A.get("yagis", 9999), 230, 760)
+    g += pop(hap(212, 1050, "🌧️ Yağış ölçer", KOYU, "#FFD54F", 38), A.get("yagis", 9999) + 4, 212, 1050)
+    g += pop(defter(715, 730, 1.35), A.get("defter", 4), 715, 730)
+    g += pop(kutu(425, 975, 595, 150, "#fff", YESIL) + saatkadran(510, 1050, 56, 7, "#fff8e1") + T(785, 1066, "Her sabah 07:00", 50, YESIL), A.get("yedide", 9999), 720, 1050)
+    g += pop(hap(540, 1206, "📡 Meteoroloji de o saatte ölçer", MAVI, "#fff", 44), A.get("meteor", 9999), 540, 1206)
+    g += U + dv.baslik("YAĞMUR DEFTERİ", MAVI)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def tank(x, y, s=1.0):
+    return (f'<g transform="translate({x} {y}) scale({s})"><rect x="-86" y="-190" width="172" height="176" rx="14" fill="#e3f2fd" stroke="#546e7a" stroke-width="7"/><rect x="-79" y="-176" width="158" height="158" rx="8" fill="#42a5f5"/>'
+            + "".join(f'<path d="M{-52+k*35} -190 V-14" stroke="#546e7a" stroke-width="5" opacity=".7"/>' for k in range(4)) + '<path d="M-86 -102 H86" stroke="#546e7a" stroke-width="5" opacity=".7"/><rect x="-96" y="-16" width="192" height="18" rx="4" fill="#8d5a2b"/><rect x="-24" y="-208" width="48" height="20" rx="6" fill="#37474f"/>' + T(0, -84, "1 TON", 44, "#fff") + '</g>')
+
+
+def s_dfton(p):
+    A = p.get("_a", {})
+    g = zemin_krem()
+    tarla = '<path d="M250 500 H830 L1000 760 H80 Z" fill="#7a5233" stroke="#4f3520" stroke-width="7" stroke-linejoin="round"/>' + "".join(f'<path d="M{250+k*64} 504 L{80+k*102} 756" stroke="#5d3f26" stroke-width="6"/>' for k in range(1, 9)) + '<path d="M80 760 H1000 V800 H80 Z" fill="#5d3f26"/>'
+    g += pop(tarla, 4, 540, 650)
+    g += pop('<path d="M250 484 H830 L1000 744 H80 Z" fill="#42a5f5" fill-opacity=".45" stroke="#1565c0" stroke-width="7" stroke-linejoin="round"/>' + hap(540, 566, "1 mm yağmur", MAVI, "#fff", 54), A.get("mm", 9999), 540, 600) + pop(hap(540, 700, "1 dönüm = 1.000 m²", KOYU, "#FFD54F", 48), 8, 540, 700)
+    g += pop(T(230, 960, "=", 110, KOYU) + tank(420, 1045, 1.0) + T(700, 936, "dönüme", 52) + T(700, 1000, "1 TON SU", 60, MAVI), A.get("ton", 9999), 540, 920)
+    g += f'<g class="hgor" data-t="{A.get("dun", 9999)}" opacity="0"><rect x="60" y="815" width="960" height="340" fill="#F7F1E3"/></g>'
+    g += pop(hap(540, 868, "Dün gece: 4 mm", KIRMIZI, "#fff", 48), A.get("dun", 9999), 540, 868)
+    g += "".join(pop(tank(165 + k * 250, 1130, 1.05), A.get("dort", 9999) + k * 5, 165 + k * 250, 1040) for k in range(4))
+    g += pop(hap(540, 1212, "Dönüme 4 ton su", KOYU, "#FFD54F", 50), A.get("dustu", 9999), 540, 1212)
+    g += U + ss.rozet(1, 3, MAVI) + dv.baslik("1. YAĞMURUN HESABI", MAVI, fs=56)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_dfocak(p):
+    A = p.get("_a", {}); tb = 1100; mm = 5.4
+    g = zemin_krem() + pop(hap(560, 486, "📊 Meteoroloji · Denizli, ocak ayı", KOYU, "#FFD54F", 38), A.get("deniz", 9999), 560, 486)
+    for cx, k, v, ust, alt, c in ((290, "doksan", 90, "≈ 90 mm", "Ocak ortalaması", MAVI), (770, "dortmm", 4, "4 mm", "Dün gece", KIRMIZI)):
+        t = A.get(k, 9999)
+        g += pop(f'<rect x="{cx-95}" y="{tb-520}" width="190" height="530" rx="26" fill="#fff" stroke="{KOYU}" stroke-width="8"/>' + "".join(f'<path d="M{cx+95} {tb-m*mm:.0f} h-{40 if m%50==0 else 24}" stroke="{KOYU}" stroke-width="5"/>' for m in range(10, 95, 10)) + T(cx, tb + 62, alt, 42, c), 4, cx, 860)
+        g += f'<rect class="ndbar" data-t="{t}" data-h="{v*mm:.0f}" data-y="{tb}" x="{cx-88}" y="{tb}" width="154" height="0" fill="#42a5f5"/>'
+    g += pop(hap(290, 850, "≈ 90 mm", MAVI, "#fff", 54), A.get("doksan", 9999) + 8, 290, 850)
+    g += pop(hap(770, 1030, "4 mm", KIRMIZI, "#fff", 54), A.get("dortmm", 9999), 770, 1030)
+    g += pop(T(770, 800, "🐪", 200) + hap(770, 900, "Devede kulak!", KOYU, "#FFD54F", 46), A.get("devede", 9999), 770, 800)
+    g += U + ss.rozet(1, 3, MAVI) + dv.baslik("4 TON ÇOK MU?", MAVI)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_dfgubre(p):
+    A = p.get("_a", {}); X, T0, H = 110, 520, 560; mm = H / 14
+    g = zemin_krem()
+    g += pop(f'<path d="M{X-34} {T0-40} H{X+194} L{X+160} {T0} V{T0+H} Q{X+160} {T0+H+26} {X+134} {T0+H+26} H{X+26} Q{X} {T0+H+26} {X} {T0+H} V{T0} Z" fill="#fff" stroke="{KOYU}" stroke-width="9" stroke-linejoin="round"/>'
+             f'<rect x="{X+7}" y="{T0+H+18-4*mm:.0f}" width="146" height="{4*mm:.0f}" fill="#42a5f5"/>' + "".join(f'<path d="M{X+160} {T0+H-m*mm:.0f} h-{44 if m%2==0 else 24}" stroke="{KOYU}" stroke-width="6"/>' + (T(X + 100, T0 + H - m * mm + 12, m, 34, KOYU, "end") if m % 2 == 0 and m else "") for m in range(0, 14)) + T(X + 80, 1170, "Dün gece", 40, "#6d5c3c"), 4, X + 80, 820)
+    g += pop(f'<path d="M{X+106} {T0+H-10*mm:.0f} H{X+206}" stroke="{YESIL}" stroke-width="12" stroke-linecap="round"/>', A.get("onmm", 9999), X + 80, T0 + H - 10 * mm)
+    g += pop(kutu(330, 500, 690, 180, "#fff", KIRMIZI) + tik(410, 590, 46, False) + T(745, 575, "4 mm üreyi toprağa", 48) + T(745, 638, "indirmeye YETMEZ", 50, KIRMIZI), A.get("yetmez", 9999), 675, 590)
+    g += pop(kutu(330, 710, 690, 130, "#fff", YESIL) + T(410, 798, "📅", 62) + T(480, 794, "15 Ocak geçsin", 54, KOYU, "start"), A.get("onbes", 9999), 675, 775)
+    g += pop(kutu(330, 870, 690, 130, "#fff", YESIL) + T(410, 958, "🌧️", 62) + T(480, 954, "10 mm'lik yağmur gelsin", 41, KOYU, "start"), A.get("onmm", 9999), 675, 935)
+    g += pop(kutu(330, 1030, 690, 200, YESIL, ALTIN) + "".join(f'<g transform="translate({410+k*92} 1212) scale(.56)">{cuval(0, 0, 1.0, "ÜRE")}</g>' for k in range(2)) + T(780, 1112, "Kalan torbalar", 50, "#fff") + T(780, 1178, "o zaman!", 54, "#FFD54F"), A.get("kalan", 9999), 675, 1130)
+    g += U + ss.rozet(2, 3, YESIL) + dv.baslik("2. GÜBRE", YESIL)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def basak(x, y, h_, evre, s=1.0):
+    """evre 1: sapa kalkma (boğumlu, başaksız) 2: başak kından çıkıyor 3: dolu yeşil başak."""
+    g = f'<path d="M0 0 V{-h_}" stroke="#7cb342" stroke-width="13" stroke-linecap="round"/>' + "".join(f'<circle cy="{-h_*o:.0f}" r="10" fill="#558b2f"/><path d="M0 {-h_*o:.0f} q{sg*50} -34 {sg*84} {10}" stroke="#689f38" stroke-width="11" fill="none" stroke-linecap="round"/>' for o, sg in ((.28, 1), (.55, -1), (.8, 1)))
+    if evre == 1: g += f'<path d="M0 {-h_} q-14 -40 -34 -58 M0 {-h_} q14 -40 34 -58" stroke="#7cb342" stroke-width="10" fill="none" stroke-linecap="round"/>'
+    n = {1: 0, 2: 3, 3: 6}[evre]
+    for k in range(n):
+        yy = -h_ - 6 - k * 24
+        g += "".join(f'<ellipse cx="{sg*13}" cy="{yy}" rx="11" ry="17" fill="#9ccc65" stroke="#558b2f" stroke-width="3" transform="rotate({sg*24} {sg*13} {yy})"/><path d="M{sg*18} {yy-12} l{sg*16} -38" stroke="#8bc34a" stroke-width="3.5"/>' for sg in (-1, 1))
+    if n: g += f'<ellipse cy="{-h_-6-n*24}" rx="9" ry="17" fill="#9ccc65" stroke="#558b2f" stroke-width="3"/>'
+    return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def s_dfbugday(p):
+    A = p.get("_a", {})
+    g = zemin_krem() + pop(hap(540, 486, "🔬 Adana İl Tarım Müdürlüğü", MAVI, "#fff", 38), A.get("bugday", 9999), 540, 486)
+    for cx, k, no, a1, a2, ev, hh in ((205, "sapa", "1", "Sapa", "kalkarken", 1, 170), (540, "basak", "2", "Başak-", "lanırken", 2, 230), (875, "sut", "3", "Süt", "olumunda", 3, 230)):
+        g += pop(kutu(cx - 155, 545, 310, 530, "#fff", "#b8860b") + f'<rect x="{cx-140}" y="560" width="280" height="350" rx="20" fill="#dcecf6"/>' + toprak(cx - 140, 890, 280, 50, "#7a5233", 0) + "".join(basak(cx + dx, 896, hh, ev, .8) for dx in (-72, 0, 72)) + T(cx, 1058 - 30, "?", 90, "#d8c79c"), 4, cx, 800)
+        g += pop(f'<rect x="{cx-140}" y="945" width="280" height="118" rx="16" fill="#fff"/>' + T(cx, 995, a1, 44, KOYU) + T(cx, 1045, a2, 44, KOYU) + damla(cx + 108, 610, .8), A.get(k, 9999), cx, 1000)
+    g += pop(f'<rect x="385" y="545" width="310" height="530" rx="32" fill="none" stroke="{KIRMIZI}" stroke-width="16"/>', A.get("basaklanmanin", 9999), 540, 800)
+    g += pop(kutu(80, 1105, 920, 130, KOYU, ALTIN) + T(540, 1160, "Suyun azsa TEK sulama:", 44, "#fff"), A.get("suyun", 9999), 540, 1165)
+    g += pop(T(540, 1214, "başaklanmanın başında", 46, "#FFD54F"), A.get("basaklanmanin", 9999), 540, 1200)
+    g += U + ss.rozet(3, 3, "#b8860b") + dv.baslik("3. BUĞDAY NE ZAMAN SU İSTER?", "#8a6100", fs=46)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def agac(x, y, s=1.0):
+    return f'<g transform="translate({x} {y}) scale({s})"><rect x="-22" y="-190" width="44" height="190" fill="#795548"/><g fill="#558b2f"><circle cx="-70" cy="-230" r="84"/><circle cx="66" cy="-236" r="88"/><circle cx="0" cy="-310" r="96"/></g><g fill="#7cb342" opacity=".6"><circle cx="-34" cy="-320" r="40"/><circle cx="60" cy="-270" r="34"/></g></g>'
+
+
+def s_dfyer(p):
+    A = p.get("_a", {})
+    g = zemin_krem()
+    def kart(cx, w, y, hh, c, ic, ad, ok, t, cid):
+        return pop(f'<defs><clipPath id="{cid}"><rect x="{cx-w/2+14}" y="{y+14}" width="{w-28}" height="{hh-104}" rx="18"/></clipPath></defs>' + kutu(cx - w / 2, y, w, hh, "#fff", c) + f'<g clip-path="url(#{cid})"><rect x="{cx-w/2}" y="{y}" width="{w}" height="{hh}" fill="#cfe6f4"/>{ic}</g>' + T(cx, y + hh - 32, ad, 44, c) + tik(cx + w / 2 - 50, y + 54, 38, ok), t, cx, y + hh / 2)
+    yb = 830
+    g += kart(540, 940, 450, 460, YESIL, yagmur(90, 990, 470, yb - 20, 26) + toprak(60, yb - 20, 960, 120, "#7a5233", 0) + "".join(bas(110 + k * 108, yb - 14, .8) for k in range(9)) + olcer(540, yb, .95, .3, 110), "AÇIK YERE", True, 4, "dfy1")
+    g += kart(300, 460, 940, 300, KIRMIZI, toprak(60, 1120, 480, 60, "#7a5233", 0) + agac(330, 1130, .62) + olcer(210, 1128, .42, .1, 60), "Ağaç altı", False, A.get("agac", 9999), "dfy2")
+    g += kart(780, 460, 940, 300, KIRMIZI, toprak(540, 1120, 480, 60, "#7a5233", 0) + '<rect x="800" y="1030" width="230" height="100" fill="#ffe0b2" stroke="#6d4322" stroke-width="5"/><path d="M730 1040 L900 950 L1070 1040 Z" fill="#c62828" stroke="#7f1414" stroke-width="6"/>' + olcer(752, 1128, .3, .9, 60), "Dam altı", False, A.get("dam", 9999), "dfy3")
+    g += U + dv.baslik("ÖLÇERİ NEREYE KOYMALI?", YESIL, fs=50)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def kapak_olcen(p):
+    g = _kz("ko37", "#3d1503", "#a8480c", "#ef9b3d") + bulut(200, 760, 1.2, "#fbe3cf") + bulut(560, 730, 1.0, "#f6d2b3") + yagmur(60, 660, 830, 1330, 22).replace("#42a5f5", "#e3f2fd")
+    g += toprak(-10, 1440, 1100, 500, "#4a2a18", 0) + "".join(bas(60 + k * 118, 1452, 1.15) for k in range(9))
+    g += olcer(370, 1460, 1.95, .3, 60) + f'<circle cx="370" cy="1060" r="74" fill="{ALTIN}" stroke="#fff" stroke-width="9"/>' + T(370, 1100, "?", 112, KIRMIZI)
+    return g + dv.kisi(850, 2000, .97, "kasketli", "bel", "mutlu", "kisi-dayi") + defter(850, 1500, .62, None, -5)
+
+
+dv.KAPAK_GORSEL["olcen"] = kapak_olcen
+S37 = {"dfsohbet": s_dfsohbet, "dfolcer": s_dfolcer, "dfton": s_dfton, "dfocak": s_dfocak, "dfgubre": s_dfgubre, "dfbugday": s_dfbugday, "dfyer": s_dfyer}
+dv.SAHNELER.update(S37)
+dv.ANIM_EK.update({
+    "dfolcer": A_(yagis="yağış", yedide="yedide", meteor="meteoroloji"),
+    "dfton": A_(mm="milimetre", ton="ton", dun="dün", dort="dört", dustu="düşmüş"),
+    "dfocak": A_(deniz="denizli", doksan="doksan", dortmm="dört", devede="devede"),
+    "dfgubre": A_(yetmez="yetmez", onbes="on", onmm=("on", -1), kalan="kalan"),
+    "dfbugday": A_(bugday="buğday", sapa="sapa", basak="başaklanırken", sut="süt", suyun="suyun", basaklanmanin="başaklanmanın"),
+    "dfyer": A_(acik="açık", agac="ağacın", dam="damın"),
+})
+dv.JS_EK += r"""
+SAHNE.dfsohbet=(el,t)=>{ SAHNE.tepki(el,t); poplar(el,t); };
+['dfolcer','dfton','dfocak','dfgubre','dfbugday','dfyer'].forEach(k=>{ SAHNE[k]=(el,t)=>{ bslk(el,t); nHep(el,t); }; });
+"""

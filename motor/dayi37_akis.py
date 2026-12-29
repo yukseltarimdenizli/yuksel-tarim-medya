@@ -1,0 +1,26 @@
+F='/home/claude/yuksel-tarim-medya/dayi_ses/37/foto/'
+akis=[
+ ("dfsohbet","u",[0],{"yagmur":True,"usta":"mutlu","ustapoz":"basparmak","balon":["Gece epey yağdı,","[tarla doymuştur!] 🌧️"],"kanca":"Hasan Dayı bu sefer ölçtü 👇"}),
+ ("dfsohbet","d",[0],{"yagmur":True,"usta":"mutlu","balon":["Epey değil evladım,","[4 milimetre!] ☝️"]}),
+ ("dfsohbet","u",[1],{"yagmur":True,"usta":"endise","balon":["4 milimetre mi?","[Nereden] biliyorsun? 😳"]}),
+ ("dfolcer","d",[1,2],{}),
+ ("dfsohbet","u",[2],{"defter":True,"usta":"mutlu","balon":["Dayı, sen","[araştırma] mı yaptın? 😮"]}),
+ ("dfton","d",[3,4],{}),
+ ("dfsohbet","u",[3],{"defter":True,"usta":"mutlu","ustapoz":"basparmak","balon":["4 ton iyi su","[Dayı!] 👍"]}),
+ ("dfocak","d",[5,6],{}),
+ ("dfsohbet","u",[4],{"defter":True,"usta":"mutlu","ustapoz":"basparmak","balon":["Vay be!","[Hesabı da] yapmış! 👏"]}),
+ ("dfgubre","d",[7,8],{}),
+ ("dfsohbet","u",[5,6],{"defter":True,"usta":"mutlu","ustapoz":"basparmak","balon":["Bugün ben","[senden] öğrendim! 🙌"]}),
+ ("dfsohbet","d",[9],{"defter":True,"usta":"mutlu","balon":["Dede bilgisi + [ölçü]","= daha iyi! 📒"]}),
+ ("ckaydet","u",[7],{}),
+ ("dfbugday","u",[8,9,10],{}),
+ ("dfsohbet","d",[10],{"defter":True,"usta":"mutlu","balon":["Dur dur,","[yazıyorum!] ✍️"]}),
+ ("dfyer","u",[11],{}),
+ ("tepki","d",[11],{"balon":["Oluğun suyunu","[yağmur] sandım! 😂"]}),
+ ("mmarka","u",[12],{"baslik":"HUBUBAT EKİM MİBZERLERİ","baslik_fs":50,"alt":"12 · 14 · 16 · 18 · 20 · 22'lik","tek":True,"k_kelime":"hububat",
+   "buyuk":[F+"m1.jpg","158.000 TL'den başlayan fiyatlarla",""],"perk":"🏦 5 yıl kredi · 💳 Taksit · 🔄 Takas",
+   "slaytlar":[[F+"m1.jpg","","slice",0],[F+"m2.jpg","","slice","hububat"],[F+"m3.jpg","BAŞLAYAN FİYATLARLA","slice","yüz"]]}),
+ ("mimza","u",[13],{}),
+ ("mkapanis","d",[12,13],{"soru1":"Sizin oraya son yağmurda","soru2":"kaç milimetre düştü?"}),
+]
+KAPAK={"ust":"DAYI SORUYOR #37","gorsel":"olcen","baslik":"Yağdı sandın,<br>[yetti mi?]","fs":112,"alt":"Hasan Dayı<br>bu sefer ölçtü 👇","alt_css":"left:40px;transform:none;top:1500px;text-align:left;white-space:nowrap;font-size:44px;line-height:1.15","sure":0.2}
