@@ -1,4 +1,4 @@
-# #37 Cum 08.01.2027 18:00 – Yağmur defteri (GENİŞLETİLMİŞ TASLAK, kullanıcı onayı bekliyor)
+# #37 Cum 08.01.2027 18:00 – Yağmur defteri (METİN ONAYLANDI 29.12.2026)
 Konsept: Dayı araştırmış, Usta şaşırır. Kapak: "Yağdı sandın,<br>[yetti mi?]" / alt: "Hasan Dayı bu sefer ölçtü"
 
 USTA: Dayı gözün aydın; dün gece epey yağdı, tarla suya doymuştur!

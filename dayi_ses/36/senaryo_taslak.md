@@ -1,4 +1,4 @@
-# #36 Per 07.01.2027 18:00 – Üst gübre / üre ne zaman atılır (TASLAK, kullanıcı onayı bekliyor)
+# #36 Per 07.01.2027 18:00 – Üst gübre / üre ne zaman atılır (METİN ONAYLANDI 29.12.2026)
 Kapak: "Attığın gübre<br>[havaya mı uçuyor?]" / alt: "Torbanın parası nereye gidiyor?"
 
 DAYI: Ahmet Usta, üreyi attım, hava da mis gibi güneşli! Buğday şimdi bayram eder, değil mi evladım?
