@@ -1,0 +1,25 @@
+F='/home/claude/yuksel-tarim-medya/dayi_ses/36/foto/'
+akis=[
+ ("hacilis","d",[0],{"konu":"ure","balon":["Üreyi attım; buğday","[bayram eder!] 🎉"],"kanca":"Torbanın parası nereye gidiyor? 👇"}),
+ ("hsoru","u",[0],{"ust":"Bayramı bulutlar eder! ☁️","ustfs":54,"ikon":[],"hap":"","ka":"bayramı","kb":"bulutlar"}),
+ ("otepki","d",[1],{"ifade":"endise","balon":["Ben gübreyi","[buluta] mı attım? 😳"]}),
+ ("gbuc","u",[1],{}),
+ ("hsoru","u",[2],{"ust":"Dört şeye bakacaksın","ustfs":56,"ikon":[("📅","Takvim"),("🌧️","Yağmur"),("🌡️","Sıcaklık"),("❄️","Toprak")],"hap":"Dördüncüsünde gübre dereye gidiyor 👀","ka":"dört","kb":"dördüncüsünde"}),
+ ("gbtakvim","u",[3,4,5,6],{}),
+ ("tepki","d",[2],{"balon":["Yılbaşı hediyesi","[diye atmıştım!] 😂"]}),
+ ("gbyagmur","u",[7,8,9],{}),
+ ("otepki","d",[3],{"ifade":"endise","balon":["Torbanın parası","[rüzgâra] gitmiş! 💸"]}),
+ ("gbmm","u",[10],{}),
+ ("gbsicak","u",[11,12,13],{}),
+ ("ckaydet","u",[14],{}),
+ ("gbdon","u",[15,16],{}),
+ ("tepki","d",[4],{"balon":["Beyaz üstüne beyaz,","[belli olmazdı!] 😂"]}),
+ ("gbozet","u",[17,18],{}),
+ ("mmarka","u",[19],{"baslik":"KATI GÜBRE RÖMORKLARI","baslik_fs":54,"alt":"Ahır gübresini tarlaya dağıtır 🚜","tek":True,"k_kelime":"katı",
+   "buyuk":[F+"k6a.jpg","Katı Gübre Dağıtma Römorku",""],"perk":"🏦 5 yıl kredi · 💳 Taksit · 🔄 Takas",
+   "slaytlar":[[F+"k10b.jpg","","slice",0],[F+"k6a.jpg","6 M³ · 435.000 TL","slice","altı"],[F+"k10a.jpg","10 TON · 625.000 TL","slice","on"]]}),
+ ("mimza","u",[20],{}),
+ ("tepki","d",[5],{"balon":["O iş bende! Yarın","[defterimi] getiriyorum 📒"]}),
+ ("mkapanis","d",[6],{"soru1":"Gübreyi neye bakıp atıyorsunuz:","soru2":"takvime mi, buluta mı?"}),
+]
+KAPAK={"ust":"DAYI SORUYOR #36","gorsel":"ucan","baslik":"Attığın gübre<br>[havaya mı uçuyor?]","fs":92,"alt":"Torbanın parası<br>nereye gidiyor? 👇","alt_css":"left:40px;transform:none;top:1500px;text-align:left;white-space:nowrap;font-size:44px;line-height:1.15","sure":0.2}
