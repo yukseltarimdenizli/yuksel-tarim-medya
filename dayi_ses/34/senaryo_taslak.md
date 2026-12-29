@@ -8,8 +8,8 @@ USTA: Sen çayını içmişsin de, ot ilacını içememiş Dayı!
 USTA: Dört şeye bakacaksın; dördüncüsü yönetmelikte yazıyor, çoğu kişi bilmiyor.
 USTA: Birincisi, serinlik. Aydın'da üniversite, haziranda aynı ilacı aynı dozda denemiş. Serinde atılınca sirken otunda etki yüzde doksan sekiz; sıcakta atılınca yüzde otuz üçe kadar düşmüş!
 DAYI: Aynı ilaç, aynı para; biri ölmüş, öbürü bana gülmüş!
-USTA: Çünkü yirmi beş derecenin üstünde, kuru havada damla küçülür; ota varmadan uçar gider.
-USTA: İkincisi, rüzgâr. Saniyede üç metreyi geçince ilaç atılmaz. İnce dallar durmadan sallanıyorsa makineyi hiç çalıştırma.
+USTA: Çünkü sıcak ve kuru havada damla küçülür; ota varmadan uçar gider.
+USTA: İkincisi, rüzgâr. İlaç sakin havada atılır. İnce dallar durmadan sallanıyorsa makineyi hiç çalıştırma.
 USTA: Bu videoyu kaydet, ilaçlamadan önce bir daha bak.
 USTA: Üçüncüsü, yağmur ve soğuk. Ot ilacından sonraki altı saatte yağmur gelirse etkisi düşebilir. Don varken de atma; ilacın etiketi ne diyorsa o.
 USTA: Dördüncüsü, arı. Yönetmelik açık: ilaçlama akşamüzeri, arı uçmazken yapılır. On gün önceden de muhtara ve ilçe tarıma haber verilir.
@@ -22,7 +22,7 @@ DAYI: Desene önce ilaç değil, çay saatiymiş! Siz ilacı günün hangi saati
 Kaynaklar (asıl sayfadan okundu, 29.12.2026):
 - Kır & Doğan 2010, ADÜ Ziraat Fak. Dergisi 7(2):57-64, dergipark article 278206. Foramsulfuron (mısır ot ilacı), SAKSI denemesi. Sirken, II. deneme (20-21 Haziran 2006), tam doz: 06.00 %98, 10.00 %86, 14.00 %52, 18.00 %33, 21.00 %69 (biyokütle azalması). III. denemede (ağustos, serin sabah/nemli) sirkende saat farkı yok; yani sebep sıcak + kuru hava.
 - Arıcılık Yönetmeliği, RG 23.05.2024 / 32554, madde 30/1-b (on gün önce bilgi) ve 30/1-g (akşamüzeri, arı uçmazken).
-- Rüzgâr 3 m/s, 25 °C, nem %45: Aydınlık 07.11.2026 C. Çakır yazısı, Bakanlığın "Kimyasal Mücadele" kitabına dayanıyor. YAYINDAN ÖNCE kitabın aslından doğrula.
+- 3 m/s ve 25 °C rakamlarının resmî aslı bulunamadı (yalnız köşe yazısı), metinden ÇIKARILDI (29.12). Bakanlık deneme metotları: sakin havada, 4 m/s üstünde ilaçlama yapılmaz; Konya İl Tarım: rüzgârsız, aşırı sıcak olmayan hava. BKÜ Uygulama Yönetmeliği RG 13.12.2025/33106 m.13: arıcı ve muhtarlık ilaçlamadan önce bilgilendirilir.
 - Rutgers Üni.: ot ilacından sonra 6 saat içinde yağmur etkiyi azaltabilir; gece 4 °C / gündüz 13 °C altında uygulamadan kaçın.
 - Konya İl Tarım broşürü: rüzgâr sabah erken ve gün batımına yakın en az.
 Düzeltme (kullanıcı 29.12.2026): 1. madde "sabah 6 iyi", 5. madde "akşamüzeri" deyince çelişiyordu. Videoda denemenin SAATLERİ söylenmez, serin/sıcak denir; tek cevap: güneş batarken, serin, rüzgârsız, arı uçmazken.

@@ -10,7 +10,7 @@ DAYI: Yaptım tabii! Birincisi, bir milimetre yağmur, dönüme bir ton su demek
 USTA: Dört ton iyi su Dayı!
 DAYI: Kulağa öyle geliyor evladım! Denizli'ye ocakta ortalama seksen altı milimetre düşer. Dört milimetre, devede kulak!
 USTA: Vay be! Hesabı da yapmış!
-DAYI: İkincisi, gübre. Dört milimetre üreyi toprağa indirmeye yetmez; onu da dün senden öğrendim. Kalan torbaları on milimetrelik yağmur kapıya gelince atacağım!
+DAYI: İkincisi, gübre. Dört milimetre üreyi toprağa indirmeye yetmez; onu da dün senden öğrendim. On beş ocak geçsin, on milimetrelik yağmur kapıya gelince kalan torbaları atacağım!
 USTA: Oo Dayı! Sen artık araştırıp doğru yolu kendin buluyorsun. Bugün ben senden öğrendim!
 DAYI: Dedemden kalan bilgi iyi evladım; yanına bir de ölçü koyunca daha iyi!
 USTA: Bu videoyu kaydet, sen de bir defter aç.
