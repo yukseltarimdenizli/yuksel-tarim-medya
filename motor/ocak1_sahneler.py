@@ -1,5 +1,6 @@
 """Dayı Soruyor #33-#37 (04-08.01.2027).
 #33 Çıplak / örtülü tarla: otdamla, otdeneme, otortu, otkurak, otyap  kapak: kacan (petrol)
+#34 İlaçlama saati: ilserin, ildamla, ilruzgar, ilyagmur, ilari, ilozet, ilaksam  kapak: gulenot (bordo)
 Kaynaklar dayi_ses/<N>/senaryo_taslak.md içinde. Sahne içeriği y <= 1270.
 """
 import math, random
@@ -195,4 +196,201 @@ function oHep(el,t){
 }
 SAHNE.otepki=SAHNE.tepki;
 ['otdamla','otdeneme','otortu','otkurak','otyap'].forEach(k=>{ SAHNE[k]=(el,t)=>{ bslk(el,t); oHep(el,t); }; });
+"""
+
+
+# ================================================================ #34 İlaçlama saati
+def misir(x, y, hh=300, s=1.0):
+    yap = "".join(f'<path d="M0 {-hh*o:.0f} q{yon*70} {-60} {yon*124} {14}" stroke="#558b2f" stroke-width="15" fill="none" stroke-linecap="round"/>' for o, yon in ((.22, -1), (.34, 1), (.5, -1), (.62, 1), (.76, -1)))
+    koc = f'<g transform="translate(20 {-hh*.52:.0f}) rotate(18)"><ellipse rx="19" ry="46" fill="#fbc02d" stroke="#c79100" stroke-width="3"/><path d="M-19 14 Q0 60 19 14 L14 54 H-14 Z" fill="#7cb342"/></g>'
+    return f'<g transform="translate({x} {y}) scale({s})"><path d="M0 0 V{-hh}" stroke="#689f38" stroke-width="16" stroke-linecap="round"/>{yap}{koc}<path d="M0 {-hh} l-22 -44 M0 {-hh} l0 -56 M0 {-hh} l22 -44" stroke="#d4a94a" stroke-width="7" stroke-linecap="round"/></g>'
+
+
+def ot(x, y, s=1.0, olu=False, yuz=None):
+    """Sirken benzeri geniş yapraklı ot. olu: kurumuş, eğik. yuz: 'gulen' | None"""
+    c, c2, sp = ("#a1887f", "#8d6e63", "#795548") if olu else ("#66a03f", "#4c7f2b", "#4c7f2b")
+    yp = lambda a, L, b=1.0: f'<g transform="rotate({a})"><path d="M0 0 C{-40*b} {-L*.35:.0f} {-34*b} {-L*.72:.0f} 0 {-L} C{34*b} {-L*.72:.0f} {40*b} {-L*.35:.0f} 0 0 Z" fill="{c}" stroke="{c2}" stroke-width="4"/><path d="M0 -8 V{-L+16}" stroke="{c2}" stroke-width="4"/></g>'
+    if olu:
+        gov = f'<path d="M0 0 Q6 -70 60 -104" stroke="{sp}" stroke-width="13" fill="none" stroke-linecap="round"/><g transform="translate(14 -58)">{yp(150, 74)}{yp(-128, 66)}</g><g transform="translate(60 -104)">{yp(118, 78)}{yp(162, 70)}{yp(78, 58)}</g>'
+        return f'<g transform="translate({x} {y}) scale({s})">{gov}</g>'
+    gov = f'<path d="M0 0 V-170" stroke="{sp}" stroke-width="15" stroke-linecap="round"/><g transform="translate(0 -46)">{yp(-72, 96)}{yp(72, 96)}</g><g transform="translate(0 -104)">{yp(-54, 104)}{yp(54, 104)}</g><g transform="translate(0 -160)">{yp(-26, 100)}{yp(26, 100)}{yp(0, 116)}</g>'
+    if yuz:
+        gov += '<g transform="translate(0 -196)"><circle cx="-19" r="13" fill="#fff"/><circle cx="19" r="13" fill="#fff"/><circle cx="-16" cy="2" r="6" fill="#1b1b1b"/><circle cx="22" cy="2" r="6" fill="#1b1b1b"/><path d="M-26 20 Q0 56 26 20 Z" fill="#7f1414" stroke="#fff" stroke-width="4"/></g>'
+    return f'<g transform="translate({x} {y}) scale({s})">{gov}</g>'
+
+
+def ari(x, y, s=1.0, i=0):
+    return (f'<g class="ilari" data-x="{x}" data-y="{y}" data-s="{s}" data-i="{i}" transform="translate({x} {y}) scale({s})"><ellipse class="ilkan" cx="-6" cy="-26" rx="15" ry="26" fill="#e3f2fd" opacity=".9" stroke="#90a4ae" stroke-width="2" transform="rotate(-24 -6 -10)"/>'
+            '<ellipse cx="0" cy="0" rx="34" ry="22" fill="#ffca28" stroke="#5d4037" stroke-width="3"/><path d="M-12 -20 V20 M4 -22 V22" stroke="#3e2723" stroke-width="9"/><circle cx="32" cy="-4" r="15" fill="#3e2723"/><circle cx="37" cy="-8" r="4" fill="#fff"/></g>')
+
+
+def kovan(x, y, s=1.0):
+    return (f'<g transform="translate({x} {y}) scale({s})"><rect x="-84" y="-20" width="20" height="26" fill="#5d4037"/><rect x="64" y="-20" width="20" height="26" fill="#5d4037"/><rect x="-96" y="-120" width="192" height="104" rx="8" fill="#ffe082" stroke="#b28704" stroke-width="6"/>'
+            '<rect x="-96" y="-206" width="192" height="84" rx="8" fill="#fff3c4" stroke="#b28704" stroke-width="6"/><rect x="-110" y="-230" width="220" height="28" rx="8" fill="#90a4ae" stroke="#546e7a" stroke-width="5"/><rect x="-46" y="-42" width="92" height="16" rx="8" fill="#3e2723"/><path d="M-60 -14 H60" stroke="#b28704" stroke-width="10"/></g>')
+
+
+def saatkadran(x, y, r, saat, renk="#fff", cls=""):
+    """saat: ondalık (12 = öğle). cls verilirse akrep/yelkovan döner."""
+    a, b = saat % 12 * 30, (saat % 1) * 360
+    return (f'<g transform="translate({x} {y})"><circle r="{r}" fill="{renk}" stroke="{KOYU}" stroke-width="{r*.09:.0f}" filter="url(#golge)"/>' + "".join(f'<rect x="{-r*.03:.1f}" y="{-r*.86:.0f}" width="{r*.06:.1f}" height="{r*(.2 if k%3==0 else .11):.0f}" fill="{KOYU}" transform="rotate({k*30})"/>' for k in range(12))
+            + f'<g class="{cls}" data-hz=".5"><rect x="{-r*.05:.1f}" y="{-r*.52:.0f}" width="{r*.1:.1f}" height="{r*.56:.0f}" rx="6" fill="{KOYU}" transform="rotate({a:.0f})"/></g><g class="{cls}" data-hz="6"><rect x="{-r*.035:.1f}" y="{-r*.76:.0f}" width="{r*.07:.1f}" height="{r*.8:.0f}" rx="5" fill="{KIRMIZI}" transform="rotate({b:.0f})"/></g><circle r="{r*.09:.0f}" fill="{ALTIN}"/></g>')
+
+
+def konu_misir():
+    g = '<path d="M430 1190 L1090 1165 V1500 H430 Z" fill="#7a5233"/>'
+    return g + "".join(misir(x, 1196, 400, .86) for x in (560, 790, 1010)) + "".join(f'<g class="sallan2x">{ot(x, 1216, sc, False, yz)}</g>' for x, sc, yz in ((672, 1.12, "gulen"), (902, .92, None)))
+
+
+def konu_ogle():
+    # tepede güneş, masada çay
+    g = '<circle cx="800" cy="690" r="150" fill="#ffb300" opacity=".25"/><circle cx="800" cy="690" r="104" fill="#ffb300"/>' + "".join(f'<path d="M800 556 V516" stroke="#ffb300" stroke-width="16" stroke-linecap="round" transform="rotate({k*30} 800 690)"/>' for k in range(12))
+    g += '<ellipse cx="790" cy="1100" rx="215" ry="42" fill="#a1662f" stroke="#6d4322" stroke-width="7"/><path d="M790 1136 V1290 M700 1296 H880" stroke="#6d4322" stroke-width="24" stroke-linecap="round"/>'
+    cay = '<ellipse cx="0" cy="4" rx="58" ry="15" fill="#fff" stroke="#b71c1c" stroke-width="5"/><path d="M-34 -104 C-30 -66 -20 -60 -24 -36 C-28 -14 -30 -6 -22 0 H22 C30 -6 28 -14 24 -36 C20 -60 30 -66 34 -104 Z" fill="#c0392b" opacity=".92" stroke="#fff" stroke-width="5"/><ellipse cy="-104" rx="34" ry="9" fill="#e57373" stroke="#fff" stroke-width="4"/>'
+    return g + f'<g transform="translate(730 1090) scale(1.15)">{cay}</g><g transform="translate(880 1096)"><ellipse rx="66" ry="17" fill="#fff" stroke="#90a4ae" stroke-width="5"/><path d="M-40 -6 q40 -44 80 0 Z" fill="#e6b84a"/></g>' + '<g class="buharx">' + "".join(f'<path d="M{716+k*16} 950 q12 -22 0 -44 t0 -40" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"/>' for k in range(3)) + '</g>'
+
+
+h.KONU.update({"misir": konu_misir, "ogle": konu_ogle})
+
+
+def s_ilsaat(p):
+    A = p.get("_a", {})
+    g = arka.manzara() + dv.kisi(170, 1960, .92, "kasketli", "bel", "endise", "kisi-dayi") + dv.kisi(905, 1980, .98, "genc", "isaret", "mutlu", "kisi-usta") + U
+    g += pop(kutu(90, 380, 900, 130, "#fff", YESIL, 65) + T(540, 466, "İlacı saat kaçta attın?", 58, YESIL), 5, 540, 445) + saatkadran(540, 760, 190, 0, "#fff", "hdonx")
+    return g, (540, 900, 1.0, 1.05)
+
+
+def s_ilserin(p):
+    A = p.get("_a", {})
+    g = zemin_krem()
+    for cx, c1, c2, ad, c in ((285, "#cfe3f5", "#e8f3fb", "🌙 SERİN", MAVI), (795, "#ffd49a", "#fff0cf", "🔥 SICAK", KIRMIZI)):
+        gun = f'<circle cx="{cx-120}" cy="640" r="42" fill="#fff59d"/><circle cx="{cx-102}" cy="628" r="38" fill="{c1}"/>' if c == MAVI else f'<circle cx="{cx-120}" cy="640" r="48" fill="#ff8f00"/><circle cx="{cx-120}" cy="640" r="70" fill="#ff8f00" opacity=".25"/>'
+        g += pop(kutu(cx - 215, 470, 430, 560, "#fff", c) + f'<rect x="{cx-195}" y="570" width="390" height="270" fill="{c1}"/>' + gun + toprak(cx - 195, 840, 390, 60, "#8a5e3a", 0) + T(cx, 546, ad, 50, c), 4, cx, 750)
+        # canlı ot, sonuç gelince sağda canlı kalır / solda kurur
+        t = A.get("serinde" if c == MAVI else "sicakta", 9999)
+        g += f'<g class="ilsol" data-t="{t}">' + "".join(ot(cx + dx, 846, .82) for dx in (-20, 110)) + '</g>'
+        g += f'<g class="hgor" data-t="{t}" opacity="0">' + ("".join(ot(cx + dx, 846, .82, True) for dx in (-40, 90)) if c == MAVI else "".join(ot(cx + dx, 846, .82, False, "gulen") for dx in (-20, 110))) + '</g>'
+        g += pop(T(cx, 988, "%98 etki" if c == MAVI else "%33 etki", 74, YESIL if c == MAVI else KIRMIZI), A.get("yuz98" if c == MAVI else "yuz33", 9999), cx, 965)
+    g += pop(hap(540, 1092, "🔬 Aydın · Adnan Menderes Üni. · Haziran", MAVI, "#fff", 34), A.get("aydin", 9999), 540, 1092)
+    g += pop(hap(540, 1186, "Aynı ilaç · aynı doz · sirken otu", KOYU, "#FFD54F", 42), A.get("ayni", 9999), 540, 1186)
+    g += U + ss.rozet(1, 4, MAVI) + dv.baslik("1. SERİNLİK", MAVI)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_ildamla(p):
+    A = p.get("_a", {})
+    g = '<rect width="1080" height="1920" fill="#ffe3b0"/><circle cx="880" cy="560" r="86" fill="#ff8f00"/><circle cx="880" cy="560" r="124" fill="#ff8f00" opacity=".25"/>' + toprak(0, 1150, 1080, 770, "#a9794c", 0)
+    g += '<rect x="60" y="600" width="640" height="26" rx="13" fill="#37474f"/>' + "".join(f'<rect x="{150+k*220-12}" y="626" width="24" height="26" fill="#546e7a"/><path d="M{150+k*220-22} 652 h44 l-10 30 h-24 Z" fill="#ef6c00"/>' for k in range(3))
+    g += "".join(ot(150 + k * 220, 1158, 1.05, False, "gulen" if k == 1 else None) for k in range(3))
+    g += "".join(f'<g class="ilkuc" data-x="{150+k*220+(j-1)*46}" data-i="{k*3+j}">{damla(0, 0, .8, "#66bb6a")}</g>' for k in range(3) for j in range(3))
+    g += pop(kutu(735, 700, 300, 330, "#fff", KIRMIZI) + damla(810, 830, 1.35, "#66bb6a") + '<path d="M860 830 h44" stroke="#c62828" stroke-width="10"/><path d="M898 810 l28 20 l-28 20 Z" fill="#c62828"/>' + damla(968, 840, .6, "#66bb6a") + T(885, 948, "Damla", 44) + T(885, 1000, "küçülür", 48, KIRMIZI), A.get("kuculur", 9999), 885, 860)
+    g += pop(hap(540, 1220, "💨 Ota varmadan uçar gider", KIRMIZI, "#fff", 50), A.get("ucar", 9999), 540, 1220)
+    g += U + ss.rozet(1, 4, KIRMIZI) + dv.baslik("SICAK VE KURU HAVADA", KIRMIZI, fs=52)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def dal(x, y, s=1.0, cls=""):
+    yp = "".join(f'<ellipse cx="{60+k*44}" cy="{-22 if k%2 else 24}" rx="28" ry="13" fill="#558b2f" transform="rotate({-30 if k%2 else 30} {60+k*44} {-22 if k%2 else 24})"/>' for k in range(6))
+    return f'<g transform="translate({x} {y}) scale({s})"><g class="{cls}"><path d="M0 0 Q150 -16 320 10" stroke="#6d4c33" stroke-width="15" fill="none" stroke-linecap="round"/>{yp}</g></g>'
+
+
+def s_ilruzgar(p):
+    A = p.get("_a", {})
+    g = '<rect width="1080" height="1920" fill="#dbeaf3"/>' + arka._bulut(230, 560, .6) + '<path d="M0 1080 Q300 1050 1080 1090 V1920 H0 Z" fill="#7cb342"/>'
+    # sol: sakin, sağ: rüzgârlı
+    g += pop(kutu(65, 480, 450, 560, "#eef7fc", YESIL) + f'<rect x="100" y="610" width="22" height="400" fill="#6d4c33"/>' + dal(112, 650, .98) + dal(112, 780, .82) + tik(465, 540, 40, True) + T(290, 556, "SAKİN", 52, YESIL) + T(290, 976, "ilaç at", 50, YESIL), A.get("sakin", 9999), 290, 760)
+    ruz = "".join(f'<path class="ilruz" data-i="{k}" d="M0 0 q40 -20 90 0 t90 0" stroke="#78909c" stroke-width="8" fill="none" stroke-linecap="round"/>' for k in range(5))
+    g += ('<defs><clipPath id="ilrz"><rect x="575" y="590" width="430" height="350"/></clipPath></defs>' + pop(kutu(565, 480, 450, 560, "#fff3e9", KIRMIZI) + f'<g clip-path="url(#ilrz)">{ruz}</g><rect x="600" y="610" width="22" height="400" fill="#6d4c33"/>' + dal(612, 650, .98, "ilsal") + dal(612, 780, .82, "ilsal") + tik(965, 540, 40, False) + T(790, 556, "RÜZGÂRLI", 48, KIRMIZI) + T(790, 976, "hiç çalıştırma", 46, KIRMIZI), A.get("dallar", 9999), 790, 760))
+    g += pop(hap(540, 1130, "🌿 İnce dallar durmadan sallanıyorsa...", KOYU, "#FFD54F", 40), A.get("dallar", 9999) + 6, 540, 1130)
+    g += pop(hap(540, 1222, "🛑 Makineyi hiç çalıştırma!", KIRMIZI, "#fff", 48), A.get("calistir", 9999), 540, 1222)
+    g += U + ss.rozet(2, 4, YESIL) + dv.baslik("2. RÜZGÂR", YESIL)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_ilyagmur(p):
+    A = p.get("_a", {})
+    g = '<rect width="1080" height="1920" fill="#cddbe5"/>' + bulut(210, 530, 1.1) + bulut(560, 515, 1.35, "#607d8b") + bulut(890, 535, 1.15) + yagmur(80, 1010, 590, 1130, 24) + toprak(0, 1140, 1080, 780, "#7a5233", 0) + "".join(ot(120 + k * 210, 1148, .8) for k in range(5))
+    g += pop(kutu(90, 660, 900, 220, "#fff", MAVI) + saatkadran(215, 770, 84, 6, "#e3f2fd") + T(620, 748, "İlaçtan sonraki", 46) + T(620, 838, "6 SAAT", 88, MAVI), A.get("alti", 9999), 540, 770)
+    g += pop(hap(540, 936, "🌧️ Yağarsa etkisi düşebilir", KIRMIZI, "#fff", 46), A.get("dusebilir", 9999), 540, 936)
+    g += pop(kutu(80, 996, 450, 130, "#e1f5fe", "#0288d1") + T(305, 1078, "❄️ Donda atma", 48, "#01579b"), A.get("don", 9999), 305, 1060)
+    g += pop(kutu(550, 996, 450, 130, "#fffde7", "#b8860b") + T(775, 1078, "🏷️ Etikete uy", 48, "#8a6100"), A.get("etiket", 9999), 775, 1060)
+    g += U + ss.rozet(3, 4, "#0277bd") + dv.baslik("3. YAĞMUR VE SOĞUK", "#0277bd")
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_ilari(p):
+    A = p.get("_a", {})
+    g = '<defs><linearGradient id="ilgk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c6bc0"/><stop offset=".6" stop-color="#ffab91"/><stop offset="1" stop-color="#ffe0b2"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#ilgk)"/><circle cx="800" cy="820" r="92" fill="#ff7043"/>'
+    g += '<path d="M0 850 Q300 790 620 840 T1080 830 V1920 H0 Z" fill="#6b8e3a"/>' + "".join(f'<g transform="translate({40+k*78} {900+(k%3)*34})"><path d="M0 0 V44" stroke="#33691e" stroke-width="6"/>' + "".join(f'<circle cx="{round(14*math.cos(a*1.047))}" cy="{round(14*math.sin(a*1.047))}" r="10" fill="{["#fff","#f8bbd0","#fff176"][k%3]}"/>' for a in range(6)) + '<circle r="8" fill="#f9a825"/></g>' for k in range(14))
+    g += kovan(240, 880, 1.05) + "".join(ari(x, y, .95, i) for i, (x, y) in enumerate(((430, 660), (560, 740), (700, 640), (390, 780))))
+    g += pop(hap(540, 520, "📜 Arıcılık Yönetmeliği, madde 30", KOYU, "#FFD54F", 40), A.get("yonetmelik", 9999), 540, 520)
+    g += pop(kutu(80, 990, 450, 236, "#fff", "#e65100") + T(305, 1062, "🌅 Akşamüzeri", 50, "#e65100") + T(305, 1130, "arı uçmazken", 48) + T(305, 1194, "ilaçla", 46, YESIL), A.get("aksam", 9999), 305, 1108)
+    g += pop(kutu(550, 990, 450, 236, "#fff", MAVI) + T(775, 1062, "📢 10 gün önce", 50, MAVI) + T(775, 1130, "muhtara +", 46) + T(775, 1194, "ilçe tarıma haber", 44), A.get("on", 9999), 775, 1108)
+    g += U + ss.rozet(4, 4, "#e65100") + dv.baslik("4. ARI", "#e65100")
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_ilozet(p):
+    """Dayı cevabı toparlıyor."""
+    A = p.get("_a", {})
+    g = '<defs><linearGradient id="ilgo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3949ab"/><stop offset=".55" stop-color="#ff8a65"/><stop offset=".8" stop-color="#ffe0b2"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#ilgo)"/><circle cx="820" cy="1080" r="104" fill="#ff7043"/><path d="M0 1130 Q400 1080 1080 1130 V1920 H0 Z" fill="#6d4c33"/>'
+    g += "".join(f'<path d="M{540+(k-6)*30} 1120 L{540+(k-6)*260} 1920" stroke="#55381f" stroke-width="12"/>' for k in range(13))
+    g += dv.kisi(235, 1960, 1.22, "kasketli", "isaret", "mutlu", "kisi-dayi") + U
+    for i, (e, ad, k) in enumerate((("🌅", "Güneş inecek", "gunes"), ("🍃", "Hava serinleyecek", "hava"), ("🐝", "Arı kovana dönecek", "ari"))):
+        y = 420 + i * 160
+        g += pop(kutu(370, y, 640, 132, "#fff", YESIL, 40) + T(450, y + 90, e, 70) + T(520, y + 84, ad, 43, KOYU, "start"), A.get(k, 9999), 690, y + 66)
+    g += pop(hap(690, 930, "Ben o zaman çıkacağım! ✅", YESIL, "#fff", 44), A.get("zaman", 9999), 690, 930)
+    return g, (540, 900, 1.0, 1.03)
+
+
+def s_ilaksam(p):
+    """Gün batımında arkadan traktör + asılır pülverizatör, bom açık."""
+    from ilac_sahneler import pulv
+    A = p.get("_a", {})
+    g = '<defs><linearGradient id="ilga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#303f9f"/><stop offset=".6" stop-color="#ff8a65"/><stop offset="1" stop-color="#ffe0b2"/></linearGradient></defs><rect width="1080" height="1000" fill="url(#ilga)"/><circle cx="540" cy="800" r="150" fill="#ff7043"/><circle cx="540" cy="800" r="210" fill="#ff7043" opacity=".25"/>'
+    g += '<path d="M0 880 Q400 840 1080 880 V1920 H0 Z" fill="#5d7d33"/>' + "".join(f'<path d="M{540+(k-7)*34} 872 L{540+(k-7)*300} 1920" stroke="#46611f" stroke-width="14"/>' for k in range(15))
+    g += f'<g transform="translate(540 1130) scale(.98)">{h.trk_arka()}</g><g transform="translate(540 1110) scale(.72)">{pulv(.7, 9, 620)}</g>'
+    g += "".join(f'<path class="ilsp" data-i="{k}" d="M{540+(k-4)*104} 1088 l-34 96 h68 Z" fill="#e3f2fd" opacity=".5"/>' for k in range(9))
+    g += pop(hap(290, 420, "❌ İkindi sıcağı", KIRMIZI, "#fff", 38), A.get("ikindi", 9999), 300, 420) + pop(hap(775, 420, "✅ Güneş batarken", YESIL, "#fff", 38), A.get("gunes", 9999), 760, 420)
+    g += U + dv.baslik("YAZIN DOĞRU VAKİT", "#e65100", fs=56)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def kapak_gulenot(p):
+    g = _kz("ko34", "#2b0410", "#7d1230", "#b8405a") + '<circle cx="250" cy="850" r="120" fill="#ffb300" opacity=".22"/>'
+    g += toprak(-10, 1330, 1100, 600, "#4a2a18", 0) + '<path d="M0 1330 H1080" stroke="#7a4a2a" stroke-width="14"/>'
+    g += ot(400, 1345, 2.35, False, "gulen") + ot(655, 1345, .95)
+    # ilaç şişesi (devrilmiş, boş)
+    g += f'<g transform="translate(40 1286) rotate(84) scale(1.05)"><rect x="-52" y="-190" width="104" height="190" rx="18" fill="#fff" stroke="#90a4ae" stroke-width="7"/><rect x="-26" y="-226" width="52" height="40" rx="8" fill="#ef6c00"/><rect x="-52" y="-140" width="104" height="92" fill="#ffca28"/>' + T(0, -78, "İLAÇ", 38) + '</g>'
+    return g + dv.kisi(850, 2000, .97, "kasketli", "bel", "endise", "kisi-dayi")
+
+
+dv.KAPAK_GORSEL["gulenot"] = kapak_gulenot
+S34 = {"ilsaat": s_ilsaat, "ilserin": s_ilserin, "ildamla": s_ildamla, "ilruzgar": s_ilruzgar, "ilyagmur": s_ilyagmur, "ilari": s_ilari, "ilozet": s_ilozet, "ilaksam": s_ilaksam}
+dv.SAHNELER.update(S34)
+dv.ANIM_EK.update({
+    "ilserin": A_(aydin="aydında", ayni="aynı", serinde="serinde", yuz98="yüzde", sicakta="sıcakta", yuz33=("yüzde", 1)),
+    "ildamla": A_(kuculur="küçülür", ucar="ota"),
+    "ilruzgar": lambda p, kt, n: {"sakin": 6, "dallar": _n(p, "ince"), "calistir": _n(p, "makineyi")},
+    "ilyagmur": A_(alti="altı", dusebilir="etkisi", don="don", etiket="etiketi"),
+    "ilari": A_(yonetmelik="yönetmelik", aksam="akşamüzeri", on="on"),
+    "ilozet": A_(gunes="güneş", hava="hava", ari="arı", zaman="ben"),
+    "ilaksam": A_(ikindi="ikindi", gunes="güneş"),
+})
+dv.JS_EK += r"""
+function iHep(el,t){
+  $$('.ilari',el).forEach(c=>{ const i=+c.dataset.i,a=t*0.09+i*1.7; c.setAttribute('transform',`translate(${(+c.dataset.x+Math.sin(a)*46).toFixed(1)} ${(+c.dataset.y+Math.sin(a*2.1)*24).toFixed(1)}) scale(${(Math.cos(a)>=0?1:-1)*(+c.dataset.s)} ${c.dataset.s})`); });
+  $$('.ilkan',el).forEach((c,i)=>c.setAttribute('transform',`rotate(${-24+(t%2?16:-12)} -6 -10)`));
+  $$('.ilsol',el).forEach(c=>c.setAttribute('opacity',Math.max(0,Math.min(1,1-(t-(+c.dataset.t))/8)).toFixed(2)));
+  $$('.ilkuc',el).forEach(c=>{ const i=+c.dataset.i,q=((t+i*7)%40)/40; c.setAttribute('transform',`translate(${(+c.dataset.x+q*q*60).toFixed(1)} ${(720+q*230).toFixed(1)}) scale(${Math.max(.05,1-q*1.05).toFixed(2)})`); c.setAttribute('opacity',(q>.85?(1-q)/.15:1).toFixed(2)); });
+  $$('.ilsal',el).forEach((c,i)=>c.setAttribute('transform',`rotate(${(Math.sin(t*0.55+i)*11).toFixed(2)})`));
+  $$('.ilruz',el).forEach(c=>{ const i=+c.dataset.i; c.setAttribute('transform',`translate(${((t*13+i*150)%680)+470} ${640+i*62})`); });
+  $$('.ilsp',el).forEach(c=>c.setAttribute('opacity',(.35+.2*Math.abs(Math.sin(t*.8+(+c.dataset.i)))).toFixed(2)));
+  $$('.hdonx',el).forEach(c=>c.setAttribute('transform',`rotate(${((+c.dataset.hz)*t)%360})`));
+  $$('.sallan2x',el).forEach((c,i)=>c.setAttribute('transform',`translate(0 ${(Math.sin(t*.25+i*2)*4).toFixed(1)})`));
+  $$('.buharx',el).forEach(c=>c.setAttribute('transform',`translate(0 ${(-((t*1.2)%26)).toFixed(1)})`));
+  oHep(el,t);
+}
+SAHNE.ilsaat=(el,t)=>{ iHep(el,t); }; SAHNE.ilozet=(el,t)=>{ iHep(el,t); };
+{ const _h=SAHNE.hacilis; SAHNE.hacilis=(el,t)=>{ _h(el,t); $$('.sallan2x',el).forEach((c,i)=>c.setAttribute('transform',`translate(0 ${(Math.sin(t*.25+i*2)*4).toFixed(1)})`)); $$('.buharx',el).forEach(c=>c.setAttribute('transform',`translate(0 ${(-((t*1.2)%26)).toFixed(1)})`)); }; }
+['ilserin','ildamla','ilruzgar','ilyagmur','ilari','ilaksam'].forEach(k=>{ SAHNE[k]=(el,t)=>{ bslk(el,t); iHep(el,t); }; });
 """
