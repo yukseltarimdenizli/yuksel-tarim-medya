@@ -10,7 +10,7 @@ DAYI: Yaptım tabii! Birincisi, bir milimetre yağmur, dönüme bir ton su demek
 USTA: Dört ton iyi su Dayı!
 DAYI: Kulağa öyle geliyor evladım! Denizli'ye ocakta ortalama seksen altı milimetre düşer. Dört milimetre, devede kulak!
 USTA: Vay be! Hesabı da yapmış!
-DAYI: İkincisi, gübre. Dört milimetre üreyi toprağa indirmeye yetmez, sen dün altı ile on arası demiştin. Ben de on iki milimetre yağacak günü bekledim, bir gün önce attım!
+DAYI: İkincisi, gübre. Dört milimetre üreyi toprağa indirmeye yetmez; onu da dün senden öğrendim. Kalan torbaları on milimetrelik yağmur kapıya gelince atacağım!
 USTA: Oo Dayı! Sen artık araştırıp doğru yolu kendin buluyorsun. Bugün ben senden öğrendim!
 DAYI: Dedemden kalan bilgi iyi evladım; yanına bir de ölçü koyunca daha iyi!
 USTA: Bu videoyu kaydet, sen de bir defter aç.
@@ -27,5 +27,6 @@ Kaynaklar:
 - MGM Denizli normali 1991-2020: ocak 85,7 mm (şubat 69,7; mart 63,8).
 - 6-10 mm: Manitoba Tarım Bakanlığı (#36 ile aynı).
 - Buğdayda su: Adana İl Tarım, "Buğday Yetiştiriciliği" (sapa kalkma, başaklanma başlangıcı, süt oluşumu; tek sulama başaklanma başlangıcında).
+Dikkat: #36'da Dayı üreyi güneşte atmıştı; burada "kalan torbalar" diyerek ders alıyor, çelişki yok.
 Not: mibzer fiyatı render günü siteden yeniden okunur. Rol değişimi: araştıran Dayı, takdir eden Usta; öğüt yok.
 Açıklama kaynak satırı: 📚 Kaynak: Meteoroloji Genel Müdürlüğü · Adana İl Tarım ve Orman Müdürlüğü
