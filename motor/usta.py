@@ -112,8 +112,11 @@ def _bas(m, ifade):
     # kaşlar
     kalin = 14 if m["yas"] < 2 else 12
     kas_renk = m["biyik"] or m["sac"]
-    egim = {"endise": 10, "mutlu": -4, "huzun": -12}.get(ifade, 0)
+    egim = {"endise": 10, "mutlu": -4}.get(ifade, 0)
     for sx in (-1, 1):
+        if ifade == "huzun":   # kaşların içi yukarıda, gözler öne eğik (yumuşak hüzün, kızgınlık değil)
+            g += f'<path d="M{sx*16} -27 Q{sx*34} -26 {sx*56} -12" stroke="{kas_renk if m["yas"]<2 else "#cfcfcf"}" stroke-width="{kalin-3}" fill="none" stroke-linecap="round"/>'
+            continue
         g += f'<path d="M{sx*14} -30 Q{sx*36} {-44+(egim if sx<0 else egim)} {sx*60} -30" stroke="{kas_renk if m["yas"]<2 else "#bdbdbd"}" stroke-width="{kalin}" fill="none" stroke-linecap="round" transform="rotate({sx*egim*-1} {sx*36} -36)"/>'
     # gözler
     for sx in (-1, 1):
@@ -121,6 +124,8 @@ def _bas(m, ifade):
         if ifade == "mutlu":
             g += f'<path d="M{ex-16} -2 Q{ex} -18 {ex+16} -2" stroke="{CIZGI}" stroke-width="6" fill="none" stroke-linecap="round"/>'
             g += f'<path d="M{ex-14} 8 Q{ex} 14 {ex+14} 8" stroke="#c98552" stroke-width="3" fill="none"/>'
+        elif ifade == "huzun":
+            g += f'<path d="M{ex-15} {4+sx*-2} Q{ex} 18 {ex+15} {4+sx*2}" stroke="{CIZGI}" stroke-width="6" fill="none" stroke-linecap="round"/>'
         else:
             g += (f'<ellipse cx="{ex}" cy="-4" rx="17" ry="14" fill="#fff" {s}/><circle cx="{ex+3}" cy="-3" r="10" fill="#6d4c41"/><circle cx="{ex+3}" cy="-3" r="5.5" fill="#1b1410"/>'
                   f'<circle cx="{ex+7}" cy="-7" r="3.2" fill="#fff"/><path d="M{ex-18} -10 Q{ex} -24 {ex+18} -10" stroke="{CIZGI}" stroke-width="5" fill="none" stroke-linecap="round"/>')
@@ -136,7 +141,9 @@ def _bas(m, ifade):
     g += '<g class="agiz1">'
     if ifade == "mutlu":
         g += '<path d="M-34 66 Q0 104 34 66 Q0 80 -34 66 Z" fill="#7a2e22" stroke="#3b2a1f" stroke-width="3"/><path d="M-26 68 Q0 78 26 68 L24 74 Q0 82 -24 74 Z" fill="#fff"/>'
-    elif ifade in ("endise", "huzun"):
+    elif ifade == "huzun":
+        g += '<path d="M-18 86 Q0 74 18 86" stroke="#5b2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    elif ifade == "endise":
         g += '<path d="M-22 80 Q-11 70 0 80 Q11 90 22 80" stroke="#5b2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>'
     else:
         g += '<path d="M-22 76 Q0 88 22 76" stroke="#5b2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>'
