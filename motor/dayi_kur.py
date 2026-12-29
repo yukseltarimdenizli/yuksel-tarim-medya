@@ -43,7 +43,7 @@ def kes(G, dur, nm):
     seg[0][0]=max(0,seg[0][0]-0.05); seg[-1][1]=round(min(dur, seg[-1][1]+0.25),3)
     return seg
 SD=kes(GD,DUR['dayi'],'dayi'); SU=kes(GU,DUR['usta'],'usta')
-OKUNUS=[('Çe Ka Se','ÇKS'),('İki bin dokuzdan',"2009'dan"),('iki bin yirmi yedi','2027')]
+OKUNUS=[('İki bin yirmi yedide',"2027'de"),('Çe Ka Se','ÇKS'),('İki bin dokuzdan',"2009'dan"),('iki bin yirmi yedi','2027')]
 temiz=lambda s: re.sub(r'\s*\[.*?\]\s*',' ',s).strip()
 import importlib; _m=importlib.import_module(f'dayi{N}_akis'); akis, KAPAK, BANT = _m.akis, _m.KAPAK, getattr(_m,'BANT',f'DAYI SORUYOR #{N}')
 parcalar=[]; dos=[]

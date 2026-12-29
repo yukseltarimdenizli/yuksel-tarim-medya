@@ -394,3 +394,171 @@ SAHNE.ilsaat=(el,t)=>{ iHep(el,t); }; SAHNE.ilozet=(el,t)=>{ iHep(el,t); };
 { const _h=SAHNE.hacilis; SAHNE.hacilis=(el,t)=>{ _h(el,t); $$('.sallan2x',el).forEach((c,i)=>c.setAttribute('transform',`translate(0 ${(Math.sin(t*.25+i*2)*4).toFixed(1)})`)); $$('.buharx',el).forEach(c=>c.setAttribute('transform',`translate(0 ${(-((t*1.2)%26)).toFixed(1)})`)); }; }
 ['ilserin','ildamla','ilruzgar','ilyagmur','ilari','ilaksam'].forEach(k=>{ SAHNE[k]=(el,t)=>{ bslk(el,t); iHep(el,t); }; });
 """
+
+
+# ================================================================ #35 Nadas mı, nohut mu?
+def nohut(x, y, s=1.0, bakla=True):
+    """Nohut bitkisi: çalımsı dallar, karşılıklı küçük yaprakçıklar, şişkin baklalar."""
+    def dalc(a, L):
+        yap = "".join(f'<ellipse cx="{sg*17}" cy="{-30-k*(L-40)/5:.0f}" rx="13" ry="7.5" fill="{"#5fa33a" if k%2 else "#4f9130"}" transform="rotate({sg*-32} {sg*17} {-30-k*(L-40)/5:.0f})"/>' for k in range(6) for sg in (-1, 1))
+        bk = "".join(f'<g transform="translate({sg*24} {-L*o:.0f}) rotate({sg*28})"><path d="M0 -8 C22 -10 26 30 0 40 C-26 30 -22 -10 0 -8 Z" fill="#c5d86d" stroke="#7c9a2d" stroke-width="3"/><path d="M0 40 l{sg*4} 9" stroke="#7c9a2d" stroke-width="3"/></g>' for sg, o in ((1, .42), (-1, .68))) if bakla else ""
+        return f'<g transform="rotate({a})"><path d="M0 0 V{-L}" stroke="#4c7f2b" stroke-width="7" stroke-linecap="round"/>{yap}<ellipse cy="{-L-8}" rx="8" ry="13" fill="#5fa33a"/>{bk}</g>'
+    return f'<g transform="translate({x} {y}) scale({s})">{dalc(-34, 135)}{dalc(34, 135)}{dalc(-10, 165)}{dalc(14, 160)}</g>'
+
+
+def tane(x, y, s=1.0):
+    return f'<g transform="translate({x} {y}) scale({s})"><path d="M-18 -10 C-14 -26 14 -28 20 -10 C26 8 12 22 -2 22 C-20 22 -24 6 -18 -10 Z" fill="#e8c98a" stroke="#a87f3a" stroke-width="3.5"/><path d="M-2 -20 Q4 0 -2 21" stroke="#a87f3a" stroke-width="3" fill="none"/><path d="M-12 -20 L-20 -29 L-6 -23 Z" fill="#a87f3a"/></g>'
+
+
+def yatak(x, y, s=1.0):
+    """Yatağa yatmış tarla: uyuyan toprak yüz + yorgan. (0,0) yatağın alt ortası, genişlik ~640."""
+    baslik = '<path d="M-330 0 V-300 Q-330 -330 -300 -330 Q-270 -330 -270 -300 V0 Z" fill="#8d5a2b" stroke="#5d3816" stroke-width="7"/><path d="M322 0 V-190 Q322 -212 300 -212 Q278 -212 278 -190 V0 Z" fill="#8d5a2b" stroke="#5d3816" stroke-width="7"/>'
+    g = baslik + '<rect x="-272" y="-92" width="552" height="50" rx="8" fill="#a1662f" stroke="#5d3816" stroke-width="7"/><rect x="-268" y="-140" width="546" height="58" rx="24" fill="#fff" stroke="#b0bec5" stroke-width="5"/>'
+    g += '<ellipse cx="-180" cy="-168" rx="92" ry="44" fill="#fff" stroke="#b0bec5" stroke-width="5"/>'
+    # toprak gövde
+    g += '<path d="M-262 -140 Q-256 -262 -160 -268 Q-86 -270 -60 -222 Q80 -262 268 -190 V-138 Z" fill="#7a5233" stroke="#4f3520" stroke-width="7" stroke-linejoin="round"/>'
+    g += "".join(f'<circle cx="{-236+k*31%190}" cy="{-160-(k*37)%74}" r="{4+k%3*2}" fill="#4f3520"/>' for k in range(9))
+    g += "".join(f'<path d="M{-206+k*26} {-262+abs(k-2)*4} q-4 -20 {-8+k*4} -34" stroke="#d9b45a" stroke-width="8" fill="none" stroke-linecap="round"/>' for k in range(5))
+    g += '<path d="M-206 -206 q15 13 30 0 M-146 -206 q15 13 30 0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="ndag" cx="-160" cy="-172" rx="13" ry="10" fill="#3b2413" stroke="#fff" stroke-width="4"/>'
+    # yorgan (kırkyama)
+    g += '<g class="ndyor"><path d="M-84 -250 Q100 -300 282 -214 V-96 H-64 Q-96 -170 -84 -250 Z" fill="#c62828" stroke="#7f1414" stroke-width="7" stroke-linejoin="round"/><path d="M-84 -250 Q-96 -170 -64 -96 H-30 Q-58 -172 -46 -258 Z" fill="#ffe0b2"/>'
+    g += "".join(f'<path d="M{a} {b} l26 -26 l26 26 l-26 26 Z" fill="{c}"/>' for a, b, c in ((0, -196, ALTIN), (84, -196, "#fff3e0"), (168, -186, ALTIN), (42, -134, "#fff3e0"), (126, -134, ALTIN), (208, -134, "#fff3e0"))) + '</g>'
+    return f'<g transform="translate({x} {y}) scale({s})">{g}</g>'
+
+
+def zzz(x, y, s=1.0, renk="#fff"):
+    return "".join(f'<g class="ndz" data-x="{x+k*52*s:.0f}" data-y="{y-k*58*s:.0f}" data-i="{k}">{T(0, 0, "Z", round((52+k*22)*s), renk)}</g>' for k in range(3))
+
+
+h.KONU["yatak"] = lambda: '<path d="M430 1190 L1090 1165 V1500 H430 Z" fill="#7a5233"/>' + yatak(775, 1200, .94) + zzz(700, 850, 1.0, KOYU)
+
+
+def s_ndsu(p):
+    A = p.get("_a", {})
+    g = zemin_krem() + bulut(170, 510, .9) + bulut(910, 510, .9) + yagmur(90, 250, 570, 700, 7) + yagmur(830, 990, 570, 700, 7)
+    g += pop(kutu(250, 455, 580, 130, "#fff", MAVI) + T(540, 512, "Nadas yılında 100 damla", 40) + T(540, 562, "yağmur düştü diyelim", 38, MAVI), A.get("yagan", 9999), 540, 520)
+    g += pop(kutu(80, 620, 920, 440, "#dcecf6", MAVI) + bulut(330, 720, 1.0) + bulut(700, 716, 1.15) + yagmur(200, 880, 770, 890, 16) + toprak(84, 900, 912, 156, "#8a5e3a", 26) + "".join(f'<path d="M{96+k*89} 902 q44 -26 89 0" stroke="#5d3f26" stroke-width="11" fill="none"/>' for k in range(10)) + hap(540, 990, "Boş tarlaya yağan yağmur", KOYU, "#FFD54F", 44), 4, 540, 840)
+    g += pop(kutu(70, 610, 940, 460, "#fff", "#90a4ae"), A.get("yagan", 9999) + 4, 540, 840)
+    for i in range(100):
+        r, c = i // 20, i % 20; x, y = 122 + c * 44, 682 + r * 81
+        # sütun sütun doldur: ilk 11 dolu, 12-23 açık mavi
+        n = c * 5 + r
+        kal = "a" if n < 11 else ("b" if n < 23 else "g")
+        g += f'<g class="nddam" data-n="{n}" data-t="{A.get("yagan",9999)+6}" data-t2="{A.get("ancak",9999)}" data-k="{kal}" opacity="0"><path transform="translate({x} {y}) scale(.7)" d="M0 -46 C18 -14 28 0 28 16 A28 28 0 0 1 -28 16 C-28 0 -18 -14 0 -46 Z" fill="#42a5f5" stroke="#1565c0" stroke-width="4"/></g>'
+    g += pop(kutu(130, 1085, 820, 150, MAVI, ALTIN) + T(540, 1146, "Toprakta kalan:", 40, "#fff") + T(540, 1214, "yalnız 11 – 23 damla", 62, "#FFD54F"), A.get("yuzde", 9999), 540, 1160)
+    g += U + ss.rozet(1, 3, MAVI) + dv.baslik("1. SU HESABI", MAVI)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_ndbugday(p):
+    A = p.get("_a", {})
+    g = zemin_krem()
+    g += pop(hap(540, 486, "🔬 Ankara'da kıraç tarla denemesi", MAVI, "#fff", 38), A.get("ankara", 9999), 540, 486)
+    for cx, k, ad, kg, c in ((290, "n1", "NADAS", "167", KAHVE), (790, "n2", "NOHUT", "160", YESIL)):
+        t = A.get(k, 9999)
+        ust = toprak(cx - 195, 710, 390, 70, "#8a5e3a", 0) + ("".join(f'<path d="M{cx-190+j*64} 712 q32 -20 64 0" stroke="#5d3f26" stroke-width="9" fill="none"/>' for j in range(6)) if ad == "NADAS" else "".join(nohut(cx - 130 + j * 87, 714, .62) for j in range(4)))
+        g += pop(kutu(cx - 220, 540, 440, 520, "#fff", c) + f'<text x="{cx}" y="596" text-anchor="middle" font-size="44" font-weight="900" fill="{c}">{ad}</text>' + ust
+                 + f'<path d="M{cx} 792 V822" stroke="{KOYU}" stroke-width="16"/><path d="M{cx-26} 814 L{cx} 846 L{cx+26} 814 Z" fill="{KOYU}"/>' + T(cx, 890, "ardından buğday", 36, "#6d5c3c") + T(cx, 1000, "?", 110, "#d8c79c"), 4, cx, 800)
+        g += pop(f'<rect x="{cx-190}" y="905" width="380" height="140" fill="#fff"/>' + T(cx, 978, kg + " kg", 84, KOYU) + T(cx, 1030, "dekara", 34, "#6d5c3c"), t, cx, 970)
+    g += f'<circle cx="540" cy="800" r="46" fill="{ALTIN}" stroke="#fff" stroke-width="6"/>' + T(540, 811, "mi?", 30)
+    g += pop(kutu(80, 1086, 920, 150, YESIL, ALTIN) + "".join(tane(150 + (k % 2) * 44, 1140 + (k // 2) * 46, .9) for k in range(4)) + T(600, 1146, "Üstüne nohut da cebe!", 46, "#fff"), A.get("ustune", 9999), 540, 1160)
+    g += pop(T(600, 1210, "İki yılın kazancı nohutta yüksek", 38, "#FFD54F"), A.get("kazanc", 9999), 600, 1200)
+    g += U + ss.rozet(2, 3, YESIL) + dv.baslik("2. BUĞDAY HESABI", YESIL)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_nddestek(p):
+    A = p.get("_a", {})
+    g = zemin_krem()
+    g += pop(hap(540, 492, "📜 2027 desteği · dekar başına", KOYU, "#FFD54F", 40), 4, 540, 492)
+    tb = 1010
+    g += f'<path d="M110 {tb} H970" stroke="{KOYU}" stroke-width="8" stroke-linecap="round"/>'
+    for cx, k, ad, tl, hh, c in ((300, "nadas", "NADAS", "133 ₺", 36, KAHVE), (770, "nohut", "NOHUT", "1.326 ₺", 360, YESIL)):
+        t = A.get(k, 9999)
+        g += f'<rect class="ndbar" data-t="{t}" data-h="{hh}" data-y="{tb-4}" x="{cx-120}" y="{tb-4}" width="240" height="0" rx="14" fill="{c}"/>'
+        g += pop(T(cx, tb + 58, ad, 48, c), 4, cx, tb + 40) + f'<g class="ilsol" data-t="{t}">{T(cx, tb - 60, "?", 150, "#d8c79c")}</g>'
+        g += pop(T(cx, tb - hh - 34, tl, 76, c), t + 4, cx, tb - hh)
+    g += pop(f'<g transform="rotate(-7 330 740)">{kutu(130, 640, 400, 150, KIRMIZI, "#fff", 40)}{T(330, 742, "10 KATI!", 78, "#fff")}</g>', A.get("on", 9999), 330, 740)
+    g += pop(hap(540, 1150, "⚠️ İlçen destek listesinde olacak", KIRMIZI, "#fff", 44), A.get("ilcen", 9999), 540, 1150)
+    g += U + ss.rozet(3, 3, "#b8860b") + dv.baslik("3. DESTEK HESABI", "#8a6100")
+    return g, (540, 860, 1.0, 1.02)
+
+
+ILCE15 = ["Acıpayam", "Baklan", "Bekilli", "Bozkurt", "Buldan", "Çal", "Çameli", "Çardak", "Çivril", "Güney", "Honaz", "Kale", "Pamukkale", "Serinhisar", "Tavas"]
+
+
+def s_ndilce(p):
+    A = p.get("_a", {})
+    g = zemin_krem()
+    g += pop(kutu(80, 455, 920, 120, YESIL, ALTIN) + T(540, 534, "19 ilçenin 15'i listede", 60, "#fff"), 4, 540, 515)
+    t0 = A.get("onbesi", 9999)
+    for i, ad in enumerate(ILCE15):
+        cx, y = 220 + (i % 3) * 320, 650 + (i // 3) * 96
+        g += pop(f'<rect x="{cx-148}" y="{y-38}" width="296" height="78" rx="22" fill="#fff" stroke="{YESIL}" stroke-width="5"/>' + f'<circle cx="{cx-116}" cy="{y+1}" r="20" fill="#e3dccb"/>' + T(cx + 24, y + 13, ad, 36), 10 + i * 3, cx, y) + pop(tik(cx - 116, y + 1, 20, True), t0 + i * 2, cx - 116, y)
+    g += pop(hap(540, 1186, "📍 Seninkini ilçe tarıma sor", KOYU, "#FFD54F", 48), A.get("seninkini", 9999), 540, 1186)
+    g += U + dv.baslik("DENİZLİ'DE NOHUT", "#8a6100", fs=56)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_nddur(p):
+    A = p.get("_a", {})
+    g = zemin_krem()
+    # sol: yağışı az, sığ toprak
+    kaya = "".join(f'<ellipse cx="{120+k*58}" cy="{952+(k%2)*22}" rx="42" ry="24" fill="#9e9e9e" stroke="#616161" stroke-width="4"/>' for k in range(7))
+    sol = '<rect x="85" y="560" width="410" height="300" fill="#fde9c4"/><circle cx="410" cy="640" r="46" fill="#ffb300"/>' + bulut(200, 650, .55, "#b0bec5") + "".join(damla(170 + k * 44, 730, .34) for k in range(2)) + toprak(85, 860, 410, 70, "#b98d5f", 0) + '<rect x="85" y="925" width="410" height="70" fill="#8d8d8d"/>' + kaya + "".join(f'<path d="M{110+k*64} 862 q30 -16 60 0" stroke="#7a5233" stroke-width="8" fill="none"/>' for k in range(6))
+    g += pop('<defs><clipPath id="ndk1"><rect x="85" y="560" width="410" height="435"/></clipPath></defs>' + kutu(65, 460, 450, 700, "#fff", KAHVE) + T(290, 530, "Yağış az, toprak sığ", 40, KAHVE) + f'<g clip-path="url(#ndk1)">{sol}</g>', 4, 290, 790)
+    g += pop(hap(290, 1062, "NADAS", KAHVE, "#fff", 50) + T(290, 1142, "🛡️ hâlâ sigortan", 38, KAHVE), A.get("nadas", 9999), 290, 1060)
+    sag = '<rect x="585" y="560" width="410" height="300" fill="#d6ecf9"/>' + bulut(700, 640, .72, "#78909c") + bulut(890, 650, .6, "#90a4ae") + yagmur(630, 950, 680, 800, 10) + toprak(585, 860, 410, 135, "#7a5233", 0) + "".join(nohut(640 + j * 100, 866, .74) for j in range(4))
+    g += pop('<defs><clipPath id="ndk2"><rect x="585" y="560" width="410" height="435"/></clipPath></defs>' + kutu(565, 460, 450, 700, "#fff", YESIL) + T(790, 530, "Yağışın yetiyor", 44, YESIL) + f'<g clip-path="url(#ndk2)">{sag}</g>', 8, 790, 790)
+    g += "".join(f'<g class="ilsol" data-t="{A.get(k, 9999)}">{T(cx, 1130, "?", 120, "#d8c79c")}</g>' for cx, k in ((290, "nadas"), (790, "ek")))
+    g += pop(hap(790, 1062, "NOHUT", YESIL, "#fff", 50) + T(790, 1142, "✅ ekebilirsin", 38, YESIL), A.get("ek", 9999), 790, 1060)
+    g += pop(hap(540, 1222, "☀️ Kurak yılda buğdayı nadas kurtarır", KOYU, "#FFD54F", 40), A.get("kurak", 9999), 540, 1222)
+    g += U + dv.baslik("KİME NADAS, KİME NOHUT?", YESIL, fs=50)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def s_ndek(p):
+    A = p.get("_a", {})
+    g = zemin_krem()
+    c = '<g transform="translate(170 720) scale(.86)">' + cuval(0, 0, 1.0, "NOHUT").replace("50 kg", "").replace('font-size="30"', 'font-size="28"') + '</g>'
+    g += pop(kutu(60, 455, 960, 300, "#fff", YESIL) + c + "".join(tane(270 + k * 34, 716 - (k % 2) * 14, .8) for k in range(3)) + T(660, 560, "Antraknoza", 58, YESIL) + T(660, 632, "dayanıklı çeşit", 58, YESIL) + T(660, 700, "yanıklık hastalığı", 36, "#6d5c3c"), 4, 540, 600)
+    g += pop(hap(540, 820, "🌱 Toprak tavda → geciktirme", KOYU, "#FFD54F", 46), A.get("tav", 9999), 540, 820)
+    t = A.get("deneme", 9999); tb = 1160
+    g += pop(kutu(60, 885, 960, 350, "#dcecf6", YESIL) + '<circle cx="890" cy="975" r="52" fill="#ffb300"/>' + toprak(64, 1130, 952, 101, "#7a5233", 26) + "".join(nohut(150 + k * 130, 1138, .92) for k in range(7)), 8, 540, 1060)
+    g += pop(kutu(60, 885, 960, 350, "#fff", "#b8860b") + T(800, 960, "Denemede", 44, "#8a6100") + T(800, 1016, "erken ekilen", 44) + T(800, 1072, "ÇOK vermiş", 48, YESIL), t, 540, 1060)
+    for cx, k, ad, hh, cc in ((210, "mart", "Mart başı", 190, YESIL), (460, "nisan", "Nisan", 105, "#b0a48a")):
+        g += f'<rect class="ndbar" data-t="{A.get(k,9999)}" data-h="{hh}" data-y="{tb}" x="{cx-80}" y="{tb}" width="160" height="0" rx="12" fill="{cc}"/>' + pop(T(cx, tb + 48, ad, 40), A.get(k, 9999), cx, tb + 30)
+    g += U + dv.baslik("EKECEKSEN", YESIL)
+    return g, (540, 860, 1.0, 1.02)
+
+
+def kapak_bos(p):
+    g = _kz("ko35", "#2b1a04", "#7d4d0c", "#c98f2c") + '<path d="M0 1330 Q500 1290 1080 1330 V1920 H0 Z" fill="#5a3714"/>' + "".join(f'<path d="M0 {1390+k*70} Q500 {1350+k*70} 1080 {1390+k*70}" stroke="#432709" stroke-width="14" fill="none"/>' for k in range(8))
+    return g + yatak(400, 1375, 1.12) + zzz(330, 940, 1.35, "#fff") + dv.kisi(850, 2000, .97, "kasketli", "bel", "endise", "kisi-dayi")
+
+
+dv.KAPAK_GORSEL["bos"] = kapak_bos
+S35 = {"ndsu": s_ndsu, "ndbugday": s_ndbugday, "nddestek": s_nddestek, "ndilce": s_ndilce, "nddur": s_nddur, "ndek": s_ndek}
+dv.SAHNELER.update(S35)
+dv.ANIM_EK.update({
+    "ndsu": A_(yagan="yağan", ancak="ancak", yuzde="yüzde"),
+    "ndbugday": A_(ankara="ankara", n1="nadastan", n2="nohuttan", ustune="üstüne", kazanc="kazancı"),
+    "nddestek": A_(yil="2027", nadas="nadasa", nohut="nohuda", on="tam", ilcen="ilçen"),
+    "ndilce": A_(onbesi="beşi", seninkini="seninkini"),
+    "nddur": A_(yagisi="yağışı", nadas="nadas", kurak="kurak", yetiyorsa="yetiyorsa", ek="nohut"),
+    "ndek": A_(antraknoz="antraknoza", tav="toprak", deneme="denemede", mart="mart", nisan="nisanda"),
+})
+dv.JS_EK += r"""
+function nHep(el,t){
+  $$('.nddam',el).forEach(c=>{ const n=+c.dataset.n,a=ease((t-(+c.dataset.t)-n*.12)/6),b=ease((t-(+c.dataset.t2)-n*.1)/8),k=c.dataset.k; let o=a; const pth=c.firstElementChild;
+    if(k==='g'){ o=a*(1-.86*b); if(b>.5){pth.setAttribute('fill','#b0bec5');pth.setAttribute('stroke','#90a4ae');} else {pth.setAttribute('fill','#42a5f5');pth.setAttribute('stroke','#1565c0');} }
+    if(k==='b') o=a*(1-.35*b);
+    c.setAttribute('opacity',Math.max(0,o).toFixed(2)); });
+  $$('.ndbar',el).forEach(c=>{ const q=ease((t-(+c.dataset.t))/16),hh=+c.dataset.h*q; c.setAttribute('height',hh.toFixed(1)); c.setAttribute('y',(+c.dataset.y-hh).toFixed(1)); });
+  $$('.ndz',el).forEach(c=>{ const i=+c.dataset.i,q=.5+.5*Math.sin(t*.14-i*.9); c.setAttribute('transform',`translate(${(+c.dataset.x+q*8).toFixed(1)} ${(+c.dataset.y-q*16).toFixed(1)})`); c.setAttribute('opacity',(.55+.45*q).toFixed(2)); });
+  $$('.ndyor',el).forEach(c=>c.setAttribute('transform',`translate(0 ${(Math.sin(t*.11)*4-2).toFixed(1)})`));
+  iHep(el,t);
+}
+{ const _h=SAHNE.hacilis; SAHNE.hacilis=(el,t)=>{ _h(el,t); $$('.ndz',el).forEach(c=>{ const i=+c.dataset.i,q=.5+.5*Math.sin(t*.14-i*.9); c.setAttribute('transform',`translate(${(+c.dataset.x+q*8).toFixed(1)} ${(+c.dataset.y-q*16).toFixed(1)})`); }); $$('.ndyor',el).forEach(c=>c.setAttribute('transform',`translate(0 ${(Math.sin(t*.11)*4-2).toFixed(1)})`)); }; }
+['ndsu','ndbugday','nddestek','ndilce','nddur','ndek'].forEach(k=>{ SAHNE[k]=(el,t)=>{ bslk(el,t); nHep(el,t); }; });
+"""
