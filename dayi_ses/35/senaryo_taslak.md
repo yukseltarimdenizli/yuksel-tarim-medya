@@ -1,4 +1,4 @@
-# #35 Çar 06.01.2027 18:00 – Nadas mı, nohut mu? (TASLAK, kullanıcı onayı bekliyor)
+# #35 Çar 06.01.2027 18:00 – Nadas mı, nohut mu? (METİN ONAYLANDI 29.12.2026)
 Kapak: "Tarlan bir yıl<br>[boş mu yatacak?]" / alt: "Boş yatmanın da bir bedeli var"
 
 DAYI: Ahmet Usta, tarla yoruldu; bu yıl nadasa bırakıyorum, yatsın dinlensin!
