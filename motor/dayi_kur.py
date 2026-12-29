@@ -84,6 +84,8 @@ for i,(sahne,kim,j,ek) in enumerate(akis):
         s0=round(on+s-a,3); s1=round(on+min(e,b)-a,3)
         if kon and s0-kon[-1][1]<0.3: kon[-1][1]=s1
         else: kon.append([s0,s1])
+    if ek.get("slaytlar"):  # slayt başlangıcı kelimeyle verilebilir (ör. "merdanelisi")
+        ek["slaytlar"]=[[x[0],x[1],x[2],(next(kt[q]-.15 for q,w in enumerate(kel) if w[0].lower().startswith(x[3])) if isinstance(x[3],str) else x[3])] for x in ek["slaytlar"]]
     parcalar.append(dict(sahne=sahne,konusan="dayi" if kim=="d" else "usta",metin=metin,sure=dur,kelime_t=kt,konusma=kon,**ek)); dos.append(out)
     print(f"{i:2d} {sahne:9s} {a:6.2f}-{b:6.2f} {dur:5.2f} | {kel[0][0]} … {kel[-1][0]}")
 open(f'{S}/liste.txt','w').write(''.join(f"file '{f}'\n" for f in dos))

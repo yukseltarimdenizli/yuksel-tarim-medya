@@ -131,7 +131,7 @@ def s_hsoru(p):
         x = 540 + (i - (n - 1) / 2) * (250 if n == 4 else 300); son = i == p.get("son", n - 1)
         g += pop(f'<circle cx="{x}" cy="690" r="76" fill="{KIRMIZI if son else YESIL}" stroke="{ALTIN}" stroke-width="6" filter="url(#golge)"/>' + T(x, 715, e, 66) + T(x, 808, ad, 29),
                  A.get("dort", 60) + i * 6, x, 690)
-    g += pop(hap(540, 892, p["hap"], KOYU, "#FFD54F", p.get("hapfs", 36)), A.get("bilen", 100), 540, 892)
+    if p.get("hap"): g += pop(hap(540, 892, p["hap"], KOYU, "#FFD54F", p.get("hapfs", 36)), A.get("bilen", 100), 540, 892)
     return g, (540, 900, 1.0, 1.05)
 
 
