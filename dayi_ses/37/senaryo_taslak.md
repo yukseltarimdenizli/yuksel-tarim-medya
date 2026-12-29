@@ -8,7 +8,7 @@ DAYI: Defterimden! Güzden beri tarlada yağış ölçerim var. Her sabah yedide
 USTA: Dayı, sen araştırma mı yaptın?
 DAYI: Yaptım tabii! Birincisi, bir milimetre yağmur, dönüme bir ton su demek. Dün gece dönüme dört ton düşmüş.
 USTA: Dört ton iyi su Dayı!
-DAYI: Kulağa öyle geliyor evladım! Denizli'ye ocakta ortalama seksen altı milimetre düşer. Dört milimetre, devede kulak!
+DAYI: Kulağa öyle geliyor evladım! Denizli'ye ocakta ortalama doksan milimetreye yakın yağış düşer. Dört milimetre, devede kulak!
 USTA: Vay be! Hesabı da yapmış!
 DAYI: İkincisi, gübre. Dört milimetre üreyi toprağa indirmeye yetmez; onu da dün senden öğrendim. On beş ocak geçsin, on milimetrelik yağmur kapıya gelince kalan torbaları atacağım!
 USTA: Oo Dayı! Sen artık araştırıp doğru yolu kendin buluyorsun. Bugün ben senden öğrendim!
@@ -24,7 +24,7 @@ DAYI: Bulutun sözüne bakmam artık, defterime bakarım! Sizin oraya son yağmu
 
 Kaynaklar:
 - MGM Hidrometeoroloji kitabı: 1 mm = 1 m²'ye 1 kg su (dönüm 1.000 m² → 1 ton); yağış istasyonlarında ölçüm günde bir, sabah 07.00.
-- MGM Denizli normali 1991-2020: ocak 85,7 mm (şubat 69,7; mart 63,8).
+- MGM Denizli ocak: 1957-2025 ort. 89,8 mm (29.12'de sayfadan okundu), 1991-2020 normali 85,7 mm → "doksana yakın" ikisine de uyar.
 - 6-10 mm: Manitoba Tarım Bakanlığı (#36 ile aynı).
 - Buğdayda su: Adana İl Tarım, "Buğday Yetiştiriciliği" (sapa kalkma, başaklanma başlangıcı, süt oluşumu; tek sulama başaklanma başlangıcında).
 Dikkat: #36'da Dayı üreyi güneşte atmıştı; burada "kalan torbalar" diyerek ders alıyor, çelişki yok.
