@@ -1,20 +1,20 @@
 import json,sys,asyncio,html
 from playwright.sync_api import sync_playwright
 F='/home/claude/film/'; K=F+'kare/'; B=F+'b/'; R='/tmp/is/ref/'; I='/home/claude/yuksel-tarim-medya/isletme/'; Y='/mnt/user-data/uploads/yüksel/'
-G,D3,FT='GERÇEK ÇEKİM','3B ÇİZİM','FOTOĞRAF'
+G,D3,FT,GE='GERÇEK ÇEKİM','3B ÇİZİM','FOTOĞRAF','GERÇEK + 3B'
 tilt='tilt'; gece='gece'
 S=[
  dict(no=1,ad='YÜKSEL',alt='Kamera iki dakika boyunca hiç aşağı inmez.',zemin='#e9e2d0',yazi='#1d2a1c',vurgu='#2f5a38',kart='#f7f2e4',
   hero=(B+'logo3.jpg','50% 50%',''),
-  fikir='Film toprağın altındaki tohumda başlar, gökyüzünde biter. Filiz yükselir, pulluk yükselir, damper yükselir, vinç yükselir. Firmanın adı filmin fikri olur; logodaki ok da son karede tarladan yükselir.',
+  fikir='Film toprağın altındaki tohumda başlar, gökyüzünde biter. Filiz yükselir; sonra gerçek sahada pulluklar, yazılar, dev bir altın ok yerden yükselir. Drone görüntüsüyle 3B çizim iç içe geçer. Firmanın adı filmin fikri olur.',
   hava='Ağır, gururlu, büyük', ses='Tok bir erkek sesi, az söz', slogan='Emek veren yükselir.',
   k=[(B+'tohum.jpg','50% 40%','',D3,'0:00','Toprağın altı. Kamera kökten yukarı süzülür.','Her şey aşağıda başlar.'),
      (B+'filiz.jpg','40% 60%','',D3,'0:15','Toprak çatlar, filiz güne çıkar.','Ve bir gün yükselir.'),
      (Y+'Ekran Resmi 2026-04-16 10.51.17.png','50% 72%','',G,'0:30','Kırmızı pulluk sıraları boyunca yükseliş.','Toprağı kaldıran demir yükselir.'),
-     (R+'kadir-akekmek/ref_3.jpg','40% 20%','',FT,'0:45','Vincin ucunda römork, altında sahibi.','Beklenen römork yükselir.'),
-     (K+'c131.jpg','50% 55%','',G,'1:00','İki damper aynı anda kalkar. Müzik patlar.','(söz yok, yalnız müzik)'),
-     (K+'q13.jpg','50% 60%','',G,'1:15','Sofra kurulmuş, saha kalabalık.','Sesler yükselir.'),
-     (K+'s12.jpg','50% 45%','',G,'1:30','Drone göğe çıkar; dev sahanın tamamı ilk kez görünür.','Ne lazımsa burada, hazır.'),
+     (F+'y_kalk.jpg','50% 60%','',GE,'0:45','Sahadaki pulluklar toprağı silkeleyip sırayla havalanır.','Demir yükselir.'),
+     (F+'y_sahaok.jpg','50% 50%','',GE,'1:00','Tır sahaya girerken yerden dev altın ok çıkar.','Emek yükselir. (müzik patlar)'),
+     (F+'y_sahayazi.jpg','50% 50%','',GE,'1:15','Drone yükselir; yazılar çakılı yarıp yerden çıkar.','Ne lazımsa burada, hazır.'),
+     (F+'y_sahayol.jpg','50% 40%','',GE,'1:30','Akşam. Sahadan göğe ışık yolları, uçlarında gidilen yerler.','Nerede lazımsa orada.'),
      (B+'logo3.jpg','50% 50%','',D3,'1:45','Altın ok tarladan yükselir. Logo, telefonlar.','Yüksel Tarım. Emek veren yükselir.')]),
  dict(no=2,ad='HAZIR!',alt='Her soruya tek cevap var.',zemin='#0d1726',yazi='#f3ead8',vurgu='#ffb648',kart='#16243a',
   hero=(K+'saha.jpg','40% 60%',''),
