@@ -206,6 +206,9 @@ Biçim (~15 sn, örnek `motor/ornek_musteri_hikaye.py`): kapak/intro YOK; ilk ka
 - **Onay kuralı (kullanıcı kararı 23.11.2026):** Dayı Soruyor videoları kullanıcı videoyu izleyip sohbette onay vermeden Buffer/Metricool'a PLANLANMAZ. Video bitince kullanıcıya gönderilir; onay gelince yüklenip planlanır.
 - Kalite kuralı (kullanıcı isteği): her sahne önce ayrıntılı planlanır; render öncesi tüm video saniye saniye, kritik sahneler yarım saniyede bir karelenip incelenir; sorunlar düzeltilmeden gönderilmez.
 
+- **Öztunç ekli #28 (kullanıcı isteği 31.12.2026; mibzer markası Öztunç videoyu beğenip istemiş):** sitedeki 12–22'lik hububat mibzerleri ÖZTUNÇ (ÖZ HBM) markadır. Ek: `motor/oztunc_sahneler.py` + `motor/dayi28ek_akis.py` + `dayi_ses/28ek/` (fiyatsız; onaylanan yazı tarzı = eğik beyaz Barlow Condensed + sarı bant).
+  Bitmiş #28'in kapanışından önceye (kare 1842) eklendi. Nerede paylaşılacağı kullanıcı onayına bağlı.
+
 ### Dayı Soruyor performans raporu (kullanıcı kararı 01.12.2026: "rapor istediğim zaman aynen böyle çıkaralım")
 Kullanıcı "rapor çıkar" deyince bu düzende **tek sayfa A4 PDF** hazırlanır (ilk örnek: 1 Aralık raporu; şablon `rapor/dayi_rapor.py`, örnek veri `rapor/ornek_veri/`).
 1. **Veri (kullanıcının Chrome'u, Claude in Chrome):**
@@ -398,6 +401,8 @@ Son mesaj olarak kısa Türkçe özet yaz (telefon bildirimine gider), ör.:
 - **Kaynak gösterme (kullanıcı kararı 25.12.2026):** destek, mevzuat ya da rakam veren her Dayı bölümünde açıklamaya (hashtag'lerden önce, tüm ağlarda) LİNKSİZ kısa satır konur:
   `📚 Kaynak: Resmî Gazete 31.10.2026 / 33416 · Tebliğ 2024/39` (TikTok/Instagram/Shorts'ta link tıklanmaz). Facebook için tıklanan linklerle "ilk yorum" metni hazırlanıp kullanıcıya verilir
   (Buffer ücretsiz planda otomatik ilk yorum yok); linkler verilmeden önce Chrome'da tek tek açılıp çalıştığı doğrulanır. Ürün videolarında kaynak satırı yok.
+- **Ses oturumu TEK (kullanıcı isteği 31.12.2026: "hep bir tane başlıkta yap işini, tek orası kalsın"):** Default ortamındaki ses üretimi için her seferinde YENİ oturum açılmaz; claude.ai/code'daki **"Dayı Sesleri (hep burası)"**
+  oturumu açılıp görev oraya yazılır (`https://claude.ai/code/session_01K9oG8dH3YzZkTUuobxPcDm`; önce `git pull`). Oturum açılmıyorsa yeni aç, aynı adı ver, eskisini arşivle. "Oskar Tarım" ve "Ön Muhasebe" oturumlarına dokunma.
 - **ElevenLabs = YALNIZ v4 Turbo ile ses üretimi (GENEL KURAL, kullanıcı kararı 02.12.2026: "elevenlabs sadece ve sadece v4 turbo ile ses üretim işleminde kullanılsın").**
   ElevenLabs hiçbir işte, hiçbir kanaldan (bağlantı/MCP, `el_ses.py`, başka betik) başka bir model ya da özellikle kullanılmaz: yalnız `model_id` **`eleven_v4_turbo`** ile metinden ses (TTS).
   `eleven_v4`, multilingual vb. modeller; Scribe/yazıya dökme, görsel, video, müzik, efekt, ses tasarımı, ajan gibi diğer ElevenLabs özellikleri KULLANILMAZ.

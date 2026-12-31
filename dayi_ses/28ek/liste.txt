@@ -1,0 +1,5 @@
+file '/home/claude/yuksel-tarim-medya/dayi_ses/28ek/p00.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/28ek/p01.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/28ek/p02.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/28ek/p03.wav'
+file '/home/claude/yuksel-tarim-medya/dayi_ses/28ek/p04.wav'
