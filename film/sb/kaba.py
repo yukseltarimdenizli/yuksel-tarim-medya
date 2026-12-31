@@ -152,6 +152,17 @@ def logof(u,t):
             L.append(cv2.resize(f,(W,H),interpolation=cv2.INTER_AREA))
         I['lg']=L
     return I['lg'][min(len(I['lg'])-1,int(t*30))]
+def yazi(u,t):
+    import yazan; return yazan.ciz(t)
+def basak(u,t):
+    import yazan
+    if 'bsz' not in I:
+        n=cv2.INTER_AREA; I['bsz']=yazan.ciz(8.0)
+    n=min(112,int(t*30+.5)); q=cv2.imread(SB+f'bs/{n:04d}.png',-1).astype(np.float32); q[...,:3]*=q[...,3:]/255; q=cv2.resize(q,(W,H),interpolation=cv2.INTER_CUBIC) if q.shape[1]!=W else q; w,h=W/1.18,H/1.18; x0,y0=.47*W-w/2,min(H-h,.74*H-h/2); q=cv2.warpAffine(q,np.float32([[1.18,0,-x0*1.18],[0,1.18,-y0*1.18]]),(W,H),flags=cv2.INTER_CUBIC).clip(0,255); a=q[...,3:]/255; f=(I['bsz']*(1-a)+q[...,:3]).clip(0,255).astype(np.uint8)
+    p=yum(t/6); f=kb(f,.5+.02*p,.5-.03*p,1+.07*p)
+    if t>3.3: # parilti: altin uzerinden gecen isik
+        X=np.arange(W)[None,:]+np.arange(H)[:,None]*.5; g=np.exp(-((X-(100+(t-3.3)*760))/55)**2)[...,None]; al_=np.clip((f[...,2:3].astype(np.float32)-f[...,0:1]-85)/60,0,1)*(np.arange(H)[:,None,None]<930); f=(f+g*al_*95).clip(0,255).astype(np.uint8)
+    return f
 S=[(0,5,sabit('k1',SB+'k1.jpg',(.5,.55,1.5),(.5,.5,1.05)),'Dedem her bahar boyumu bu kapıya çizerdi.'),
 (5,11,elyazi,'“Yüksel,” derdi. “Yüksel ki tarlanın öbür ucunu göresin.”'),
 (11,15,sabit('thm',SB+'tohum_v.jpg',(.5,.9,1.6),(.5,.22,1.5)),'Aynı bahar, toprağın altında bir tohum da beklerdi.'),
@@ -163,9 +174,9 @@ S=[(0,5,sabit('k1',SB+'k1.jpg',(.5,.55,1.5),(.5,.5,1.05)),'Dedem her bahar boyum
 (43,48,pulluk,'Toprağı çeviren…','PULLUK',''),(48,52,mibzer,'…tohumu eken…','MİBZER','ÖZTUNÇ'),(52,55,videoc('rot',49.8,52.4),'…toprağı ufalayan…','ROTOVATÖR',''),
 (55,59,sabit('gub',SB+'c_gubre.jpg',(.38,.42,1.18),(.62,.46,1.10)),'…toprağı besleyen…','KATI GÜBRE<br>DAĞITMA',''),(59,63,silaj,'…mısırı biçen…','SİLAJ<br>MAKİNESİ',''),
 (63,67,videoc('ls',11.9,13.2,(150,440,470,250,460)),'…yükü çeken…','TRAKTÖR','LS TRACTOR'),(67,73,izel,'…sürüyü doyuran…','YEM KARMA','İZELMAK'),(73,79,romork,'…hasadı taşıyan…','RÖMORK','SER-SED'),
-(79,85,yerden('hz',[(650,790,.9),(790,1010,1.7)],0),'Ne lazımsa, hazır.'),(85,91,yerden('ok',None,0),''),
-(91,95,sabit('sev','/home/claude/yuksel-tarim-medya/isletme/sevkiyat.jpg',(.42,.45,1.12),(.6,.42,1.25),(.38,.5)),'Bugün yüklenir…'),(95,99,gece,'…gece yola çıkar…'),
-(99,104,sabit('hrt',SB+'harita_v.jpg',(.32,.62,1.9),(.55,.5,1.08)),'…nerede lazımsa…'),(104,108,sabit('dat',SB+'c_datca.jpg',(.4,.5,1.12),(.62,.46,1.2)),'…orada olur.'),
+(79,86,yazi,''),(86,92,basak,''),
+(92,96,sabit('sev','/home/claude/yuksel-tarim-medya/isletme/sevkiyat.jpg',(.42,.45,1.12),(.6,.42,1.25),(.38,.5)),'Bugün yüklenir…'),(96,100,gece,'…gece yola çıkar…'),
+(100,104,sabit('hrt',SB+'harita_v.jpg',(.32,.62,1.9),(.55,.5,1.08)),'…nerede lazımsa…'),(104,108,sabit('dat',SB+'c_datca.jpg',(.4,.5,1.12),(.62,.46,1.2)),'…orada olur.'),
 (108,113,sabit('k22',SB+'k22.jpg',(.55,.72,1.7),(.55,.58,1.25)),'Şimdi o kapıya ben çiziyorum.'),(113,120,logof,'')]
 TS={19:('BUGÜN','YÜKLENİR'),20:('GECE','YOLA ÇIKAR'),21:('NEREDE','LAZIMSA'),22:('ORADA','OLUR')}
 LD={}

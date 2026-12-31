@@ -43,15 +43,20 @@ def bolum(a,b,g,yog):
         if yog and (o*4)%1<.01: ek(M,tel(ch[int(o*4)%4]+(12 if int(o*4)%8>3 else 0),.7,.26*g,.8),k)
         k+=.25
 bolum(29,43,.85,1); bolum(43,79,1,1); 
-# 79 HAZIR: durus, iki darbe; 85-91 doruk
-for b in (79.9,80.7): ek(D,dum(1.1),b); u=np.arange(int(1.6*sr))/sr; ek(D,lp(r.randn(len(u)),130)*np.exp(-u*2.2)*5,b)
-ek(M,ped([38,50,57],6,.5,.6),79); bolum(85,91,1.15,1); ek(M,ped([74,77,81,86],6,.24,.5),85)
-bolum(91,99,.62,1)
-for k in range(9): ek(M,tel(MEL[k%16],2.4,.30),99.5+k); 
-for k in range(4): bs,ch=AK[k%4]; ek(M,ped(ch[:3],4.6,.24,1.2),99+k*3.5)
+# 79 kalem yazar (sakin), 86-92 basak: yukselis, 89.1 ok: doruk
+ek(M,ped([50,57,62,65],4.4,.42,.9),79); ek(M,ped([45,57,61,64],3.8,.42,.9),82.6)
+for i,q in enumerate((74,77,81,79,77,81,84,86,88)): ek(M,tel(q,2.4,.28),79.5+i*.75)
+u=np.arange(int(2.9*sr))/sr; ek(D,bp(r.randn(len(u)),300,5000)*(u/2.9)**3*.26,86.2); ek(M,ped([50,57,62,69],3.4,.45,1.2),86); 
+for i,q in enumerate((62,65,69,74,77,81,86,89)): ek(M,tel(q,1.8,.30),86.6+i*.29)
+ek(D,dum(1.15),89.0); u=np.arange(int(1.6*sr))/sr; ek(D,lp(r.randn(len(u)),130)*np.exp(-u*2.2)*4,89.0); ek(M,ped([38,50,57],3.2,.5,.1),89); ek(M,ped([74,77,81,86],3.2,.30,.1),89); bolum(89,92,1.05,1)
+bolum(92,100,.62,1)
+import json as _j; import yazan as _y; hz=np.hypot(np.gradient(_y.tx),np.gradient(_y.ty)); tt_=np.arange(7*sr)/sr; hz=np.interp(tt_,np.linspace(0,8,961),hz); hz/=np.percentile(hz[(tt_>.6)&(tt_<4)],90); ek(D,bp(r.randn(len(tt_)),1600,7000)*np.clip(hz,0,1.3)*((tt_>_y.T0)&(tt_<_y.T1))*(.7+.3*np.abs(np.sin(tt_*31))),79,.13)
+for _ in range(150): b=81.6+4.6*r.rand(); L=int(.018*sr); ek(D,bp(r.randn(L+300),1200,6000)[300:]*np.exp(-np.linspace(0,6,L)),b,r.uniform(.03,.12))
+for k in range(8): ek(M,tel(MEL[k%16],2.4,.30),100.5+k); 
+for k in range(4): bs,ch=AK[k%4]; ek(M,ped(ch[:3],4.6,.24,1.2),100+k*3.3)
 for k in range(5): ek(M,tel(MEL[k],2.6,.34),108.5+k*.9)
 # kesme vuruslari
-for b in (33,38,43,48,52,55,59,63,67,73,85,91,95): u=np.arange(int(.55*sr))/sr; ek(D,bp(r.randn(len(u)),700,7000)*np.sin(np.pi*u/.55)**2*.20,b-.38)
+for b in (33,38,43,48,52,55,59,63,67,73,92,96): u=np.arange(int(.55*sr))/sr; ek(D,bp(r.randn(len(u)),700,7000)*np.sin(np.pi*u/.55)**2*.20,b-.38)
 # efektler
 def kalem(b,d,g): 
     u=np.arange(int(d*sr))/sr; ek(D,bp(r.randn(len(u)),2200,8500)*(.45+.55*np.abs(np.sin(u*17+np.sin(u*5))))*np.minimum(1,u*12)*np.minimum(1,(d-u)*9)*g,b)
@@ -63,7 +68,7 @@ u=np.arange(int(3.4*sr))/sr; ek(D,bp(r.randn(len(u)),1800,9000)*(.5+.5*np.sin(u*
 u=np.arange(int(3.6*sr))/sr; ek(D,bp(r.randn(len(u)),500,4500)*(.5+.5*np.sin(2*np.pi*23*u))*np.sin(np.pi*u/3.6)**.5*.12,59.2) # silaj
 u=np.arange(int(5.6*sr))/sr; ek(D,bp(r.randn(len(u)),250,1800)*(.6+.4*np.sin(u*7))*np.sin(np.pi*u/5.6)*.18,67.2)              # girdap
 u=np.arange(int(3.6*sr))/sr; ek(D,(np.sign(np.sin(2*np.pi*(150+18*u)*u))*.03+bp(r.randn(len(u)),300,1200)*.05)*np.sin(np.pi*u/3.6)**.4,73.4) # hidrolik
-u=np.arange(int(4*sr))/sr; ek(D,lp(r.randn(len(u)),190)*(1+.4*np.sin(2*np.pi*27*u))*np.sin(np.pi*u/4)*1.0,95)                  # motor
+u=np.arange(int(4*sr))/sr; ek(D,lp(r.randn(len(u)),190)*(1+.4*np.sin(2*np.pi*27*u))*np.sin(np.pi*u/4)*1.0,96)                  # motor
 h=wave.open('/home/claude/film/logo5/ses.wav');L=np.frombuffer(h.readframes(h.getnframes()),np.int16)/32768; L=np.interp(np.arange(int(len(L)*sr/h.getframerate()))*h.getframerate()/sr,np.arange(len(L)),L); ek(D,L,113,.95)
 ek(M,ped([50,57,62,69,74],5.6,.40,.5),116.3)
 ir=r.randn(int(1.9*sr))*np.exp(-np.linspace(0,7,int(1.9*sr)));ir=bp(ir,180,6500);ir/=np.sqrt((ir**2).sum())
