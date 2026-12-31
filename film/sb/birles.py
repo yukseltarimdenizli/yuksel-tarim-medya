@@ -30,3 +30,4 @@ uzat(F+'ur/iz8t_1.jpg','c_iz.jpg',560,None,(0,500,115,100))
 uzat(F+'ur/ss1_1.jpg','c_ss.jpg',430,None,(0,500,115,99),860,60)
 
 o=Image.open('c_iz.jpg'); g=Image.open('girdap.png').transpose(Image.FLIP_TOP_BOTTOM); g=g.crop(g.getbbox()); g=g.resize((640,int(g.height*640/g.width)),3); o.paste(g,(345-320,715-g.height),g); o.save('c_iz2.jpg',quality=94)
+uzat(F+'ur/gb10_1.jpg','c_gubre.jpg',285,None,(0,505,112,95),800,36)
