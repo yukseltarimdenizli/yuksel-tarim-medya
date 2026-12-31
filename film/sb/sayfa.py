@@ -16,15 +16,16 @@ S=[
  (SB+'k7.jpg','50% 50%','','0:24',D3,'Anahtar kilitte döner, aralıktan ışık sızar.','O gün, anahtarı bana verdi.','Kilit: çat',''),
  (SB+'k8.jpg','50% 50%','','0:28',GE,'Kapı açılır. Arkasında tarla değil, bizim saha.','Kapı açıldı…','Müzik patlar',''),
  (YV+'010.jpg','50% 50%','','0:33',G,'Kapıdan geçip makine sıralarının üstünden uçarız.','','Söz yok, yalnız müzik',"<div class='ad'>YÜKSEL TARIM<br><em>DENİZLİ</em></div>")]),
-('2','Makineler','0:38 – 1:19','Yedi makine, tek uzun cümle. Her satırda bir makine öne çıkar, müzik her birinde bir vuruş yapar.',[
+('2','Makineler','0:38 – 1:19','Sekiz makine, tek uzun cümle. Her satırda bir makine öne çıkar, müzik her birinde bir vuruş yapar.',[
  (YV+'012.jpg','50% 50%','','0:38',G,'Drone yükselir, dev saha baştan sona görünür.','Göz alabildiğine makine.','Müzik genişler',''),
- (F+'y_kalk.jpg','41% 60%','','0:44',GE,'Pulluklar toprağı silkeleyip sırayla havaya kalkar.','Toprağı çeviren…','Demir gıcırtısı, toprak',urun('PULLUK')),
- (MZ+'IMG_2076.jpg','44% 50%','','0:50',G,'Mibzer sırası boyunca kayarız, tohumlar yağar.','…tohumu eken…','Tohum şıkırtısı',urun('MİBZER','ÖZTUNÇ')),
- (YV+'026.jpg','50% 50%','','0:54',G,'Kırmızı rotovatörlerin üstünden hızlı geçiş.','…toprağı ufalayan…','Vuruş',urun('ROTOVATÖR')),
- (SB+'c_gubre.jpg','50% 50%','','0:57',GE,'Dev gübre römorku. Arkasından gübre yelpaze gibi savrulur.','…toprağı besleyen…','Dönen çark, savrulma',urun('KATI GÜBRE<br>DAĞITMA')),
- (SB+'c_ls.jpg','50% 50%','','1:00',G,'Mavi LS traktörler sırayla farlarını yakar.','…yükü çeken…','Motor çalışır',urun('TRAKTÖR','LS TRACTOR')),
- (SB+'c_iz2.jpg','50% 55%','','1:05',GE,'Saman ve mısır havada döner, kazanın içine dolar.','…sürüyü doyuran…','Hortum gibi rüzgâr',urun('YEM KARMA','İZELMAK')),
- (SB+'c_ss.jpg','50% 55%','','1:12',GE,'Damper göğe kalkar, kamera etrafında döner.','…hasadı taşıyan…','Hidrolik sesi, güm',urun('RÖMORK','SER-SED'))]),
+ (F+'y_kalk.jpg','41% 60%','','0:43',GE,'Pulluklar toprağı silkeleyip sırayla havaya kalkar.','Toprağı çeviren…','Demir gıcırtısı, toprak',urun('PULLUK')),
+ (MZ+'IMG_2076.jpg','44% 50%','','0:48',G,'Mibzer sırası boyunca kayarız, tohumlar yağar.','…tohumu eken…','Tohum şıkırtısı',urun('MİBZER','ÖZTUNÇ')),
+ (YV+'026.jpg','50% 50%','','0:52',G,'Kırmızı rotovatörlerin üstünden hızlı geçiş.','…toprağı ufalayan…','Vuruş',urun('ROTOVATÖR')),
+ (SB+'c_gubre.jpg','50% 50%','','0:55',GE,'Dev gübre römorku. Arkasından gübre yelpaze gibi savrulur.','…toprağı besleyen…','Dönen çark, savrulma',urun('KATI GÜBRE<br>DAĞITMA')),
+ (SB+'c_silaj.jpg','50% 50%','','0:59',GE,'Silaj makinesi. Bacasından yeşil mısır fışkırır.','…mısırı biçen…','Bıçak sesi',urun('SİLAJ<br>MAKİNESİ')),
+ (SB+'c_ls.jpg','50% 50%','','1:03',G,'Mavi LS traktörler sırayla farlarını yakar.','…yükü çeken…','Motor çalışır',urun('TRAKTÖR','LS TRACTOR')),
+ (SB+'c_iz2.jpg','50% 55%','','1:07',GE,'Saman ve mısır havada döner, kazanın içine dolar.','…sürüyü doyuran…','Hortum gibi rüzgâr',urun('YEM KARMA','İZELMAK')),
+ (SB+'c_ss.jpg','50% 55%','','1:13',GE,'Damper göğe kalkar, kamera etrafında döner.','…hasadı taşıyan…','Hidrolik sesi, güm',urun('RÖMORK','SER-SED'))]),
 ('3','Yola çıkış ve kapanış','1:19 – 2:00','Hazır stok, hızlı teslimat, sonra yine o kapı. Film başladığı yerde biter.',[
  (SB+'c_hazir.jpg','50% 50%','','1:19',GE,'Dev harfler çakılı yarıp yerden çıkar.','Ne lazımsa, hazır.','Yer sarsıntısı',''),
  (SB+'c_ok.jpg','50% 50%','','1:25',GE,'Logodaki altın ok sahadan göğe yükselir.','','Müzik en yüksek yerinde',''),
@@ -42,7 +43,7 @@ header{{display:grid;grid-template-columns:auto 1fr;gap:0 70px;align-items:end;m
 .no{{position:absolute;left:16px;top:16px;width:58px;height:58px;border-radius:50%;background:{Z};color:{Y};font-weight:750;font-size:30px;display:grid;place-items:center}}.et{{position:absolute;right:16px;top:24px;background:rgba(0,0,0,.62);color:#fff;font-size:21px;font-weight:650;padding:6px 13px;border-radius:5px}}
 .sn{{font-size:29px;line-height:1.38;margin-top:20px;font-weight:430}}time{{color:{V};font-weight:750;margin-right:12px;font-variant-numeric:tabular-nums}}.sz{{font-family:Sp;font-style:italic;font-weight:500;font-size:39px;line-height:1.24;margin-top:12px}}.ss{{font-size:25px;margin-top:12px;color:#6b664f;font-weight:480}}
 .ur{{position:absolute;left:0;right:0;bottom:0;padding:190px 0 62px;text-align:center;font-family:Bar;font-style:italic;font-weight:800;background:linear-gradient(transparent,rgba(6,32,18,.88) 62%)}}.ur b{{display:block;font-size:112px;line-height:1.05;color:#fff;letter-spacing:-1px}}.ur i{{display:inline-block;background:#ffcb2e;transform:skewX(-12deg);padding:0 26px 6px;margin-top:8px}}.ur u{{display:block;text-decoration:none;transform:skewX(12deg);font-size:56px;color:#0f4527;line-height:1.2}}
-.ur b:has(br){{font-size:92px;line-height:.98}}.ad{{position:absolute;left:0;right:0;top:130px;text-align:center;font-family:Bar;font-style:italic;font-weight:800;font-size:96px;line-height:1.02;color:#fff;text-shadow:0 4px 20px rgba(0,20,50,.6)}}.ad em{{font-size:72px;color:#ffcb2e}}
+.dar{{width:1860px!important}}.dar .gr{{grid-template-columns:repeat(3,1fr)}}.dar .ur b{{white-space:nowrap}}.ur b:has(br){{font-size:92px;line-height:.98}}.ad{{position:absolute;left:0;right:0;top:130px;text-align:center;font-family:Bar;font-style:italic;font-weight:800;font-size:96px;line-height:1.02;color:#fff;text-shadow:0 4px 20px rgba(0,20,50,.6)}}.ad em{{font-size:72px;color:#ffcb2e}}
 .tel{{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-family:Bar;font-style:italic;font-weight:800;font-size:66px;line-height:1.12;color:#ffcb2e}}.tel small{{display:block;font-size:37px;color:#fff;margin-top:8px}}"""
 with sync_playwright() as p:
     b=p.chromium.launch()
@@ -50,5 +51,5 @@ with sync_playwright() as p:
         kk=''
         for im,pos,ef,t,e,g,z,ses,ek in K:
             n+=1; kk+=f"<article><div class='kr'><div class='im {ef}' style=\"background-image:url('{U(im)}');background-position:{pos}\"></div>{'<div class=gc></div>' if ef else ''}{ek}<b class='no'>{n}</b><b class='et'>{e}</b></div><p class='sn'><time>{t}</time>{html.escape(g)}</p>"+(f"<p class='sz'>{html.escape(z)}</p>" if z else '')+f"<p class='ss'>Ses: {html.escape(ses)}</p></article>"
-        h=f"<meta charset=utf8><style>{CSS}</style><header><span>YÜKSEL · reklam filmi, 2 dakika, dikey · {sure}</span><h1>{ad}</h1><p>{al}</p></header><div class='gr'>{kk}</div>"
-        open('s.html','w').write(h); pg=b.new_page(viewport={'width':2400,'height':1200}); pg.goto('file://'+SB+'s.html'); pg.wait_for_timeout(900); pg.screenshot(path=f'/mnt/user-data/outputs/Storyboard {no} - {ad}.jpg',type='jpeg',quality=90,full_page=True); pg.close()
+        h=f"<meta charset=utf8><style>{CSS}</style><body class='{'dar' if len(K)==9 else ''}'><header><span>YÜKSEL · reklam filmi, 2 dakika, dikey · {sure}</span><h1>{ad}</h1><p>{al}</p></header><div class='gr'>{kk}</div>"
+        open('s.html','w').write(h); pg=b.new_page(viewport={'width':1860 if len(K)==9 else 2400,'height':1200}); pg.goto('file://'+SB+'s.html'); pg.wait_for_timeout(900); pg.screenshot(path=f'/mnt/user-data/outputs/Storyboard {no} - {ad}.jpg',type='jpeg',quality=90,full_page=True); pg.close()

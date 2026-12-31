@@ -22,7 +22,7 @@ def uzat(f,ad,y0,ekle=None,kapat=None,gen=720,kx=0):
     alt=im[::-1]; k=H-y0-h
     if k>0:
         c=cv2.GaussianBlur(im[-40:].astype(np.float32),(0,0),40).mean(0,keepdims=True); c=cv2.GaussianBlur(c,(0,0),90); r=np.random.RandomState(2); n=sum(cv2.resize(r.normal(0,1,(max(2,k//q),W//q)).astype(np.float32),(W,k),interpolation=cv2.INTER_CUBIC)*w for q,w in ((1,5),(3,5),(9,4),(40,5))); g=np.linspace(1,.6,k)[:,None,None]; T[y0+h:]=np.clip((c+n[...,None])*g,0,255)
-        for i in range(70): q=i/70; e=y0+h-70+i; T[e]=np.clip(T[e]*(1-q**2)+(c[0]+r.normal(0,8,(W,1)))*q**2,0,255) if kapat[2]!=1 else T[e]
+        for i in range(70): q=i/70; e=y0+h-70+i; T[e]=np.clip(T[e]*(1-q**2)+(c[0]+r.normal(0,8,(W,1)))*q**2,0,255) 
     o=Image.fromarray(T[...,::-1])
     if ekle: p,(px,py,pw)=ekle; g=Image.open(p).convert('RGBA'); g=g.resize((pw,int(g.height*pw/g.width)),3); o.paste(g,(px,py),g)
     o.save(ad,quality=94)
@@ -31,3 +31,5 @@ uzat(F+'ur/ss1_1.jpg','c_ss.jpg',430,None,(0,500,115,99),860,60)
 
 o=Image.open('c_iz.jpg'); g=Image.open('girdap.png').transpose(Image.FLIP_TOP_BOTTOM); g=g.crop(g.getbbox()); g=g.resize((640,int(g.height*640/g.width)),3); o.paste(g,(345-320,715-g.height),g); o.save('c_iz2.jpg',quality=94)
 uzat(F+'ur/gb10_1.jpg','c_gubre.jpg',285,None,(0,505,112,95),800,36)
+
+uzat('silaj_k.png','c_silaj.jpg',1,None,None,720,0)
