@@ -126,7 +126,21 @@ def yerden(k,sat,yon):
     return c
 def pulluk(u,t):
     f=kb(g('kal',F+'y_kalk.jpg',(.41,.5)),.5,.52,1.22-.18*cik(u),*[5*math.exp(-t*1.4)*math.sin(t*k) for k in (55,63)]); return toz(f,W*.5,900,420,.4*math.exp(-t*1.1),t,8)
-def romork(u,t): return kb(g('ss',SB+'c_ss.jpg'),.56,.60-.04*u,1.24-.12*yum(u),*el(t),r=math.radians(-1.8+2.6*yum(u)))
+def romork(u,t):
+    import tandem; q=yum((t-.55)/3.9); im,pay=tandem.ciz(33*q); hh,ww=im.shape[:2]; p=yum((t-.3)/4.2); x0=95+(ww-95-1330-15)*p; gw=1330-20*p; s=W/gw; yk=pay+950 # teker alti
+    e=el(t,1.2); f=cv2.warpAffine(im,np.float32([[s,0,-x0*s+e[0]],[0,s,790-yk*s+e[1]]]),(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE); y=int(790+240*s); n=110
+    for a in range(y,H,n): m=min(n,H-a); f[a:a+m]=f[y-n:y][::-1][:m] if ((a-y)//n)%2==0 else f[y-n:y][:m]
+    return f
+def elyazi(u,t):
+    if 'k2y' not in I:
+        b=g('k2',SB+'k2.jpg'); h,w=b.shape[:2]; I['k2y']=[]
+        for s,(x,y),fs in (('Yüksel',(.05,.268),196),('evladım,',(.07,.336),176),('yüksel!',(.09,.398),210)):
+            m=Image.new('L',(w,h)); fo=ImageFont.truetype(SB+'cv-tam.ttf',fs); ImageDraw.Draw(m).text((x*w,y*h),s,font=fo,fill=255); m=m.rotate(3,center=(x*w,y*h),resample=3); a=np.asarray(m).astype(np.float32)/255; n=cv2.resize(R(3).rand(h//3,w//3).astype(np.float32),(w,h)); a=cv2.GaussianBlur(a,(0,0),1.1)*(.62+.38*n); xs=np.where(a.max(0)>.05)[0]; I['k2y'].append((a,xs[0],xs[-1]))
+    im=g('k2',SB+'k2.jpg').astype(np.float32); X=np.arange(im.shape[1])[None,:]
+    for (a,x0,x1),(b,s) in zip(I['k2y'],((.75,.42),(1.2,.60),(1.9,.70))):
+        q=kis((t-b)/s)
+        if q>0: im*=1-(a*np.clip((x0+(x1-x0+30)*q-X)/14,0,1))[...,None]*.80*np.array([.86,.93,1.0],np.float32)
+    q=yum(u*1.25)*.75+kis(u*1.25)*.25; A=(.25,.95,1.9);B=(.40,.34,1.5); return kb(im.clip(0,255).astype(np.uint8),*[A[i]+(B[i]-A[i])*q for i in range(3)],*el(t))
 def gece(u,t):
     f=kb(g('gc',F+'kare/c1.jpg',(.47,.5)),.52,.53,1.0+.35*yum(u)).astype(np.float32); gr=f.mean(2,keepdims=True); f=(gr+(f-gr)*.5)*.36*np.array([1.45,1.05,.82]); z=1+.35*yum(u); x,y=W/2+(.53-max(.52,0))*W*z,H/2+(.545-.53)*H*z; Y,X=np.ogrid[0:H,0:W]; d=np.hypot(X-x,(Y-y)); f+=(np.exp(-d/16)*1.3+np.exp(-d/75)*.55)[...,None]*np.array([110,190,255]); return f.clip(0,255).astype(np.uint8)
 def logof(u,t):
@@ -139,7 +153,7 @@ def logof(u,t):
         I['lg']=L
     return I['lg'][min(len(I['lg'])-1,int(t*30))]
 S=[(0,5,sabit('k1',SB+'k1.jpg',(.5,.55,1.5),(.5,.5,1.05)),'Dedem her bahar boyumu bu kapıya çizerdi.'),
-(5,11,sabit('k2',SB+'k2.jpg',(.25,.95,1.9),(.42,.36,1.5)),'“Yüksel,” derdi. “Yüksel ki tarlanın öbür ucunu göresin.”'),
+(5,11,elyazi,'“Yüksel,” derdi. “Yüksel ki tarlanın öbür ucunu göresin.”'),
 (11,15,sabit('thm',SB+'tohum_v.jpg',(.5,.9,1.6),(.5,.22,1.5)),'Aynı bahar, toprağın altında bir tohum da beklerdi.'),
 (15,19,filizli,'O da yükselirdi.'),
 (19,24,sabit('k6',SB+'k6.jpg',(.6,.85,1.45),(.5,.5,1.05)),'Bir gün, dedemin çizgisini geçtim.'),
@@ -153,25 +167,36 @@ S=[(0,5,sabit('k1',SB+'k1.jpg',(.5,.55,1.5),(.5,.5,1.05)),'Dedem her bahar boyum
 (91,95,sabit('sev','/home/claude/yuksel-tarim-medya/isletme/sevkiyat.jpg',(.42,.45,1.12),(.6,.42,1.25),(.38,.5)),'Bugün yüklenir…'),(95,99,gece,'…gece yola çıkar…'),
 (99,104,sabit('hrt',SB+'harita_v.jpg',(.32,.62,1.9),(.55,.5,1.08)),'…nerede lazımsa…'),(104,108,sabit('dat',SB+'c_datca.jpg',(.4,.5,1.12),(.62,.46,1.2)),'…orada olur.'),
 (108,113,sabit('k22',SB+'k22.jpg',(.55,.72,1.7),(.55,.58,1.25)),'Şimdi o kapıya ben çiziyorum.'),(113,120,logof,'')]
-def main(sec=None):
+TS={19:('BUGÜN','YÜKLENİR'),20:('GECE','YOLA ÇIKAR'),21:('NEREDE','LAZIMSA'),22:('ORADA','OLUR')}
+LD={}
+def logo3(f,n,s,a):
+    if n not in LD:
+        q=np.asarray(Image.open(F+f'logo5/dn/{n:04d}.png').convert('RGBA')).astype(np.float32); q=q.copy(); q[...,:3]*=q[...,3:]/255; LD[n]=q
+    q=LD[n]; h,w=q.shape[:2]; M=np.float32([[s,0,W/2-w*s/2],[0,s,318-h*s/2]]); q=cv2.warpAffine(q,M,(W,H),flags=cv2.INTER_LINEAR); al_=q[...,3:]/255; g=cv2.GaussianBlur(np.roll(al_[...,0],9,0),(0,0),9)[...,None]*.5*a; f=f*(1-g)+np.array([35,15,0],np.float32)*g; return (f*(1-al_*a)+q[...,2::-1]*a).clip(0,255).astype(np.uint8)
+def etiket(f,L,cx,cy,s,a):
+    if a<=0: return f
+    h,w=L.shape[:2]; M=np.float32([[s,0,cx-w*s/2],[0,s,cy-h*s/2]]); q=cv2.warpAffine(L*np.concatenate([np.ones((1,1,3))/1,np.ones((1,1,1))],2).astype(np.float32),M,(W,H),flags=cv2.INTER_LINEAR,borderValue=(0,20,10,0)); return bind(f,q[...,2::-1],q[...,3:]/255*a)
+def main(sec=None,par=None):
     L={}
     for i,s in enumerate(S):
         ur=s[4] if len(s)>4 else ''; mk=s[5] if len(s)>5 else ''; iki='<br>' in ur
-        if s[3]: L[f'z{i}']=f"<div class=z style='bottom:{H-(1130 if not ur else (798 if iki or mk else 860))}px'>{html.escape(s[3])}</div>"
+        if i in TS: L[f'u{i}']=f"<div class=u style='top:880px;font-size:104px'>{TS[i][0]}</div><div class=u style='top:985px;font-size:104px;color:#ffcb2e'>{TS[i][1]}</div>"
+        if 0: L[f'z{i}']=f"<div class=z style='bottom:{H-(1130 if not ur else (798 if iki or mk else 860))}px'>{html.escape(s[3])}</div>"
         if ur: L[f'u{i}']=f"<div class=u style='top:{820 if iki else (830 if mk else 890)}px;{'font-size:108px' if iki else ''}'>{ur}</div>"
         if mk: L[f'm{i}']=f"<div class=m style='top:966px'><b><i>{mk}</i></b></div>"
     L['ad']="<div class=u style='top:150px;font-size:118px'>YÜKSEL TARIM</div><div class=u style='top:270px;font-size:88px;color:#ffcb2e'>DENİZLİ</div>"
     L['tel']="<div class=t style='top:1035px;font-size:68px'>0543 509 19 01 · 0535 601 99 17<small>www.yukseltarimdenizli.com.tr</small></div>".replace('68px','56px'); L['slg']="<div class=z style='top:120px;font-size:47px'>Emek veren yükselir.</div>"
     K=katmanlar(L); VG=1-.22*np.clip(((np.mgrid[0:H,0:W][1]/W-.5)**2+(np.mgrid[0:H,0:W][0]/H-.5)**2)*2,0,1)[...,None]
-    if sec is None: p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p',SB+'kaba_s.mp4'],stdin=subprocess.PIPE)
+    if sec is None: p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p',SB+f'p{par[0]}.mp4'],stdin=subprocess.PIPE)
     onc=None
-    for n in (range(3600) if sec is None else sec):
+    for n in (range(par[1],par[2]) if sec is None else sec):
         T=n/30; i=next(j for j,s in enumerate(S) if s[0]<=T<s[1]); s=S[i]; t=T-s[0]; d=s[1]-s[0]; f=s[2](t/d,t); ur=len(s)>4 and s[4]
         if i not in (6,24): f=(f*VG).astype(np.uint8)
         if ur: a=cik((t-.15)/.35); f=zemin(f,a); f=yaz(f,K[f'u{i}'],a,(1-a)*70,1+.12*(1-a)); 
         if len(s)>5 and s[5]: a=cik((t-.5)/.3); f=yaz(f,K[f'm{i}'],a,(1-a)*50)
-        if s[3]: a=yum((t-.25)/.35)*yum((d-t)/.25); f=yaz(f,K[f'z{i}'],a)
-        if i==7: f=yaz(f,K['ad'],cik((t-.6)/.5)*yum((d-t)/.3),(1-cik((t-.6)/.5))*-40)
+        if i in TS: a=cik((t-.35)/.4); f=zemin(f,a*.9); f=yaz(f,K[f'u{i}'],a,(1-a)*50)
+        if i==7:
+            n3=min(26,int((t-1.75)*30)); f=logo3(f,n3,1+.05*yum((t-1)/4),yum((d-t)/.35)) if n3>=0 else f
         if i==24: f=yaz(f,K['tel'],yum((t-4.2)/.6)); f=yaz(f,K['slg'],yum((t-3.7)/.6))
         if i not in (7,) and t<.2 and onc is not None and i>0 and i in (1,2,3,4,5,22,23,24): f=cv2.addWeighted(onc,1-t/.2,f,t/.2,0)
         if T<.5: f=(f*yum(.35+T/.5)).astype(np.uint8)
@@ -181,4 +206,4 @@ def main(sec=None):
     if sec is None: p.stdin.close(); print(p.wait())
 
 if __name__=='__main__':
-    import os; os.makedirs(SB+'kn',exist_ok=True); main([int(float(x)*30) for x in sys.argv[1:]] or None)
+    import os; os.makedirs(SB+'kn',exist_ok=True); main(None,(sys.argv[2],int(sys.argv[3]),int(sys.argv[4]))) if sys.argv[1:2]==['parca'] else main([int(float(x)*30) for x in sys.argv[1:]])

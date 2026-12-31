@@ -1,7 +1,10 @@
 import bpy, math, random, numpy as np, os, sys
 from mathutils import Vector, noise as N
 def gpu():
-    p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='METAL'; p.get_devices()
+    p=bpy.context.preferences.addons['cycles'].preferences
+    try: p.compute_device_type='METAL'; p.get_devices()
+    except TypeError: return
+    if 0: pass
     for d in p.devices: d.use=(d.type=='METAL')
 def yeni(w=1280,h=720,s=96):
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='cycles'); gpu()
