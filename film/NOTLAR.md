@@ -24,4 +24,7 @@
 - **Gölge/insan çiziminde anatomi:** kol omuzdan (göğüs hizası) çıkar, dirsek aşağı bükülür, boyun ayrı görünür (kullanıcı uyarısı 01.01.2027: "kolu boynundan çıkmış", "düzgün yap"). Göndermeden önce gövde/kol/el yakından kontrol edilir.
 - **Kullanıcı kararı (31.12):** MacBook Air M1 (fansız, şahsi cihaz) ısınıyor; kullanıcı "başla" demeden Mac'te çizim yok. Duran sahneler bulutta büyük resim + canlandırma; yalnız filiz, kapı, kalem yazısı ve başak kare kare (720p, 15-20 dk'lık parçalar, kare arası mola).
 - **2. sahne onaylandı** (kullanıcı 01.01.2027 "iyi iyi devam et"). Öncelik: çizimin güzel ve doğru olması; 720p de olur, acele yok.
-- **3 Tohum ve filiz (11-19 sn) ÇİZİLDİ (01.01.2027), onay bekliyor:** `film/final/tohum/` (sahne.py kesit + kök/filiz, filiz.py yüzeyde büyüme, comp.py birleştirme + gün doğumu) + `ses34.py`. Hepsi bulutta. Birleşik dosya: "Film - biten kısım.mp4" (birlestir.sh; her sahnede uzar).
+- **3 Tohum ve filiz (11-19 sn) ÇİZİLDİ (01.01.2027), kullanıcı "güzel kanka" dedi:** `film/final/tohum/` (sahne.py kesit + kök/filiz, filiz.py yüzeyde büyüme, comp.py birleştirme + gün doğumu) + `ses34.py`. Hepsi bulutta. Birleşik dosya: "Film - biten kısım.mp4" (birlestir.sh; her sahnede uzar).
+- **5 Büyüyen çizgi (19-24 sn) + 6 Anahtar/kilit (24-28 sn) ÇİZİLDİ (01.01.2027), kullanıcıya gönderildi:** `film/final/cizgi/`, `film/final/kilit/`, `ses56.py`.
+- **7 Kapı açılır, sahaya çıkılır (28-33 sn):** `film/final/kapi/` (sahne.py kapı kareleri, comp.py drone videosu + kapıdan geçiş), `ses7.py`. Drone videosu 14,05. sn'den, 0,845 hızda, optik akışla; 22,4. sn'den sonrası başka plana geçiyor, kullanma.
+- **8 Saha + logo (33-38 sn):** logo kareleri `logo5/seffaf.py -- 1060 24 dn2 0..100`.

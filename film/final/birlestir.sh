@@ -1,6 +1,13 @@
-cd /home/claude/film/final
-G="format=gbrp,curves=master='0/0 .25/.225 .6/.63 .85/.885 1/1',colorbalance=rm=.025:bm=-.02:rh=.015:bh=-.02,vignette=PI/11,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"; C="-color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v libx264 -crf 14 -preset veryfast"; N="format=yuv444p,setsar=1,fps=30,settb=1/30"
-F="/mnt/user-data/outputs/Film - biten kısım.mp4"; O="/mnt/user-data/outputs/3 - Tohum ve filiz.mp4"
-ffmpeg -v error -y -framerate 30 -i tam/%04d.jpg -f concat -safe 0 -i l2.txt -f concat -safe 0 -i l3.txt -f concat -safe 0 -i l4.txt -i ses1.wav -i ses2.wav -i ses34.wav -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=0.3,$N[a];[1:v]tpad=stop_mode=clone:stop_duration=0.4,$N[b];[2:v]tpad=stop_mode=clone:stop_duration=0.3,$N[c];[3:v]$N[d];[a][b]xfade=fade:duration=0.3:offset=5[x];[x][c]xfade=fade:duration=0.4:offset=11[y];[y][d]xfade=fade:duration=0.3:offset=15,$G[v];[4:a]atrim=0:5.6[p];[5:a]adelay=5000[q];[6:a]adelay=11000[r];[p][q][r]amix=3:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5[s]" -map "[v]" -map "[s]" $C -t 19 -ar 44100 -c:a aac -b:a 192k -movflags +faststart "$F"
-ffmpeg -v error -y -ss 11.4 -i "$F" -t 7.6 -c:v libx264 -crf 14 -preset veryfast -c:a aac -b:a 192k -movflags +faststart "$O"
-ffprobe -v error -count_packets -show_entries stream=codec_name,nb_read_packets,duration -of csv=p=0 "$F"; ls -la "$F" "$O"
+# final sahneleri birlestirir. kullanim: bash birlestir.sh <saniye: 28|33|38>
+cd /home/claude/film/final; SON=${1:-33}
+G="format=gbrp,curves=master='0/0 .25/.225 .6/.63 .85/.885 1/1',colorbalance=rm=.025:bm=-.02:rh=.015:bh=-.02,vignette=PI/11,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"; C="-color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v libx264 -crf 14 -preset veryfast"; N="format=yuv444p,setsar=1,fps=30,settb=1/30"; P="tpad=stop_mode=clone:stop_duration=0.4"
+F="/mnt/user-data/outputs/Film - biten kısım.mp4"
+printf "file cizgi/a.mkv\nfile cizgi/b.mkv\n" > l5.txt; printf "file kilit/a.mkv\n" > l6.txt; ls kapi/?.mkv 2>/dev/null | sed 's/^/file /' > l7.txt; ls saha/?.mkv 2>/dev/null | sed 's/^/file /' > l8.txt
+I="-framerate 30 -i tam/%04d.jpg"; FC="[0:v]trim=end_frame=150,$P,$N[s0];"; n=1
+for l in 2 3 4 5 6 7 8; do [ -s l$l.txt ] && { I="$I -f concat -safe 0 -i l$l.txt"; FC="$FC[$n:v]$P,$N[s$n];"; n=$((n+1)); }; done
+OF=(0 5 11 15 19 24 28 33); DU=(0 0.3 0.4 0.3 0.3 0.3 0.2 0.0334); o=s0
+for ((i=1;i<n;i++)); do FC="$FC[$o][s$i]xfade=fade:duration=${DU[$i]}:offset=${OF[$i]}[x$i];"; o=x$i; done
+A=""; k=0; for p in "ses1 0" "ses2 5000" "ses34 11000" "ses56 19000" "ses7 28000" "ses8 33000"; do set -- $p; [ -f $1.wav ] && { I="$I -i $1.wav"; t=""; [ $1 = ses1 ] && t="atrim=0:5.6,"; FC="$FC[$((n+k)):a]${t}adelay=$2[a$k];"; A="$A[a$k]"; k=$((k+1)); }; done
+FC="$FC[$o]$G[v];${A}amix=$k:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5[s]"
+ffmpeg -v error -y $I -filter_complex "$FC" -map "[v]" -map "[s]" $C -t $SON -ar 44100 -c:a aac -b:a 192k -movflags +faststart "$F"
+ffprobe -v error -count_packets -show_entries stream=codec_name,nb_read_packets,duration -of csv=p=0 "$F"; ls -la "$F"
