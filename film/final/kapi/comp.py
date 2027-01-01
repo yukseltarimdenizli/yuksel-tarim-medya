@@ -16,7 +16,7 @@ def saha(ts):
     if a<.04: f=A
     else:
         B=oku(i+1); ga,gb=(cv2.cvtColor(q,cv2.COLOR_BGR2GRAY) for q in (A,B)); d=_v.setdefault('dis',cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)); F=d.calc(ga,gb,None); G=d.calc(gb,ga,None); h,w=ga.shape; Y,X=np.mgrid[0:h,0:w].astype(np.float32)
-        p=cv2.remap(A,X-a*F[...,0],Y-a*F[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); q=cv2.remap(B,X-(1-a)*G[...,0],Y-(1-a)*G[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); f=cv2.addWeighted(p,1-a,q,a,0)
+        p=cv2.remap(A,X-a*F[...,0],Y-a*F[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); q=cv2.remap(B,X-(1-a)*G[...,0],Y-(1-a)*G[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); wa=((Y-a*F[...,1]<h)&(X-a*F[...,0]<w)&(X-a*F[...,0]>=0)&(Y-a*F[...,1]>=0))*(1-a)+1e-4; wb=((Y-(1-a)*G[...,1]<h)&(X-(1-a)*G[...,0]<w)&(X-(1-a)*G[...,0]>=0)&(Y-(1-a)*G[...,1]>=0))*a+1e-4; sm=cv2.GaussianBlur((wb/(wa+wb)).astype(np.float32),(0,0),1.5)[...,None]; f=(p*(1-sm)+q*sm).clip(0,255).astype(np.uint8)
     f=cv2.resize(f,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32); b=cv2.GaussianBlur(f,(0,0),2.2); return f+(f-b)*.55
 T0=14.05; HIZ=.845
 vz=lambda sn: T0+max(0,sn-28.6)*HIZ     # film saniyesi -> video saniyesi

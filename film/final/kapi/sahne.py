@@ -79,7 +79,7 @@ kam((.46,-3.0,1.25),(.56,0,1.16),34,11); sc.view_settings.exposure=.15
 sc.render.film_transparent=True; sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.render.use_persistent_data=True; sc.cycles.adaptive_threshold=.03
 for o_ in bpy.data.objects:
     if o_.type=='LIGHT': o_.visible_camera=False
-import time
+import time; sc.cycles.max_bounces=int(os.environ.get("ZP","6")); sc.cycles.diffuse_bounces=min(3,sc.cycles.max_bounces)
 def aci(f): return 104*(.06*ss(4,16,f)+.94*ss(10,78,f)**.92)
 for f in SEC:
     a_=aci(f); KP.rotation_euler=(0,0,math.radians(-a_)); DA.data.energy=150*math.sin(math.radians(min(90,a_)))**1.3; su.data.energy=5.6*(1-.55*ss(10,70,f)); bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.42-.14*ss(10,70,f); IA.data.energy=26*(1-.72*ss(10,70,f)); sc.view_settings.exposure=.15-.10*ss(20,70,f)
