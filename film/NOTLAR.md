@@ -30,3 +30,5 @@
 - **8 Saha + logo (33-38 sn) BİTTİ (01.01.2027):** `film/final/saha/saha.py` + `ses8.py`; logo kareleri `logo5/seffaf.py -- 1060 24 dn2 0..100`.
 - **Filigransız ürün fotoğrafları hazır (01.01.2027):** `film/foto/` (Ser-Sed tandem ta_18, İzelmak iz8t_1, katı gübre gb10_1; 800x600, filmde kullanılmadan önce büyütme/netleştirme gerekir). Köşedeki ilan no + küçük logo kadraj dışında bırakılacak.
 - **Silaj ve yem karma (kullanıcı isteği 01.01.2027 14:10: "ucundan ve yem karmaya düşen samanları düzgün çiz"):** dönen noktalar/hortum YOK. Silaj: bacadan yoğun, ince kıyılmış yeşil mısır akışı (`film/final/silaj/silaj.py`). Yem karma: yukarıdan tutam tutam dökülen saman telleri, ön kenarın arkasında kazana iner (`film/final/izel/izel.py`). 9 sn'lik deneme gönderildi, onay bekliyor.
+- **Müzik (kullanıcı 01.01.2027 15:16):** kapı açılıp sahaya girerken ilk kaba videodaki heyecanlı ritim isteniyor; `film/final/muzik.py` (26,4'te yükseliş, 29'da vuruş, 79'a kadar sürer). Değiştirme.
+- **Silaj ve yem karma ONAYLANDI** ("mükemmel olmuş"). Ürün listesine itiraz yok; makineler kaba videodaki sırayla yapılır.

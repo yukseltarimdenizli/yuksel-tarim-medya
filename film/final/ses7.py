@@ -20,5 +20,5 @@ ek(M,ped([41,53,57,60,65],2.4,.44,.35),0); ek(M,ped([43,55,59,62,67],1.5,.48,.4)
 for b in (0,2.0,3.2): ek(M,tel({0:41,2.0:43,3.2:36}[b],3.,.34,.2),b)
 for b,m in ((.05,77),(.45,81),(.85,84),(1.3,89),(1.7,84),(2.0,83),(2.35,86),(2.7,91),(3.2,88),(3.2,84),(3.6,91),(4.0,96),(4.4,91),(4.8,88)): ek(M,tel(m,2.6,.30),b)
 e=np.convolve((np.abs(V)>.02).astype(float)[::441],np.ones(40)/40,'same'); e=np.interp(np.arange(len(V)),np.arange(len(e))*441,np.clip(e*2,0,1))
-o=V+(M*.55+D)*(1-.42*e); o=o[:int(5.4*sr)]; o*=np.interp(np.arange(len(o))/sr,[0,.03,4.9,5.4],[0,1,1,0]); o=np.tanh(o*1.1)*.9
+o=V+(M*0+D)*(1-.42*e); o=o[:int(5.4*sr)]; o*=np.interp(np.arange(len(o))/sr,[0,.03,4.9,5.4],[0,1,1,0]); o=np.tanh(o*1.1)*.9
 h=wave.open('/home/claude/film/final/ses7.wav','wb');h.setparams((1,2,sr,0,'NONE',''));h.writeframes((o*32767).astype(np.int16).tobytes());h.close()
