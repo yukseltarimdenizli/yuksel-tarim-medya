@@ -1,6 +1,6 @@
 # final sahneleri birlestirir. kullanim: bash birlestir.sh <saniye: 28|33|38>
 cd /home/claude/film/final; SON=${1:-33}
-G="format=gbrp,curves=master='0/0 .25/.225 .6/.63 .85/.885 1/1',colorbalance=rm=.025:bm=-.02:rh=.015:bh=-.02,vignette=PI/11,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"; C="-color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v libx264 -crf 14 -preset veryfast"; N="format=yuv444p,setsar=1,fps=30,settb=1/30"; P="tpad=stop_mode=clone:stop_duration=0.4"
+G="format=gbrp,curves=master='0/0 .25/.225 .6/.63 .85/.885 1/1',colorbalance=rm=.025:bm=-.02:rh=.015:bh=-.02,vignette=PI/11,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"; C="-color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v libx264 -crf 17 -preset veryfast"; N="format=yuv444p,setsar=1,fps=30,settb=1/30"; P="tpad=stop_mode=clone:stop_duration=0.4"
 F="/mnt/user-data/outputs/Film - biten kısım.mp4"
 printf "file cizgi/a.mkv\nfile cizgi/b.mkv\n" > l5.txt; printf "file kilit/a.mkv\n" > l6.txt; ls kapi/?.mkv 2>/dev/null | sed 's/^/file /' > l7.txt; ls saha/?.mkv 2>/dev/null | sed 's/^/file /' > l8.txt
 I="-framerate 30 -i tam/%04d.jpg"; FC="[0:v]trim=end_frame=150,$P,$N[s0];"; n=1

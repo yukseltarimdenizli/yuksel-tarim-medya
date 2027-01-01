@@ -4,7 +4,7 @@ W,H=1080,1920; ss=lambda a,b,x:(lambda q:q*q*(3-2*q))(min(1,max(0,(x-a)/(b-a))))
 _v={}
 def saha(ts):
     """drone videosu: optik akisla ara kare, 1080'e buyutme, hafif netlik. ts: videodaki saniye"""
-    x=ts*30; i=int(x); a=x-i
+    x=ts*30; x=round(x) if abs(x-round(x))<.03 else x; i=int(x); a=x-i
     def oku(n):
         if n not in _v:
             c=_v.setdefault('c',cv2.VideoCapture('/home/claude/film/yv/v.mp4'))
@@ -19,7 +19,9 @@ def saha(ts):
         p=cv2.remap(A,X-a*F[...,0],Y-a*F[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); q=cv2.remap(B,X-(1-a)*G[...,0],Y-(1-a)*G[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); wa=((Y-a*F[...,1]<h)&(X-a*F[...,0]<w)&(X-a*F[...,0]>=0)&(Y-a*F[...,1]>=0))*(1-a)+1e-4; wb=((Y-(1-a)*G[...,1]<h)&(X-(1-a)*G[...,0]<w)&(X-(1-a)*G[...,0]>=0)&(Y-(1-a)*G[...,1]>=0))*a+1e-4; sm=cv2.GaussianBlur((wb/(wa+wb)).astype(np.float32),(0,0),1.5)[...,None]; f=(p*(1-sm)+q*sm).clip(0,255).astype(np.uint8)
     f=cv2.resize(f,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32); b=cv2.GaussianBlur(f,(0,0),2.2); return f+(f-b)*.55
 T0=14.05; HIZ=.845
-vz=lambda sn: T0+max(0,sn-28.6)*HIZ     # film saniyesi -> video saniyesi
+def vz(sn):
+    # film saniyesi -> video saniyesi: kapi aralanirken yavasca hizlanir, sonra gercek hizda (ara kare yok, goruntu net); temiz aralik 416-668
+    f=round((sn-28)*30,3); u=min(1,max(0,(f-35)/24)); return (416+12*u*u+max(0,f-59))/30
 def oda(f,kl):
     f=min(79,f); p=f'{kl}/{f:04d}.png'; b=cv2.imread(p,-1).astype(np.float32); b[...,:3]*=b[...,3:]/255; return b
 def ciz(f,kl='t'):
