@@ -20,3 +20,6 @@
 - Çizim: kullanıcının Mac'i, Blender 5.3.1 (`reklam-filmi-2027/is/<sahne>/`, kare kare, kaldığı yerden devam eder; 1080x1920, 80 örnek ≈ 29 sn/kare). Biten sahneler `reklam-filmi-2027/sahneler/`.
 - **1 Açılış (0-5 sn) BİTTİ:** `film/final/acilis/acilis.py` + `acilis_yazi.py` + `ses1.py`; kullanıcıya gönderildi, onay bekliyor. Renk: hafif S eğrisi, sıcak, vignette PI/11.
 - Kalan çizimler: dede sözü (5-11), tohum/filiz (11-19), 15 yaş ve anahtar (19-28), kapı açılışı (28-33), kalem yazısı + başak (79-92), yeni çizgi (108-113).
+- **2 Yüksel evladım (5-11 sn) ÇİZİLDİ (01.01.2027), onay bekliyor:** `film/final/dede/` (bulutta 2 büyük resim: güneşli/güneşsiz; dede ve torun gölgesi `golge.py` ile canlandırılır) + `ses2.py`. Kasket bu sahnede dedenin başında; 15 yaş sahnesinde çivide asılı.
+- **Gölge/insan çiziminde anatomi:** kol omuzdan (göğüs hizası) çıkar, dirsek aşağı bükülür, boyun ayrı görünür (kullanıcı uyarısı 01.01.2027: "kolu boynundan çıkmış", "düzgün yap"). Göndermeden önce gövde/kol/el yakından kontrol edilir.
+- **Kullanıcı kararı (31.12):** MacBook Air M1 (fansız, şahsi cihaz) ısınıyor; kullanıcı "başla" demeden Mac'te çizim yok. Duran sahneler bulutta büyük resim + canlandırma; yalnız filiz, kapı, kalem yazısı ve başak kare kare (720p, 15-20 dk'lık parçalar, kare arası mola).
