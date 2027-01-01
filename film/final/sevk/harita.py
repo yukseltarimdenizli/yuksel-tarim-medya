@@ -1,0 +1,10 @@
+# 100-104: Anadolu kabartmasi (isiksiz buyuk resim) + yollarin ekran koordinatlari (harita.json)
+import re
+s=open('/home/claude/film/sb/harita_v.py').read()
+s=s.replace("yeni(486,864,36)","sc=yeni(1350,2400,40)").replace(",'M':(47.5,38.6)","")
+s=s.replace("D=K(29.09,37.78)","D=K(29.09,37.78); YOL={}; from bpy_extras.object_utils import world_to_camera_view as W2")
+s=s.replace("boru('y',P,.0026,is_,1); ","YOL[n]=P")
+s=re.sub(r"\n *bpy\.ops\.mesh\.primitive_uv_sphere_add\(radius=\.009.*?\n","\n",s)
+s=s.replace("bpy.ops.mesh.primitive_uv_sphere_add(radius=.02,location=(D[0],D[1],yuk(*D)+.03)); bpy.context.object.data.materials.append(nk);","")
+s=s.replace("bpy.context.scene.render.filepath='/home/claude/film/sb/harita_v.jpg'","bpy.context.view_layer.update(); json.dump({n:[[(lambda v:(v.x,1-v.y))(W2(sc,sc.camera,Vector(p))) for p in P][i] for i in range(len(P))] for n,P in YOL.items()},open('/home/claude/film/final/sevk/harita.json','w')); bpy.context.scene.render.filepath='/home/claude/film/final/sevk/harita.jpg'")
+s=s.replace('\n isik(','\nisik(').replace('sc=yeni(1350,2400,40)','import os; _w=int(os.environ.get("GEN","1350")); sc=yeni(_w,_w*3//5,int(os.environ.get("ORN","40")))').replace('kam((-1.05,-1.9,2.5),(-.78,.08,.1),30,9,3.1)','[setattr(o_,"visible_glossy",False) for o_ in bpy.data.objects if o_.type=="LIGHT"]; kam((0,-2.7,4.7),(0,-.06,0),43)'); s=s.replace('.18,0,coat=.5','.55,0').replace('(.035,.022,.012),.9,0,(.17,.115,.055)','(.055,.038,.018),.9,0,(.27,.20,.095)').replace('isik(\'AREA\',(-2.5,2.2,1.5),(0,0,0),150','isik(\'AREA\',(-3.2,2.6,2.2),(0,0,0),330').replace('(2.6,1.6,.9),(0,0,0),70','(3.2,-1.2,1.5),(0,0,0),110'); s=s.replace('+.01*fbm(X,Y,3,5,40,.6)','+.01*fbm(X,Y,3,5,40,.6)-np.where(ic,0,1.5)'); s=re.sub(r'\n    P\[0\]=.*?; YOL','\n    z0,z1=yuk(*D),yuk(x,y); P=[(q[0],q[1],z0+(z1-z0)*i/24+.012+d*.17*math.sin(math.pi*i/24)) for i,q in enumerate(P)]; YOL',s); open('/home/claude/film/final/sevk/_h.py','w').write(s)

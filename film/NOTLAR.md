@@ -34,3 +34,7 @@
 - **Silaj ve yem karma ONAYLANDI** ("mükemmel olmuş"). Ürün listesine itiraz yok; makineler kaba videodaki sırayla yapılır.
 - **9-17 Makineler (38-79 sn) ÇİZİLDİ (01.01.2027), onay bekliyor:** `film/final/mak/makfilm.py` (sıra, yazılar, kesme vuruşu), `pulluk.py` (mavi pulluklar toprağı silkeleyip havalanır), `digerleri.py` (mibzerde buğday yağmuru, katı gübre, tandem römork), `sprite.py` (Blender'da çizilmiş buğday tanesi ve kesek), `ses9.py`. Traktörde 2 sn saha videosu (kullanıcının klasöründeki 1080p "tanıtımvideo") + 2 sn LS MT3.60 tarla fotoğrafı. Kaynak klasöründe sevkiyat sahneleri için çok iyi görüntü var: `sersed/Dikey.mp4` (sarı tır, üstünde Ser-Sed ve katı gübre römorkları; plakaya dikkat).
 - Kalan: 79-92 kalem yazısı + başak, 92-108 sevkiyat, 108-113 yeni çizgi, 113-120 logo.
+- **18 Kalem yazısı + başak (79-92):** `film/final/basak/` (yaz1080.py, basak.py 113 kare, bas.py). Başağın kökü yazının ÜSTÜNDEKİ boş toprakta, yazıyı kapatmaz.
+- **19-22 Sevkiyat (92-108):** `film/final/sevk/sevk.py`: `sersed/Dikey.mp4` 9-13. sn (yüklü tır; plaka yeşil yazı alanının altında kalır), `çakmak treyler son.mp4` 0-4. sn geceye çevrildi, Türkiye kabartması (harita.py), Datça fotoğrafı.
+- **23 Kapanış (108-113):** `film/final/yeni/kapanis.py`: dede sahnesinin aynı duvarı; kasket artık torunun başında, kendi çocuğuna yeni "3 yaş" çizgisini çeker. **24 Logo (113-120):** `film/final/son/son.py`.
+- Sesler `ses10.py`, müzik `muzik.py` (bütün film), birleştirme `bash birlestir.sh 120`.
