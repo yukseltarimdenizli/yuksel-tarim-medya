@@ -29,3 +29,4 @@
 - **7 Kapı açılır, sahaya çıkılır (28-33 sn):** `film/final/kapi/` (sahne.py kapı kareleri, comp.py drone videosu + kapıdan geçiş), `ses7.py`. Drone videosu 14,05. sn'den, 0,845 hızda, optik akışla; 22,4. sn'den sonrası başka plana geçiyor, kullanma.
 - **8 Saha + logo (33-38 sn):** logo kareleri `logo5/seffaf.py -- 1060 24 dn2 0..100`.
 - **Filigransız ürün fotoğrafları hazır (01.01.2027):** `film/foto/` (Ser-Sed tandem ta_18, İzelmak iz8t_1, katı gübre gb10_1; 800x600, filmde kullanılmadan önce büyütme/netleştirme gerekir). Köşedeki ilan no + küçük logo kadraj dışında bırakılacak.
+- **Silaj ve yem karma (kullanıcı isteği 01.01.2027 14:10: "ucundan ve yem karmaya düşen samanları düzgün çiz"):** dönen noktalar/hortum YOK. Silaj: bacadan yoğun, ince kıyılmış yeşil mısır akışı (`film/final/silaj/silaj.py`). Yem karma: yukarıdan tutam tutam dökülen saman telleri, ön kenarın arkasında kazana iner (`film/final/izel/izel.py`). 9 sn'lik deneme gönderildi, onay bekliyor.
