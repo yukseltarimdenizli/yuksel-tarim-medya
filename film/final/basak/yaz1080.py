@@ -90,7 +90,7 @@ def ciz(t,ham=False):
                 if yy>o[1]+8: continue
                 c=.75+.4*a; cv2.circle(f,(int(xx*2),int(yy*2)),int(by*1.7),(118*c,140*c,160*c),-1,cv2.LINE_AA)
         c,s=math.cos(ac)*olc,math.sin(ac)*olc; M=np.float32([[c,-s,px*2-(c*UC[0]-s*UC[1])],[s,c,py*2-(s*UC[0]+c*UC[1])]]); k=cv2.warpAffine(KL,M,(W*2,H*2),flags=cv2.INTER_AREA); a=k[...,3:]/255*min(1,gir*3); f=f*(1-a)+k[...,2::-1]*min(1,gir*3)
-    f=f.clip(0,255).astype(np.uint8); z=1.0+.13*ss(0,6.5,t)+.05*ss(3.5,7.5,t); cx,cy=.5-.03*(z-1)/.18,.5+.24*(z-1)/.18; w=W*2/z; hh=H*2/z; x0=min(max(cx*W*2-w/2,0),W*2-w); y0=min(max(cy*H*2-hh/2,0),H*2-hh)
+    f=f.clip(0,255).astype(np.uint8); z=1.0+.13*ss(0,6.5,t)+.05*ss(3.5,7.5,t); cx,cy=.5-.42*(z-1)/.18,.5+.24*(z-1)/.18; w=W*2/z; hh=H*2/z; x0=min(max(cx*W*2-w/2,0),W*2-w); y0=min(max(cy*H*2-hh/2,0),H*2-hh)
     return cv2.warpAffine(f,np.float32([[1080/w,0,-x0*1080/w],[0,1080/w,-y0*1080/w]]),(1080,1920),flags=cv2.INTER_AREA)
 if __name__=='__main__':
     import sys

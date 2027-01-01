@@ -1,5 +1,5 @@
 # "YÜKSEL" reklam filmi – notlar (2:00, hep dikey, "Emek veren yükselir")
-**Durum (31.12.2026 16:14):** 3. kaba video kullanıcıda; patronla (Ahmet Bey) görüşüp dönüş yapacak. Dönüş gelmeden son çizim yapılmaz.
+**Durum (01.01.2027 17:25):** 2 dakikalık film TAMAM (1080x1920), kullanıcıya gönderildi; onun ve patronun (Ahmet Bey) görüşü bekleniyor. Onay gelmeden paylaşılmaz.
 
 ## Kullanıcı kararları
 - Altyazı YOK, anlatıcı sesi var (torun ağzından); dedenin sözünü dede sesi söyler. Cümleler hikâyenin ağzından olmalı, araya reklam cümlesi girmez.
