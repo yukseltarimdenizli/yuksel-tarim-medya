@@ -16,7 +16,7 @@ akis=[
  ("ndek","u",[18,19],{}),
  ("mmarka","u",[20],{"baslik":"FORTİS GOBLE DİSKARO","baslik_fs":56,"alt":"Nohuda tohum yatağı hazırlar 🌱","tek":True,"k_kelime":"Fortis",
    "buyuk":[F+"g16a.jpg","Bağımsız Goble Diskaro",""],"perk":"🏦 5 yıl kredi · 💳 Taksit · 🔄 Takas",
-   "slaytlar":[[F+"g18b.jpg","","slice",0],[F+"g16a.jpg","16'LI · 135.000 TL","meet","altılısı"],[F+"g18a.jpg","18'Lİ · 195.000 TL","slice","sekizlisi"]]}),
+   "slaytlar":[[F+"g18b.jpg","","slice",0],[F+"g16a.jpg","16'LI · 145.000 TL","meet","altılısı"],[F+"g18a.jpg","18'Lİ · 235.000 TL","slice","sekizlisi"]]}),
  ("mimza","u",[21],{}),
  ("mkapanis","d",[5,6],{"soru1":"Siz bu yıl nadas mı","soru2":"diyorsunuz, nohut mu?"}),
 ]

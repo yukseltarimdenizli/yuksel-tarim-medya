@@ -17,7 +17,7 @@ akis=[
  ("gbozet","u",[17,18],{}),
  ("mmarka","u",[19],{"baslik":"KATI GÜBRE RÖMORKLARI","baslik_fs":54,"alt":"Ahır gübresini tarlaya dağıtır 🚜","tek":True,"k_kelime":"katı",
    "buyuk":[F+"k6a.jpg","Katı Gübre Dağıtma Römorku",""],"perk":"🏦 5 yıl kredi · 💳 Taksit · 🔄 Takas",
-   "slaytlar":[[F+"k10b.jpg","","slice",0],[F+"k6a.jpg","6 M³ · 435.000 TL","slice","altı"],[F+"k10a.jpg","10 TON · 625.000 TL","slice","on"]]}),
+   "slaytlar":[[F+"k10b.jpg","","slice",0],[F+"k6a.jpg","6 M³ · 460.000 TL","slice","altı"],[F+"k10a.jpg","10 TON · 675.000 TL","slice","on"]]}),
  ("mimza","u",[20],{}),
  ("tepki","d",[5],{"balon":["O iş bende! Yarın","[defterimi] getiriyorum 📒"]}),
  ("mkapanis","d",[6],{"soru1":"Gübreyi neye bakıp atıyorsunuz:","soru2":"takvime mi, buluta mı?"}),
